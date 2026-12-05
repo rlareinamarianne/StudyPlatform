@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學習平台—五年級</title>
+  <style>
+    :root {
+      --bg-page: #F6F1E6;
+      --bg-card: #FFFDF8;
+      --bg-soft: #EFE8D8;
+      --primary: #2B8A84;
+      --primary-dark: #1F6B66;
+      --primary-light: #E2F2F0;
+      --accent: #E08E45;
+      --accent-light: #FDF1E3;
+      --text-main: #2A3535;
+      --text-muted: #5F6F6E;
+      --border: #DDD4C3;
+      --success: #2E8B57;
+      --success-bg: #E7F6EC;
+      --shadow: 0 6px 20px rgba(42, 53, 53, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      min-height: 100dvh;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2B8A84 0%, #3EA39C 100%);
+      color: #FFFDF8;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.45rem, 3.6vw, 1.95rem);
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-summary {
+      font-size: 0.92rem;
+      font-weight: 800;
+      background: rgba(255, 253, 248, 0.18);
+      border: 1px solid rgba(255, 253, 248, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .subject-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .subject-card:hover {
+      border-color: var(--primary);
+    }
+
+    .subject-card:active {
+      transform: scale(0.99);
+    }
+
+    .subj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .subj-badge {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.85rem;
+      font-weight: 900;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .subj-wrong {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: #9A5513;
+    }
+
+    .subj-wrong.clean {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .subj-name {
+      margin: 0 0 4px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .subj-stat {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .subj-stat strong {
+      color: var(--primary-dark);
+    }
+
+    .enter-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #FFFDF8;
+      font-size: 1.02rem;
+      font-weight: 900;
+      padding: 12px 16px;
+      border-radius: 14px;
+      transition: background-color 0.15s ease;
+    }
+
+    .enter-link:hover {
+      background: var(--primary-dark);
+    }
+
+    .hub-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .foot-btn {
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border-radius: 12px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .foot-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    @media (max-width: 680px) {
+      .subject-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <h1>學習平台—五年級</h1>
+      <div class="hero-summary" id="overallSummary">累計 0 題 · 正確率 — · 錯題 0</div>
+    </header>
+
+    <main class="subject-grid">
+      <article class="subject-card">
+        <div>
+          <div class="subj-top">
+            <span class="subj-badge">📖 中文</span>
+            <span class="subj-wrong clean" id="wrong-chinese">錯題 0</span>
+          </div>
+          <h2 class="subj-name">小五中文練習本</h2>
+          <div class="subj-stat" id="stat-chinese">已作答 <strong>0</strong> 題 · 正確率 <strong>—</strong></div>
+        </div>
+        <a class="enter-link" href="chinese.html">開始練習 →</a>
+      </article>
+
+      <article class="subject-card">
+        <div>
+          <div class="subj-top">
+            <span class="subj-badge">🔤 English</span>
+            <span class="subj-wrong clean" id="wrong-english">Wrong 0</span>
+          </div>
+          <h2 class="subj-name">P5 English Workbook</h2>
+          <div class="subj-stat" id="stat-english">Answered <strong>0</strong> · Accuracy <strong>—</strong></div>
+        </div>
+        <a class="enter-link" href="english.html">Start Practice →</a>
+      </article>
+
+      <article class="subject-card">
+        <div>
+          <div class="subj-top">
+            <span class="subj-badge">🧮 數學</span>
+            <span class="subj-wrong clean" id="wrong-math">錯題 0</span>
+          </div>
+          <h2 class="subj-name">小五數學練習本</h2>
+          <div class="subj-stat" id="stat-math">已作答 <strong>0</strong> 題 · 正確率 <strong>—</strong></div>
+        </div>
+        <a class="enter-link" href="math.html">開始練習 →</a>
+      </article>
+
+      <article class="subject-card">
+        <div>
+          <div class="subj-top">
+            <span class="subj-badge">🌍 常識</span>
+            <span class="subj-wrong clean" id="wrong-gs">錯題 0</span>
+          </div>
+          <h2 class="subj-name">小五常識練習本</h2>
+          <div class="subj-stat" id="stat-gs">已作答 <strong>0</strong> 題 · 正確率 <strong>—</strong></div>
+        </div>
+        <a class="enter-link" href="gs.html">開始練習 →</a>
+      </article>
+    </main>
+
+    <footer class="hub-footer">
+      <button type="button" class="foot-btn" id="exportBtn">💾 備份紀錄</button>
+      <button type="button" class="foot-btn" id="importBtn">📥 還原紀錄</button>
+      <input type="file" id="importFileInput" accept=".json" style="display:none;" />
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const SUBJECT_KEYS = {
+        chinese: 'p5_chinese_5b_stats_v1',
+        english: 'p5_eng_5a_workbook_v1',
+        math: 'p5_math_5a_workbook_v1',
+        gs: 'p5_gs_5a_workbook_v1'
+      };
+
+      function readSubjectStats(subj) {
+        try {
+          const raw = localStorage.getItem(SUBJECT_KEYS[subj]);
+          const d = raw ? JSON.parse(raw) : null;
+          if (!d || typeof d !== 'object') return { total: 0, correct: 0, wrong: 0 };
+          if (subj === 'chinese' || subj === 'gs') {
+            return {
+              total: Number(d.totalQ) || 0,
+              correct: Number(d.correctQ) || 0,
+              wrong: Array.isArray(d.wrongIds) ? d.wrongIds.length : 0
+            };
+          }
+          return {
+            total: Number(d.totalQuestions) || 0,
+            correct: Number(d.totalCorrect) || 0,
+            wrong: Array.isArray(d.wrongBank) ? d.wrongBank.length : 0
+          };
+        } catch (e) {
+          return { total: 0, correct: 0, wrong: 0 };
+        }
+      }
+
+      function renderHub() {
+        let sumTotal = 0;
+        let sumCorrect = 0;
+        let sumWrong = 0;
+
+        ['chinese', 'english', 'math', 'gs'].forEach((subj) => {
+          const st = readSubjectStats(subj);
+          sumTotal += st.total;
+          sumCorrect += st.correct;
+          sumWrong += st.wrong;
+
+          const acc = st.total > 0 ? `${Math.round((st.correct / st.total) * 100)}%` : '—';
+          const statEl = document.getElementById(`stat-${subj}`);
+          const wrongEl = document.getElementById(`wrong-${subj}`);
+          if (statEl) {
+            statEl.innerHTML = subj === 'english'
+              ? `Answered <strong>${st.total}</strong> · Accuracy <strong>${acc}</strong>`
+              : `已作答 <strong>${st.total}</strong> 題 · 正確率 <strong>${acc}</strong>`;
+          }
+          if (wrongEl) {
+            wrongEl.textContent = subj === 'english' ? `Wrong ${st.wrong}` : `錯題 ${st.wrong}`;
+            wrongEl.classList.toggle('clean', st.wrong === 0);
+          }
+        });
+
+        const overallAcc = sumTotal > 0 ? `${Math.round((sumCorrect / sumTotal) * 100)}%` : '—';
+        document.getElementById('overallSummary').textContent =
+          `累計 ${sumTotal} 題 · 正確率 ${overallAcc} · 錯題 ${sumWrong}`;
+      }
+
+      document.getElementById('exportBtn').addEventListener('click', () => {
+        const payload = { exportedAt: new Date().toISOString(), data: {} };
+        Object.keys(SUBJECT_KEYS).forEach((k) => {
+          payload.data[SUBJECT_KEYS[k]] = localStorage.getItem(SUBJECT_KEYS[k]) || null;
+        });
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `JiaYi_P5_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      });
+
+      const fileInput = document.getElementById('importFileInput');
+      document.getElementById('importBtn').addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const map = parsed && parsed.data ? parsed.data : parsed;
+            if (!map || typeof map !== 'object') throw new Error('Invalid format');
+            Object.values(SUBJECT_KEYS).forEach((key) => {
+              if (typeof map[key] === 'string') localStorage.setItem(key, map[key]);
+            });
+            renderHub();
+            alert('✅ 紀錄已還原！');
+          } catch (err) {
+            alert('⚠️ 檔案格式不正確，無法還原。');
+          }
+          fileInput.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      renderHub();
+      window.addEventListener('pageshow', renderHub);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,5211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>小五中文平板練習本（五上第 2 冊・我愛學語文版）</title>
+  <style>
+    :root {
+      --bg-page: #F7F2E8;
+      --bg-card: #FFFDF9;
+      --bg-soft: #EFE7D7;
+      --primary: #2B8A84;
+      --primary-dark: #1F6B66;
+      --primary-light: #E2F2F0;
+      --secondary: #2B6770;
+      --secondary-light: #E4F1F3;
+      --accent: #C77D2B;
+      --accent-light: #FDF2E2;
+      --text-main: #2A2623;
+      --text-muted: #655D56;
+      --border: #DFD5C3;
+      --success: #257A4B;
+      --success-bg: #E6F6EC;
+      --error: #C53030;
+      --error-bg: #FDECEC;
+      --warn: #B26A0E;
+      --warn-bg: #FFF5E1;
+      --shadow: 0 6px 20px rgba(58, 38, 28, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      min-height: 100dvh;
+      touch-action: manipulation;
+      line-height: 1.6;
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      gap: 16px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* 頂部語音與速查列 */
+    .voice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(58, 38, 28, 0.05);
+    }
+
+    .voice-bar-label {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .voice-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .voice-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .voice-lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .voice-lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(43, 138, 132, 0.25);
+    }
+
+    .notes-open-btn {
+      border: 2px solid var(--accent);
+      background: var(--accent-light);
+      color: #8E5010;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .notes-open-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Hero 橫幅 */
+    .hero {
+      background: linear-gradient(135deg, #2B8A84 0%, #3EA39C 100%);
+      color: #FFFDF9;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.45rem, 4vw, 2.05rem);
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.96rem;
+      opacity: 0.95;
+    }
+
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .hero-badge {
+      background: rgba(255, 253, 249, 0.18);
+      border: 1px solid rgba(255, 253, 249, 0.35);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* 通用卡片 */
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 儀表板統計 */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    @media (max-width: 620px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-box {
+      background: var(--bg-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    /* 分課複選面板 */
+    .quick-select-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px dashed var(--border);
+    }
+
+    .quick-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .quick-btn {
+      border: 1.5px solid var(--border);
+      background: #FAF6ED;
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quick-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      background: var(--primary-light);
+    }
+
+    .sel-summary {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #B4DAD6;
+    }
+
+    .lesson-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .lesson-group {
+      background: #FAF6ED;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 13px;
+    }
+
+    .lg-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .lg-title {
+      font-size: 0.94rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .lg-toggle-btn {
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .lg-toggle-btn.all-on {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+    }
+
+    .lesson-chip {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 9px 11px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lesson-chip:hover {
+      border-color: var(--primary);
+    }
+
+    .lesson-chip.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 2.5px rgba(43, 138, 132, 0.14);
+    }
+
+    .lc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .lc-name {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .lc-check {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      background: var(--bg-soft);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .lesson-chip.selected .lc-check {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .lc-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* 選項膠囊列 */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border);
+    }
+
+    .pill-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .pill-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* 按鈕樣式 */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 900;
+      padding: 13px 20px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      flex: 1 1 200px;
+      box-shadow: 0 4px 12px rgba(43, 138, 132, 0.25);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #fff;
+      flex: 0 1 auto;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-soft {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 2px solid var(--border);
+    }
+
+    .btn-danger-soft {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 2px solid #F3C4C4;
+      font-size: 0.86rem;
+      padding: 8px 14px;
+    }
+
+    /* 作答頁頂部進度列 */
+    .quiz-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 160px;
+    }
+
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2B8A84, #4DB6AC);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .q-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #B4DAD6;
+    }
+
+    .badge.type {
+      background: var(--secondary-light);
+      color: var(--secondary);
+      border-color: #BEDCE0;
+    }
+
+    .badge.exam {
+      background: var(--accent-light);
+      color: #8E5010;
+      border-color: #EBD1AE;
+    }
+
+    .speak-btn {
+      border: 2px solid var(--secondary);
+      background: var(--secondary-light);
+      color: var(--secondary);
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .q-prompt {
+      font-size: 1.16rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0 0 12px;
+      line-height: 1.68;
+    }
+
+    .q-subhint {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin: -6px 0 12px;
+      font-weight: 600;
+    }
+
+    /* 閱讀理解篇章卡片 */
+    .passage-box {
+      background: #FCF8EF;
+      border: 2px solid #DFD2B8;
+      border-left: 6px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      max-height: 290px;
+      overflow-y: auto;
+      font-size: 1rem;
+      line-height: 1.85;
+      color: #2B241E;
+    }
+
+    .passage-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .passage-p {
+      margin: 0 0 10px;
+      text-indent: 2em;
+    }
+
+    .passage-p:last-child {
+      margin-bottom: 0;
+    }
+
+    .p-num {
+      display: inline-block;
+      text-indent: 0;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      border-radius: 6px;
+      padding: 0 5px;
+      margin-right: 4px;
+    }
+
+    /* 1. 供詞填充 Wordbank */
+    .wb-sentence {
+      font-size: 1.1rem;
+      line-height: 2.15;
+      background: #FAF6EC;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .wb-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 88px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-bottom: 3px solid var(--primary);
+      background: #fff;
+      border-radius: 8px 8px 2px 2px;
+      color: var(--primary-dark);
+      font-weight: 900;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: all 0.15s ease;
+    }
+
+    .wb-blank.active-slot {
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(43, 138, 132, 0.2);
+    }
+
+    .wb-blank.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .wb-blank.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .wb-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .wb-chip {
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+      font-weight: 800;
+      padding: 9px 15px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .wb-chip.used {
+      opacity: 0.35;
+      border-style: dashed;
+      pointer-events: none;
+    }
+
+    /* 2. 不供詞填充 / 標點填空 */
+    .fill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fill-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: #FAF6EC;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.75;
+    }
+
+    .text-input {
+      flex: 0 1 180px;
+      min-width: 110px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      padding: 8px 12px;
+      border: 2.5px solid var(--border);
+      border-radius: 11px;
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(43, 138, 132, 0.15);
+    }
+
+    .text-input.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .text-input.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* 3. 分類題 */
+    .classify-buckets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 11px;
+      margin-bottom: 12px;
+    }
+
+    .bucket {
+      background: #FAF6EC;
+      border: 2.5px dashed var(--border);
+      border-radius: 15px;
+      padding: 11px;
+      min-height: 108px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bucket.ready-drop {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .bucket-title {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      text-align: center;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .bucket-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .classify-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: var(--bg-soft);
+      border-radius: 14px;
+    }
+
+    .c-chip {
+      border: 2px solid var(--secondary);
+      background: #fff;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .c-chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .c-chip.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .c-chip.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* 4. 配對題 */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 580px) {
+      .match-grid { grid-template-columns: 1fr; }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .match-btn {
+      border: 2px solid var(--border);
+      background: #FAF6EC;
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 800;
+      padding: 11px 13px;
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .match-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .match-btn.paired {
+      border-color: var(--secondary);
+      background: var(--secondary-light);
+      color: var(--secondary);
+    }
+
+    .match-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .match-btn.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .pair-tag {
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    /* 5. 多項選擇題 */
+    .mcq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mcq-opt {
+      border: 2px solid var(--border);
+      background: #FAF6EC;
+      color: var(--text-main);
+      font-size: 1.02rem;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .mcq-opt:hover {
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .mcq-opt.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .mcq-opt.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .mcq-opt.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .opt-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* 6. 改寫／續寫／短答自評 */
+    .textarea-input {
+      width: 100%;
+      min-height: 92px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      padding: 12px 14px;
+      border: 2.5px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--text-main);
+      font-family: inherit;
+      resize: vertical;
+      outline: none;
+    }
+
+    .textarea-input:focus {
+      border-color: var(--primary);
+    }
+
+    .model-box {
+      background: var(--warn-bg);
+      border: 2px solid #E8C78E;
+      border-radius: 14px;
+      padding: 12px 15px;
+      margin-top: 12px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .self-grade-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* 即時批改回饋框 */
+    .feedback-box {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 2px solid transparent;
+      font-size: 0.96rem;
+      line-height: 1.65;
+    }
+
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: var(--success-bg); border-color: var(--success); color: #195434; }
+    .feedback-box.no { background: var(--error-bg); border-color: var(--error); color: #8A1E1E; }
+
+    .feedback-title {
+      font-size: 1.04rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    /* 結算頁 */
+    .score-circle {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2B8A84, #3EA39C);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+      box-shadow: 0 8px 20px rgba(43, 138, 132, 0.28);
+    }
+
+    .score-num {
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .score-sub {
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .review-item {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: #FAF6EC;
+      font-size: 0.94rem;
+    }
+
+    .review-item.ok { border-left: 6px solid var(--success); }
+    .review-item.no { border-left: 6px solid var(--error); background: #FFF8F8; }
+
+    /* 速查筆記彈窗 */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 25, 20, 0.55);
+      z-index: 999;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      max-width: 780px;
+      width: 100%;
+      max-height: 86dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 1.06rem;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #fff;
+      font-size: 1.1rem;
+      font-weight: 900;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .note-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--bg-soft);
+      border-bottom: 1.5px solid var(--border);
+      overflow-x: auto;
+    }
+
+    .note-tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .note-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      font-size: 0.94rem;
+      line-height: 1.72;
+    }
+
+    .note-block {
+      background: #FAF6EC;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+    }
+
+    .note-block h4 {
+      margin: 0 0 6px;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+
+    .note-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      font-size: 0.88rem;
+    }
+
+    .note-table th, .note-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    .note-table th {
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+    }
+
+    /* 校內測驗模擬卷專區 */
+    .mock-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .mock-card {
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF3E3 100%);
+      border: 2px solid #DFC9A4;
+      border-top: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 4px 12px rgba(58, 38, 28, 0.06);
+    }
+
+    .mock-card.listen-card {
+      border-top-color: var(--secondary);
+    }
+
+    .mock-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .mock-badge {
+      font-size: 0.74rem;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .mock-card.listen-card .mock-badge {
+      background: var(--secondary);
+    }
+
+    .mock-pts {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .mock-title {
+      font-size: 1.02rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .mock-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .mock-actions {
+      display: flex;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .mock-actions .btn {
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      border-radius: 10px;
+    }
+
+    /* 計時器 */
+    .timer-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-light);
+      color: #8E5010;
+      border: 1.5px solid #E8C78E;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+    }
+
+    .timer-pill.show { display: inline-flex; }
+
+    /* 新題型 1：錯別字改正 */
+    .typo-box {
+      background: #FAF6EC;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.9;
+      margin-bottom: 12px;
+    }
+
+    .typo-char {
+      display: inline-block;
+      padding: 1px 4px;
+      margin: 0 1px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .typo-char:hover {
+      background: var(--accent-light);
+    }
+
+    .typo-char.picked {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+    }
+
+    .typo-char.correct-mark {
+      background: var(--success-bg);
+      color: var(--success);
+      border: 1.5px solid var(--success);
+    }
+
+    .typo-char.wrong-mark {
+      background: var(--error-bg);
+      color: var(--error);
+      border: 1.5px solid var(--error);
+    }
+
+    .typo-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    /* 新題型 2：排句成段 / 重組句子 */
+    .order-slots {
+      background: #FAF6EC;
+      border: 2px dashed var(--primary);
+      border-radius: 14px;
+      padding: 12px;
+      min-height: 82px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .order-pool {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .order-card {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      transition: all 0.14s ease;
+    }
+
+    .order-card:hover { border-color: var(--primary); }
+    .order-card.placed { border-color: var(--secondary); background: var(--secondary-light); }
+    .order-card.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .order-card.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error); }
+
+    .order-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* 新題型 3：非連續性文本圖表與 ○× 判斷 */
+    .chart-card {
+      background: #FCF8EF;
+      border: 2px solid #DFD2B8;
+      border-left: 6px solid var(--secondary);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      overflow-x: auto;
+    }
+
+    .chart-title {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--secondary);
+      margin-bottom: 8px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+
+    .data-table th, .data-table td {
+      border: 1.5px solid var(--border);
+      padding: 7px 9px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--secondary-light);
+      color: var(--secondary);
+      font-weight: 900;
+    }
+
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FAF6EC;
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      margin-bottom: 9px;
+      font-size: 0.98rem;
+      font-weight: 800;
+    }
+
+    .tf-btns {
+      display: flex;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .tf-btn {
+      width: 44px;
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #fff;
+      font-size: 1.1rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .tf-btn.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .tf-btn.correct { background: var(--success); border-color: var(--success); color: #fff; }
+    .tf-btn.wrong { background: var(--error); border-color: var(--error); color: #fff; }
+
+    /* 新題型 4：聆聽播放器卡片 */
+    .audio-card {
+      background: linear-gradient(135deg, #E8F4F5 0%, #F4FAFB 100%);
+      border: 2px solid #B6D8DD;
+      border-radius: 15px;
+      padding: 13px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .audio-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .audio-transcript {
+      display: none;
+      background: #fff;
+      border: 1.5px dashed #B6D8DD;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-main);
+    }
+
+    .audio-transcript.show { display: block; }
+
+    /* 字數計數器（20字串句 / 25字問答） */
+    .char-counter {
+      font-size: 0.84rem;
+      font-weight: 800;
+      margin-top: 6px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .char-counter.ok { color: var(--success); }
+
+    /* A4 列印樣式 */
+    #printSheet { display: none; }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .app, .modal-bg { display: none !important; }
+      #printSheet {
+        display: block !important;
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", serif;
+        font-size: 10.5pt;
+        line-height: 1.65;
+        color: #111;
+      }
+      .ps-header {
+        border-bottom: 2px solid #222;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+        text-align: center;
+      }
+      .ps-title { font-size: 15pt; font-weight: 900; }
+      .ps-sub { font-size: 9.5pt; color: #444; margin-top: 2px; }
+      .ps-meta {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+        font-size: 9.5pt;
+        font-weight: 700;
+      }
+      .ps-q {
+        margin-bottom: 12px;
+        page-break-inside: avoid;
+      }
+      .ps-q-title { font-weight: 800; margin-bottom: 4px; }
+      .ps-q-tag {
+        display: inline-block;
+        border: 1px solid #333;
+        padding: 0 5px;
+        font-size: 8.5pt;
+        margin-right: 6px;
+        border-radius: 3px;
+      }
+      .ps-wordbank {
+        border: 1px solid #555;
+        padding: 5px 8px;
+        margin: 4px 0 6px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        font-weight: 700;
+      }
+      .ps-line {
+        display: inline-block;
+        min-width: 72px;
+        border-bottom: 1.2px solid #111;
+        margin: 0 3px;
+      }
+      .ps-passage {
+        border: 1px solid #666;
+        padding: 7px 10px;
+        margin: 4px 0 6px;
+        font-size: 9.5pt;
+        background: #fafafa;
+      }
+      .ps-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 5px;
+      }
+      .ps-table th, .ps-table td {
+        border: 1px solid #333;
+        padding: 5px;
+        text-align: center;
+      }
+      .ps-match-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 18px;
+      }
+      .ps-short-line {
+        height: 24px;
+        border-bottom: 1px solid #666;
+        margin-bottom: 4px;
+      }
+      .ps-ans-page {
+        page-break-before: always;
+      }
+      .ps-ans-item {
+        margin-bottom: 7px;
+        font-size: 9.5pt;
+        border-bottom: 1px dashed #ccc;
+        padding-bottom: 5px;
+      }
+    }
+
+    /* ==========================================
+       v3 新增：首頁 5 格橫向分頁標籤（單元四～延伸一＋模擬卷專區）
+       ========================================== */
+    .home-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .home-tab-btn {
+      position: relative;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border-radius: 13px;
+      padding: 9px 6px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+    }
+
+    .home-tab-btn:active {
+      transform: scale(0.97);
+    }
+
+    .home-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(43, 138, 132, 0.25);
+    }
+
+    .home-tab-btn[data-tab="mock"].active {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(199, 125, 43, 0.28);
+    }
+
+    .tab-sel-count {
+      display: none;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      line-height: 1.3;
+    }
+
+    .tab-sel-count.show {
+      display: inline-block;
+    }
+
+    .home-tab-btn.active .tab-sel-count {
+      background: rgba(255, 255, 255, 0.26);
+      color: #FFFFFF;
+    }
+
+    #lessonGroups .lesson-group {
+      display: none;
+      animation: tabFadeIn 0.18s ease;
+    }
+
+    #lessonGroups .lesson-group.active {
+      display: block;
+    }
+
+    #mockExamPane {
+      display: none;
+      animation: tabFadeIn 0.18s ease;
+    }
+
+    #mockExamPane.active {
+      display: block;
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 680px) {
+      .home-tabs {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .home-tab-btn[data-tab="mock"] {
+        grid-column: span 2;
+      }
+      .home-tab-btn {
+        font-size: 0.84rem;
+        padding: 9px 4px;
+      }
+    }
+
+    /* ==========================================
+       v4 新增：精簡課次卡片、Segmented Control 設定列與底部固定開始列
+       ========================================== */
+    .lesson-chip {
+      padding: 10px 12px;
+      gap: 4px;
+    }
+
+    .lc-desc {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 緊湊設定列（Segmented Control） */
+    .control-row.settings-compact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px 14px;
+      align-items: start;
+      margin-top: 12px;
+      padding-top: 12px;
+    }
+
+    .setting-sub-label {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 0 0 6px;
+    }
+
+    .settings-compact-grid .pill-group {
+      display: grid;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    #countPills {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    #modePills {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .settings-compact-grid .pill-btn {
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-align: center;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+    }
+
+    .settings-compact-grid .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .settings-compact-grid .pill-btn.selected {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(43, 138, 132, 0.25);
+    }
+
+    .settings-compact-grid .pill-btn[data-mode="exam"].selected {
+      background: #2D6A9F;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(45, 106, 159, 0.25);
+    }
+
+    /* 首頁底部固定操作列（開始練習 + 重練錯題 + 列印 A4） */
+    #homeScreen {
+      padding-bottom: 8px;
+    }
+
+    .home-cta-row {
+      position: sticky;
+      bottom: 12px;
+      z-index: 40;
+      margin-top: 0;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: 0 8px 24px rgba(42, 53, 53, 0.14);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 9px;
+    }
+
+    .home-cta-row .btn {
+      flex: none;
+      width: 100%;
+      padding: 13px 10px;
+      font-size: 0.96rem;
+      border-radius: 14px;
+      white-space: nowrap;
+    }
+
+    .home-cta-row .btn-primary {
+      font-size: 1.08rem;
+    }
+
+    @media (max-width: 720px) {
+      .control-row.settings-compact-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .home-cta-row {
+        grid-template-columns: 1fr 1fr;
+        padding: 8px;
+        gap: 8px;
+      }
+      .home-cta-row .btn-primary {
+        grid-column: span 2;
+      }
+      .home-cta-row .btn {
+        padding: 12px 8px;
+        font-size: 0.92rem;
+      }
+    }
+
+    /* ==========================================
+       v5 新增：作答畫面沉浸化（收起頂部語音列＋平板橫向閱讀／圖表左文右題並排）
+       ========================================== */
+    body.in-quiz-mode .voice-bar {
+      display: none;
+    }
+
+    body.in-quiz-mode .app {
+      padding-top: 10px;
+      padding-bottom: 20px;
+    }
+
+    .quiz-quick-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-quick-btn {
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--primary-dark);
+      border-radius: 11px;
+      padding: 6px 10px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .quiz-quick-btn:active {
+      transform: scale(0.96);
+    }
+
+    .quiz-quick-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .quiz-quick-btn.notes-quick {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: #8E5010;
+    }
+
+    .q-body-layout,
+    .q-main-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #passageArea:empty {
+      display: none;
+    }
+
+    /* 平板橫向 / 寬螢幕：閱讀理解篇章與非連續性圖表自動「左文／表、右作答」並排 */
+    @media (min-width: 900px) {
+      .app.reading-wide {
+        max-width: 1200px;
+      }
+
+      .q-body-layout.has-split {
+        display: grid;
+        grid-template-columns: minmax(360px, 1.08fr) minmax(380px, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      .q-body-layout.has-split #passageArea {
+        position: sticky;
+        top: 12px;
+      }
+
+      .q-body-layout.has-split .passage-box,
+      .q-body-layout.has-split .chart-card {
+        max-height: calc(100dvh - 170px);
+        overflow-y: auto;
+        margin-bottom: 0;
+      }
+    }
+
+    .hub-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 11px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .hub-back-link:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .pause-btn {
+      border: 2px solid var(--accent);
+      background: var(--accent-light);
+      color: #8E5010;
+      font-size: 0.85rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: none;
+    }
+    .pause-btn.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- 頂部語音與速查列 -->
+    <div class="voice-bar">
+      <div style="display:inline-flex;align-items:center;gap:8px;"><a class="hub-back-link" href="index.html">🏠 總大廳</a><div class="voice-bar-label">📖 小五中文（五上第 2 冊）</div></div>
+      <div class="voice-bar-label">📖 小五中文（五上第 2 冊）</div>
+      <div class="voice-bar-right">
+        <div class="voice-switch" role="group" aria-label="朗讀語音選擇">
+          <button class="voice-lang-btn active" data-lang="zh-HK">粵語朗讀</button>
+          <button class="voice-lang-btn" data-lang="zh-CN">普通話</button>
+        </div>
+        <button class="notes-open-btn" id="openNotesBtn">📚 溫習重點速查</button>
+      </div>
+    </div>
+
+    <!-- 主頁 -->
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <h1>小五中文平板練習本</h1>
+        <p>《我愛學語文（第二版）》五年級上學期第 2 冊（5B）全冊互動溫習與星級閱讀</p>
+        <div class="hero-badges">
+          <span class="hero-badge">單元四：飛越名人村</span>
+          <span class="hero-badge">單元五：名家的散文</span>
+          <span class="hero-badge">單元六：民以食為天</span>
+          <span class="hero-badge">延伸一：大自然的話</span>
+        </div>
+      </div>
+
+      <!-- 學習統計儀表板 -->
+      <div class="card">
+        <div class="section-title" style="justify-content: space-between;">
+          <span>📊 學習進度總覽</span>
+          <button class="btn btn-danger-soft" id="clearRecordsBtn">清除紀錄</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="statTotal">0</div>
+            <div class="stat-lbl">累計作答題數</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statAcc">0%</div>
+            <div class="stat-lbl">平均正確率</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statWrong">0</div>
+            <div class="stat-lbl">待溫習錯題</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="statConquered">0</div>
+            <div class="stat-lbl">已攻克錯題</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 範圍與模式設定（5 格橫向分頁：單元四～延伸一＋模擬卷專區） -->
+      <div class="card">
+        <div class="section-title">🎯 選擇溫習課次或模擬卷（支援跨單元自由複選多課）</div>
+
+        <div class="home-tabs" id="homeTabs" role="tablist" aria-label="單元與模擬卷切換">
+          <button type="button" class="home-tab-btn active" data-tab="u4" role="tab" aria-selected="true"><span>📘 單元四</span><span class="tab-sel-count" data-tcnt="u4"></span></button>
+          <button type="button" class="home-tab-btn" data-tab="u5" role="tab" aria-selected="false"><span>📗 單元五</span><span class="tab-sel-count" data-tcnt="u5"></span></button>
+          <button type="button" class="home-tab-btn" data-tab="u6" role="tab" aria-selected="false"><span>📙 單元六</span><span class="tab-sel-count" data-tcnt="u6"></span></button>
+          <button type="button" class="home-tab-btn" data-tab="e1" role="tab" aria-selected="false"><span>🌿 延伸一</span><span class="tab-sel-count" data-tcnt="e1"></span></button>
+          <button type="button" class="home-tab-btn" data-tab="mock" role="tab" aria-selected="false"><span>🏫 模擬卷</span></button>
+        </div>
+
+        <div id="lessonSelectPane">
+          <div class="quick-select-bar">
+            <div class="quick-btns">
+              <button class="quick-btn" id="btnSelectAll">✅ 全選全冊</button>
+              <button class="quick-btn" id="btnSelectReading">📄 只選閱讀理解</button>
+              <button class="quick-btn" id="btnClearLessons">🧹 清除重選</button>
+            </div>
+            <div class="sel-summary" id="selSummary">已選 0 課（共 0 題）</div>
+          </div>
+
+          <div class="lesson-groups" id="lessonGroups"></div>
+
+          <div class="control-row settings-compact-grid">
+            <div class="setting-sub">
+              <div class="setting-sub-label">練習題數</div>
+              <div class="pill-group" id="countPills">
+                <button class="pill-btn" data-count="8">8 題</button>
+                <button class="pill-btn" data-count="12">12 題</button>
+                <button class="pill-btn" data-count="20">20 題</button>
+                <button class="pill-btn selected" data-count="999">全部</button>
+              </div>
+            </div>
+            <div class="setting-sub">
+              <div class="setting-sub-label">作答模式</div>
+              <div class="pill-group" id="modePills">
+                <button class="pill-btn selected" data-mode="practice">🎯 即時解析</button>
+                <button class="pill-btn" data-mode="exam">📝 模擬測驗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 校內測驗模擬卷專區（整合至第 5 分頁） -->
+        <div id="mockExamPane">
+          <p style="margin:2px 0 12px;font-size:0.86rem;color:var(--text-muted);font-weight:700;">
+            完整模擬校內評估卷題型：形近字、錯別字改正、粵語同音字讀音、排句成段、非連續性圖表 ○×、20字串句、25字問答與聆聽測驗。
+          </p>
+          <div class="mock-grid" id="mockGrid">
+            <div class="mock-card">
+              <div class="mock-head">
+                <span class="mock-badge">模擬綜合卷一</span>
+                <span class="mock-pts">滿分 100 分</span>
+              </div>
+              <div class="mock-title">單元四＋單元五綜合測驗模擬卷</div>
+              <div class="mock-desc">第 11–16 課｜形近字與錯別字、粵語讀音、條件複句、對偶修辭、排句成段、20字兩詞串句、25字課文問答與閱讀理解</div>
+              <div class="mock-actions">
+                <button class="btn btn-primary" onclick="startMockExam('mock1')">📝 開始模擬考</button>
+                <button class="btn btn-outline" onclick="printMockExam('mock1')">🖨️ 列印試卷</button>
+              </div>
+            </div>
+
+            <div class="mock-card">
+              <div class="mock-head">
+                <span class="mock-badge">模擬綜合卷二</span>
+                <span class="mock-pts">滿分 100 分</span>
+              </div>
+              <div class="mock-title">單元六＋延伸一綜合測驗模擬卷</div>
+              <div class="mock-desc">第 17–20 課＋延伸一｜錯別字改正、粵語多音字、引號標點、說明方法與順序、排句成段、非連續性圖表 ○×、25字問答與閱讀</div>
+              <div class="mock-actions">
+                <button class="btn btn-primary" onclick="startMockExam('mock2')">📝 開始模擬考</button>
+                <button class="btn btn-outline" onclick="printMockExam('mock2')">🖨️ 列印試卷</button>
+              </div>
+            </div>
+
+            <div class="mock-card listen-card">
+              <div class="mock-head">
+                <span class="mock-badge">模擬聆聽卷</span>
+                <span class="mock-pts">滿分 10 分</span>
+              </div>
+              <div class="mock-title">五上第 2 冊聆聽測驗模擬卷</div>
+              <div class="mock-desc">內建粵語／普通話錄音播報《中華飲食與大自然智慧》分享會，5 道核心細節與道理推理題，交卷後可展開完整文稿核對</div>
+              <div class="mock-actions">
+                <button class="btn btn-secondary" onclick="startMockExam('mock_listen')">🎧 開始聆聽考</button>
+                <button class="btn btn-outline" onclick="printMockExam('mock_listen')">🖨️ 列印試卷</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-row home-cta-row" id="homeCtaRow">
+        <button class="btn btn-primary" id="startBtn">🚀 開始練習</button>
+        <button class="btn btn-secondary" id="wrongBankBtn">🔁 重練錯題（<span id="wrongBtnCnt">0</span>）</button>
+        <button class="btn btn-outline" id="homePrintBtn">🖨️ 列印 A4 練習卷</button>
+      </div>
+    </section>
+
+    <!-- 作答頁 -->
+    <section id="quizScreen" class="screen">
+      <div class="quiz-top">
+        <button class="btn btn-soft" id="backHomeBtn" style="padding:8px 14px;font-size:0.9rem;">← 返回主頁</button>
+        <div class="progress-wrap">
+          <div class="progress-text">
+            <span id="quizUnitLabel">單元四</span>
+            <span id="quizStepLabel">第 1 / 12 題</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        </div>
+        <div class="timer-pill" id="quizTimer">⏱️ 00:00</div>
+        <div class="quiz-quick-actions">
+          <button type="button" class="quiz-quick-btn" id="quizVoiceQuickBtn" title="切換粵語／普通話朗讀">🔊 粵語</button>
+          <button type="button" class="quiz-quick-btn notes-quick" id="quizNotesQuickBtn" title="溫習重點速查">📚 速查</button>
+        </div>
+      </div>
+
+      <div class="card" id="questionCard">
+        <div class="q-meta">
+          <div class="q-badges">
+            <span class="badge" id="qChapterBadge">第 11 課</span>
+            <span class="badge type" id="qTypeBadge">供詞填充</span>
+            <span class="badge exam" id="qTagBadge" style="display:none;">TSA</span>
+          </div>
+          <div style="display:inline-flex;gap:6px;align-items:center;"><button class="speak-btn" id="speakBtn">🔊 朗讀題目</button><button type="button" class="pause-btn" id="pauseSpeechBtn">⏸ 暫停</button></div>
+        </div>
+
+        <div class="q-body-layout" id="qBodyLayout">
+          <div id="passageArea"></div>
+          <div class="q-main-col">
+            <div class="q-prompt" id="qPrompt"></div>
+            <div class="q-subhint" id="qSubhint"></div>
+            <div id="qBody"></div>
+
+            <div class="feedback-box" id="feedbackBox">
+              <div class="feedback-title" id="feedbackTitle"></div>
+              <div id="feedbackDetail"></div>
+            </div>
+
+            <div class="action-row" style="margin-top:16px;">
+              <button class="btn btn-primary" id="submitBtn">✅ 提交答案</button>
+              <button class="btn btn-secondary" id="nextBtn" style="display:none;flex:1;">下一題 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 結算頁 -->
+    <section id="resultScreen" class="screen">
+      <div class="card" style="text-align:center;">
+        <div class="score-circle">
+          <div class="score-num" id="resScore">0%</div>
+          <div class="score-sub" id="resFraction">0 / 0 題</div>
+        </div>
+        <h2 id="resTitle" style="margin:6px 0 4px;color:var(--primary-dark);">練習完成！</h2>
+        <p id="resDesc" style="margin:0;color:var(--text-muted);font-weight:700;"></p>
+        <div class="action-row" style="justify-content:center;margin-top:18px;">
+          <button class="btn btn-primary" id="resultHomeBtn" style="max-width:220px;">🏠 返回主頁</button>
+          <button class="btn btn-outline" id="resultPrintBtn">🖨️ 列印本次試卷與答案</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">📝 逐題對卷與解析</div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 溫習重點速查彈窗 -->
+  <div class="modal-bg" id="notesModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <span>📚 五上第 2 冊（5B）溫習重點速查手冊</span>
+        <button class="modal-close" id="closeNotesBtn">✕</button>
+      </div>
+      <div class="note-tabs">
+        <button class="note-tab active" data-ntab="u4">單元四・記人</button>
+        <button class="note-tab" data-ntab="u5">單元五・散文</button>
+        <button class="note-tab" data-ntab="u6">單元六・飲食說明</button>
+        <button class="note-tab" data-ntab="e1">延伸一・大自然</button>
+        <button class="note-tab" data-ntab="skills">修辭／說明／標點速查</button>
+      </div>
+      <div class="modal-body" id="noteContent"></div>
+    </div>
+  </div>
+
+  <!-- A4 紙本列印區 -->
+  <div id="printSheet"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 溫習重點速查筆記資料（緊扣 5B 課本與星級作業官方溫習表）
+    // =========================================================================
+    const NOTES_DATA = {
+      u4: `
+        <div class="note-block">
+          <h4>📌 單元四：飛越名人村（記人・直接與間接描寫）</h4>
+          <p><strong>必學課文</strong>：11《高錕與光纖》、12《籃球明星姚明》、13《雜交水稻之父袁隆平》（聆聽）、自讀《熱愛電影的許鞍華》。</p>
+          <p><strong>方框必學生字詞</strong>：貢獻、迅速、接觸、按部就班、堅毅、勇往直前、鍥而不捨、豐厚、不以為然、遠見卓識｜得天獨厚、艱苦、枯燥、垂頭喪氣、違背、批評、淘汰、落後、明確、目標、優秀、氣餒、勤奮、高峯。</p>
+        </div>
+        <div class="note-block">
+          <h4>🧠 核心語法與作法</h4>
+          <ul>
+            <li><strong>成語褒貶色彩</strong>：褒義（按部就班、勇往直前、遠見卓識、出類拔萃、不屈不撓、得天獨厚、百折不撓、見義勇為、大公無私）；貶義（江郎才盡、垂頭喪氣、半途而廢、魚目混珠、自相矛盾）；中性（筋疲力盡、不約而同）。</li>
+            <li><strong>條件複句分辨</strong>：<br>
+              ・「<strong>只要……，就……</strong>」（充分條件）：前分句條件一出現，就一定有後分句結果。<br>
+              ・「<strong>只有……，才……</strong>」（必要／惟一條件）：惟有前分句條件出現，才有後分句結果，沒有其他條件可達到。</li>
+            <li><strong>直接描寫 vs. 間接描寫</strong>：直接描寫透過主角的語言、行為、心理表現性格；間接描寫透過<strong>其他人物</strong>的評價、語言或行為側面烘托主角。</li>
+            <li><strong>詳略安排</strong>：與中心思想密切相關的材料詳寫（如高錕研究光纖與克服雜質困難），關係較疏的略寫（如求學經歷、不申請專利）。</li>
+          </ul>
+        </div>`,
+      u5: `
+        <div class="note-block">
+          <h4>📌 單元五：名家的散文（記事抒情）</h4>
+          <p><strong>必學課文</strong>：14《老藤椅》（金波）、15《桂花雨》（琦君）、16《媽媽喜歡吃魚頭》（聆聽）、自讀《背影》（朱自清）。</p>
+          <p><strong>方框必學生字詞</strong>：清理、歎息、精神煥發、安詳、美輪美奐、自作主張、不知所措｜故鄉、盛開、無論、迷人、成熟、新鮮、趕緊。（認讀重點：協調、擦拭、濃重、躊躇、囑託）</p>
+        </div>
+        <div class="note-block">
+          <h4>✨ 現代散文特點（與故事比較）</h4>
+          <table class="note-table">
+            <tr><th>比較項目</th><th>散文</th><th>故事</th></tr>
+            <tr><td>取材內容</td><td>大多是<strong>真實</strong>的（現實生活／親身體驗）</td><td>大多是<strong>虛構</strong>的（豐富想像）</td></tr>
+            <tr><td>情節要求</td><td><strong>不要求</strong>有完整情節，篇幅通常較短</td><td><strong>要求</strong>有完整情節</td></tr>
+            <tr><td>表達重點</td><td>重視運用<strong>修辭或表達手法</strong>，語言精煉優美</td><td>重視通過<strong>情節</strong>表現人物性格</td></tr>
+          </table>
+          <p><strong>重點修辭例句</strong>：對偶（用布條兒纏，用線繩兒綁）、擬人（老藤椅發出吱吱扭扭的歎息聲；桂花樹樣子笨笨的）、明喻（真像下雨，好香的雨呀）、對比（婷婷嫌舊扔掉 vs. 媽媽急得不知所措）、誇張（花開時那才是香飄十里）。</p>
+        </div>`,
+      u6: `
+        <div class="note-block">
+          <h4>📌 單元六：民以食為天（事物說明・順序與方法）</h4>
+          <p><strong>必學課文</strong>：17《豆腐頌》（林海音）、18《色香味俱全的中國菜》、19《春卷的故事》、20《東方的文明——筷子》（視聽）、自讀《大牌檔——香港文化的縮影》。</p>
+          <p><strong>方框必學生字詞</strong>：適宜、隨心所欲、鮮豔、奇異、允許、煎、焦黃、滋補、象徵、廉潔、平凡｜輝煌、烹調、遺產、精細、菜餚、美觀、垂涎三尺、不勝枚舉、酸、鹹、講究、博大精深｜傳統、捲、記載、沾濕、脆、千變萬化、滋味。</p>
+        </div>
+        <div class="note-block">
+          <h4>🍳 語文知識重點</h4>
+          <ul>
+            <li><strong>火部烹調動詞</strong>：煎、炒、炸、燒、烤、煨、燜、燉（火字旁／四點底）。</li>
+            <li><strong>食物四感官詞語</strong>：視覺（小巧玲瓏、金黃、碧綠、潔白、薄薄的）；嗅覺（香味四溢、香噴噴）；味覺（鮮甜、辛香、香脆、淡而無味）；觸覺（柔韌、稀稠合度、軟綿綿、爽滑）。</li>
+            <li><strong>引號三種作用</strong>：① 標明具有特殊含意的詞語（如「豆腐西施」、「之」字形、反語「大方」）；② 引用他人話語或諺語；③ 標明句中重要信息引起注意（如「中國豆腐」、「妙手回春」）。</li>
+            <li><strong>三種說明順序</strong>：時間順序（晉朝→唐朝→元朝→清朝）、空間順序（山腳→山腰→山上→山頂）、程序順序（第一步→第二步→第三步→最後一步）。</li>
+          </ul>
+        </div>`,
+      e1: `
+        <div class="note-block">
+          <h4>📌 延伸單元一：大自然的話（分類與比喻說明）</h4>
+          <p><strong>必學課文</strong>：一《大自然的文字》（伊林）、二《看雲識天氣》（朱泳燚）、三《動物遊戲之謎》（聆聽）、自讀《千奇百怪的動物語言》。</p>
+          <p><strong>方框必學生字詞</strong>：瞭解、學識、預報、蔚藍、建築、珊瑚、沉積、成千上萬｜籠罩、陰森、經驗、輕盈、消散、彷彿、識別、掌握、規律、複雜、依靠。</p>
+        </div>
+        <div class="note-block">
+          <h4>🌤️ 近義詞辨析與中華文化</h4>
+          <ul>
+            <li><strong>常考近義詞</strong>：知道（常用）／認識（正式莊重）／瞭解（深入透徹）；尋找（找尋物品）vs. 尋求（探求協助）；仰望（敬仰盼望）vs. 仰視（抬頭望）；永遠（時間不變）vs. 永恆（恆久）；觀察（細看）vs. 觀測（科學測量）；預測（推算）vs. 預報（預先報告）；依靠（憑藉工具／力量）vs. 依賴（過度倚靠他人）；輕盈（體態輕巧優美）vs. 輕巧（動作靈活）；經歷（親身經過的事）vs. 經驗（實踐累積的知識）。</li>
+            <li><strong>雲層演變（雨雪徵兆）</strong>：卷雲 → 卷層雲 → 高層雲 → 雨層雲。</li>
+            <li><strong>二十四節氣與傳統節日</strong>：同時是中國傳統節日的是<strong>清明</strong>（掃墓郊遊）和<strong>冬至</strong>（南方團聚吃飯、北方吃餃子）；最能幫助<strong>農夫</strong>安排農事。</li>
+            <li><strong>天氣諺語</strong>：「春天猴兒面，陰晴隨時變」、「雷公先唱歌，有雨也不多」、「冬至無雨一冬晴」、「早上烏雲蓋，無雨也風來」、「冷得早，回暖早」。</li>
+          </ul>
+        </div>`,
+      skills: `
+        <div class="note-block">
+          <h4>🧭 七大說明方法速查表</h4>
+          <table class="note-table">
+            <tr><th>說明方法</th><th>特點與例子</th></tr>
+            <tr><td><strong>定義說明</strong></td><td>用簡明扼要的語言概括本質特徵（如「雞蛋仔是一種香港地道的街頭小吃」）。</td></tr>
+            <tr><td><strong>分類說明</strong></td><td>按性質、功用分門別類逐一說明（如大自然的文字分天上、地上；中國菜四特點）。</td></tr>
+            <tr><td><strong>舉例說明</strong></td><td>以具體事例說明特點（如粵菜代表：清蒸魚、烤乳豬、鹽焗雞）。</td></tr>
+            <tr><td><strong>比喻說明</strong></td><td>以熟知事物比喻抽象事物（如豆腐像孫大聖七十二變；雲是天氣的「招牌」）。</td></tr>
+            <tr><td><strong>比較說明</strong></td><td>比較兩事物異同（如豆腐鈣質含量與牛奶相同；昔日炭爐與今電爐）。</td></tr>
+            <tr><td><strong>引用說明</strong></td><td>引用名人話語、諺語、古詩增強說服力（如引孟瑤、杜甫詩、江蘇諺語）。</td></tr>
+            <tr><td><strong>數字說明</strong></td><td>運用準確數字增強說服力（如積雲在兩千米左右的天空）。</td></tr>
+          </table>
+        </div>
+        <div class="note-block">
+          <h4>📊 圖像化閱讀策略</h4>
+          <ul>
+            <li><strong>表格</strong>：適合把資料以相同項目<strong>分類或比較</strong>（如比較蘋果和梨的異同、比較四種晴天雲）。</li>
+            <li><strong>概念圖</strong>：適合把有<strong>層級關係</strong>的資料分類，或描述事物的特性與人物性格。</li>
+            <li><strong>時間線</strong>：適合整理按<strong>時間順序</strong>演變的事物（如春卷由晉朝至清朝的演變）。</li>
+          </ul>
+        </div>`
+    };
+
+    // =========================================================================
+    // 2. 閱讀理解篇章庫（星級作業與自讀課文精選）
+    // =========================================================================
+    const PASSAGES = {
+      he: {
+        title: '女飛魚何詩蓓（記人）',
+        paragraphs: [
+          '香港「女飛魚」何詩蓓在第三十二屆夏季奧林匹克運動會中勇奪一百米及二百米自由泳兩面銀牌，凱旋而歸。她回港後與市民分享成長與備戰的點滴。',
+          '原來何詩蓓最初學習游泳時，也曾覺得日復一日的訓練十分沉悶刻板。後來，她結識了一羣志同道合的朋友，大家互相陪伴、鼓勵，才令她對游泳產生濃厚興趣，並主動鑽研游泳技巧。',
+          '十三歲那年，她立志成為全職運動員，並以參加奧林匹克運動會為目標。為了同時兼顧游泳和學業，她每天早上五時許起牀訓練，八時準時上學，並善用午飯後的空檔做功課和温習，從不鬆懈。',
+          '「全力以赴」是何詩蓓致勝的關鍵。二零一三年，世界錦標賽與她的校內考試日期重疊，她為了專心預備考試，毅然放棄參加世錦賽的機會。而在備戰奧運期間，她更暫別各種社交媒體，專心投入訓練，最終憑着堅毅精神與精湛泳術奪得兩面銀牌。談到成功祕訣，她認為最重要的是好好計劃時間表，以及得到父母給予的無限支持和鼓勵。'
+        ]
+      },
+      su: {
+        title: '神奇小子蘇樺偉（記人）',
+        paragraphs: [
+          '香港傷殘運動員蘇樺偉被譽為「神奇小子」，他在田徑場上屢創佳績，令人敬佩。然而，他出生時因患上黃疸病，雖獲救回，卻終身承受着痙攣和弱聽等後遺症。',
+          '年幼時，蘇樺偉需要接受長期的物理治療，學習站立和走路。憑着驚人的毅力，他不但追上普通人的步伐，更在十三歲時被教練潘健侶發掘，毅然加入香港傷殘田徑隊接受跑步訓練。',
+          '一九九六年亞特蘭大殘奧會上，蘇樺偉奪得男子接力賽金牌，讓他深切體會到只要努力就必有成果。往後十多年間，他在多屆殘奧會中奪得十多面獎牌，更多次打破世界紀錄，成功克服身體上的缺陷。',
+          '二零零八年北京殘奧會，蘇樺偉承受巨大壓力，前兩項賽事僅獲第三和第六名。面對失利，他沒有徘徊不前，反而堅定地說：「如果想着自己會輸，就不可能會贏。」在第三場比賽中，他竭盡全力衝過終點，最終奪冠並刷新世界紀錄，向世界展現永不放棄的精神。'
+        ]
+      },
+      congcong: {
+        title: '匆匆（節選）（朱自清・散文）',
+        paragraphs: [
+          '燕子去了，有再來的時候；楊柳枯了，有再青的時候；桃花謝了，有再開的時候。但是，聰明的，你告訴我，我們的日子為甚麼一去不復返呢？',
+          '不知道給了我多少日子，但我的手確乎是漸漸空虛了。在默默裏算着，八千多日子已經從我手中溜去；像針尖上一滴水滴在大海裏，我的日子滴在時間的流裏，沒有聲音，也沒有影子。我不禁頭涔涔而淚潸潸了。',
+          '太陽他有腳啊，輕輕悄悄地挪移了；我也茫茫然跟着旋轉。於是——洗手的時候，日子從水盆裏過去；吃飯的時候，日子從飯碗裏過去；默默時，便從凝然的雙眼前過去。我覺察他去的匆匆了，伸出手遮挽時，他又從遮挽着的手邊過去；天黑時，我躺在牀上，他便伶伶俐俐地從我身上跨過，從我腳邊飛去了。',
+          '聰明的，你告訴我，我們的日子為甚麼一去不復返呢？'
+        ]
+      },
+      beiying: {
+        title: '背影（節選）（朱自清・散文）',
+        paragraphs: [
+          '我與父親不相見已二年餘了，我最不能忘記的是他的背影。那年冬天，我回北京念書，父親因為事忙，本已說定不送我，叫旅館裏一個熟識的茶房陪我同去。但他終於不放心，頗躊躇了一會兒，最後還是決定自己送我去。',
+          '到了車站，父親忙着照看行李，又與腳夫講價錢。我那時真是聰明過分，總覺他說話不大漂亮，非自己插嘴不可。他給我揀定了靠車門的一張椅子，囑我路上小心，夜裏要警醒些，又囑託茶房好好照應我。我心裏暗笑他的迂；其實我那年已二十歲，北京已來往過兩三次，是沒有甚麼要緊的了。',
+          '我看見他戴着黑布小帽，穿着黑布大馬褂，深青布棉袍，蹣跚地走到鐵道邊，慢慢探身下去，尚不大難。可是他穿過鐵道，要爬上那邊月台，就不容易了。他用兩手攀着上面，兩腳再向上縮；他肥胖的身子向左微傾，顯出努力的樣子。這時我看見他的背影，我的淚很快地流下來了。過鐵道時，他先將買來的朱紅橘子散放在地上，自己慢慢爬下，再抱起橘子走。唉，我不知何時再能與他相見！'
+        ]
+      },
+      mooncake: {
+        title: '月餅（事物說明）',
+        paragraphs: [
+          '中秋節是中華民族重要的傳統節日，一家人聚首一堂賞月、吃月餅，洋溢着濃濃的節日氣氛。中國各地的傳統月餅各具特色，主要分為四大派別。',
+          '廣式月餅流行於華南一帶，如廣州、香港和澳門，外層皮薄有光澤，表面印有精緻的圖案花樣，餡料常見蓮蓉和豆沙；蘇式月餅盛行於山東、江蘇等華東地區，形狀呈半球形，外層為酥皮，餡料可甜可鹹，甜的有豆沙、五仁，鹹的有葱油、鮮肉；潮式月餅源於潮汕與閩南，最大特色是外層有螺旋形的酥皮，餡料多為芋泥和豆沙；京式月餅則流行於北京、天津等北方地區，外形呈球形或半球形，外層酥鬆，餡料包括乾果、果仁和豌豆等。',
+          '近年，香港還興起以嶄新方式製作的冰皮月餅。冰皮月餅不經烘烤，需要冷凍保存，餡料款式多樣，除了傳統的豆沙、芋泥外，還有奶黃、紫薯、芝麻等口味，深受年輕人喜愛。無論款式怎樣演變，月餅始終連繫着人們對團圓相聚的美好期盼。'
+        ]
+      },
+      nuomiji: {
+        title: '糯米雞（事物說明）',
+        paragraphs: [
+          '糯米雞是香港茶樓極受歡迎的粵式點心，它色、香、味俱全，匯聚了幾代飲食師傅的智慧。',
+          '相傳糯米雞起源於廣州街頭的宵夜攤檔。最初，小販用瓷碗裝入生糯米、醃製好的雞肉和香菇，再放進蒸籠隔水蒸熟。後來，因為瓷碗較重，而且每次用完都要經常清洗，十分不便，小販便改用荷葉來包裹材料。這樣既方便攜帶，又能為糯米雞增添淡淡的荷葉清香，而且不再受瓷碗大小限制，逐漸流傳至香港一帶。',
+          '由於傳統糯米雞體積較大，一個人不易吃完，香港酒樓便演變出「迷你版」的珍珠雞——把雞肉和豬肉切丁作餡，大小約為原來的一半，廣受食客歡迎。此外，糯米雞也流行於東南亞地區並融入本土特色，例如馬來西亞的雞窩包。'
+        ]
+      },
+      animal: {
+        title: '千奇百怪的動物語言（節選）（張奎杰・事物說明）',
+        paragraphs: [
+          '動物確實會「說話」，能用各種語言交換信息。人們都知道鳥雀會唱歌，並不稀罕，但原來鯨魚也會唱歌！科學家發現鯨魚在水中每次唱歌長達六到三十分鐘，返回原地時先唱去年的歌，再唱新內容的歌，還會發出吼叫、哀鳴等聲音表達喜怒哀樂。',
+          '動物的語言真是千奇百怪。螞蟻用的是一種「氣味語言」：牠們能集體列隊覓食、遷徙和儲糧，原來是靠彼此「碰頭」傳遞某種味道和信息，從而協調行動、組織生活。',
+          '蜜蜂用的則是一種「舞蹈語言」，就像啞人打手勢一樣完美，完全能表達出蜜蜂的全部「思想」。當第一隻蜜蜂採蜜回來後，便在羣蜂中間跳起舞來，根據蜜源的方向、距離和花蜜的多寡跳不同的舞步，通知夥伴前去採蜜。',
+          '研究動物語言雖然有趣且具科學價值，卻是一項十分艱苦的工作。有些科學家為了研究鯨魚語言，連續跟蹤半年之久；有的學者甚至成天和蛙、鴨、狗、猴生活在一起，長期觀察牠們的語言和行動。'
+        ]
+      },
+      xu: {
+        title: '熱愛電影的許鞍華（課本自讀・記人）',
+        paragraphs: [
+          '香港著名導演許鞍華曾六度獲得香港電影金像獎最佳導演、三奪金馬獎最佳導演，二零二零年更榮獲威尼斯電影節終身成就金獅獎，她在電影界的卓越成就毋庸置疑。',
+          '許鞍華一生專注電影，自小便狂熱地愛看世界各地不同類型的電影。讀大學碩士期間，她毅然前往英國修讀電影，畢業後由電視台輾轉踏入影圈。她坦言拍電影很艱苦，但不能拍電影會更苦。',
+          '她的拍攝態度十分認真，事前總是做足準備。例如拍攝電影《桃姐》時，劇組在真實的老人院取景，為了不打擾院友休息，每天只能拍攝四至六小時。她仔細準備每天的分鏡圖，最終維持了高效率與高質素。',
+          '她的作品題材廣泛，既改編小說或作家故事（如《傾城之戀》、《半生緣》），也愛從隨處可見的平凡小人物生活取材（如《天水圍的日與夜》、《桃姐》）。即使遇上票房低落、無人問津的艱難日子，她也從未放棄，轉做策劃、監製和大學任教，始終留在電影領域。影星劉德華曾評價她：「許導演在這個電影界是一本很重要的電影教科書，教的是對電影的態度。」'
+        ]
+      },
+      daipaidong: {
+        title: '大牌檔——香港文化的縮影（課本自讀・事物說明）',
+        paragraphs: [
+          '「大牌檔」在中國北方叫做「飯攤子」或「小吃攤子」，售賣牛雜麵、腸粉、小菜等平民美食。然而，吸引各色人等前來光顧大牌檔的，難道僅僅是各種美食嗎？',
+          '四十年代，香港政府把大牌檔牌照開放給窮困家庭。例如深水埗祥興麵檔的麥婆婆，憑着一雙手賣麵五十年，養活一家數口。這段歷史反映香港人生存掙扎的歷程，展示了堅忍不拔、逆境自強的奮鬥精神。',
+          '香港作家也斯曾說，食物最能反映香港文化的特色。大牌檔的「鴛鴦」、「菠蘿油」以及數十款中西合璧的套餐，正體現了香港人富創意、善於開拓、靈活應變的特質，也是中西文化交融的縮影。',
+          '雖然大牌檔環境簡陋，卻地點方便、上菜快、價廉物美，十分契合香港人重視效率、講求速度的口味；加上檔主與顧客天南地北地聊天，充滿濃厚人情味。大牌檔確實是香港人生活的寫照，香港文化的縮影。'
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 3. 五上第 2 冊完整互動題庫（涵蓋單元四、五、六、延伸一及星級閱讀）
+    // =========================================================================
+    const QUESTIONS = [
+      // ==================== 單元四：飛越名人村 ====================
+      {
+        id: 'u4_01', unit: 'u4', chapter: '第 11 課《高錕與光纖》', type: 'wordbank',
+        prompt: '【供詞填充】從課文詞語中選出適當詞語，完成以下短文。',
+        sentence: '疾病控制中心的職員迅速尋找跟病人[0]過的相關人士，並[1]地分析感染途徑，為控制傳染病作出很大的[2]。有人認為應給予他們[3]的酬勞，他們卻[4]地表示這是應盡的責任。',
+        pool: ['接觸', '鍥而不捨', '貢獻', '豐厚', '不以為然', '遠見卓識', '按部就班'],
+        answers: ['接觸', '鍥而不捨', '貢獻', '豐厚', '不以為然'],
+        explain: '「鍥而不捨」形容堅持不懈；「豐厚」形容酬勞優厚；「不以為然」指不認為如此，不在意。'
+      },
+      {
+        id: 'u4_02', unit: 'u4', chapter: '第 12 課《籃球明星姚明》', type: 'wordbank',
+        prompt: '【供詞填充】選出《籃球明星姚明》的課文詞語，填在適當的位置。',
+        sentence: '她擁有[0]的聲線，雖然初期的配音訓練既[1]又[2]，但她從沒有[3]，也沒有因受[4]而放棄，最終成為[5]的配音員。',
+        pool: ['得天獨厚', '艱苦', '枯燥', '氣餒', '批評', '優秀', '淘汰', '違背'],
+        answers: ['得天獨厚', '艱苦', '枯燥', '氣餒', '批評', '優秀'],
+        explain: '「得天獨厚」指獨具特別優越的先天條件；「艱苦」「枯燥」形容訓練困難單調；「氣餒」指失去勇氣。'
+      },
+      {
+        id: 'u4_03', unit: 'u4', chapter: '第 11–12 課（語文知識）', type: 'classify',
+        prompt: '【成語褒貶分類】判斷以下成語的感情色彩，把它們分類放入正確的框內。',
+        buckets: ['褒義成語（讚美）', '貶義成語（批評）', '中性成語（無褒貶）'],
+        items: [
+          { text: '按部就班', bucket: 0 },
+          { text: '遠見卓識', bucket: 0 },
+          { text: '出類拔萃', bucket: 0 },
+          { text: '不屈不撓', bucket: 0 },
+          { text: '江郎才盡', bucket: 1 },
+          { text: '垂頭喪氣', bucket: 1 },
+          { text: '半途而廢', bucket: 1 },
+          { text: '筋疲力盡', bucket: 2 },
+          { text: '不約而同', bucket: 2 }
+        ],
+        explain: '「按部就班、遠見卓識、出類拔萃、不屈不撓」帶讚美意（褒義）；「江郎才盡、垂頭喪氣、半途而廢」帶貶抑意（貶義）；「筋疲力盡、不約而同」屬客觀描述（中性）。'
+      },
+      {
+        id: 'u4_04', unit: 'u4', chapter: '第 11 課《高錕與光纖》', type: 'wordbank',
+        prompt: '【條件複句】選出適當的關聯詞（「只要……，就……。」或「只有……，才……。」）完成句子。',
+        sentence: '1. 體操運動其實不是很困難。[0]你堅持訓練，[1]可以把動作做得純熟。\n2. 每個人都會經歷失敗。我們[2]在經歷失敗時不氣餒，[3]會獲得成功。',
+        pool: ['只要', '就', '只有', '才'],
+        answers: ['只要', '就', '只有', '才'],
+        explain: '第 1 句表示有了「堅持訓練」這條件就一定能做好（充分條件：只要……就……）；第 2 句強調「不氣餒」是成功的必要條件（只有……才……）。'
+      },
+      {
+        id: 'u4_05', unit: 'u4', chapter: '第 11 課《高錕與光纖》', type: 'mcq',
+        prompt: '「只有減少玻璃的雜質，才能避免光波在傳送過程中逐漸減弱。」如果把句中的「只有……，才……」改為「只要……，就……」，意思會有甚麼分別？',
+        choices: [
+          '意思完全沒有分別，兩組關聯詞可以隨意互換。',
+          '改寫後表示「減少玻璃雜質」只是其中一個方法，可能還有其他方法。',
+          '改寫後表示「減少玻璃雜質」是惟一的方法，沒有其他替代方案。',
+          '改寫後句子會變成因果複句，不再表示條件關係。'
+        ],
+        answer: 1,
+        explain: '「只有……才……」強調惟一／必要條件；換成「只要……就……」後，代表「減少雜質」只是能達成結果的其中一個條件，意思會出現分別。'
+      },
+      {
+        id: 'u4_06', unit: 'u4', chapter: '第 11–12 課（人物描寫）', type: 'classify',
+        prompt: '【作法辨析】分辨以下句子運用了「直接描寫」還是「間接描寫」，放進正確的分類框。',
+        buckets: ['直接描寫（主角自身言行心理）', '間接描寫（透過他人言行烘托）'],
+        items: [
+          { text: '高錕心想：「怎可以那麼快便斷定光纖通訊沒有可為？」', bucket: 0 },
+          { text: '他鍥而不捨地反覆進行實驗，終於發現製作低雜質石英玻璃的方法。', bucket: 0 },
+          { text: '愛因斯坦三歲時仍然不會說話，只懂得牙牙學語。', bucket: 0 },
+          { text: '電子工程講座教授說：「我們應該永遠記住他的貢獻。」', bucket: 1 },
+          { text: '教練批評姚明「不會打球，甚至連怎麼跑都不會」。', bucket: 1 },
+          { text: '愛因斯坦尊稱伽利略為「現代科學之父」。', bucket: 1 }
+        ],
+        explain: '直接描寫從主角自己的語言、行為、心理入手；間接描寫則透過旁人（教授、教練、其他科學家）的評價或反應側面呈現主角特點。'
+      },
+      {
+        id: 'u4_07', unit: 'u4', chapter: '第 11 課《高錕與光纖》', type: 'match',
+        prompt: '【記人概念圖配對】把高錕與姚明的事例，與他們展現的性格特點配對起來。',
+        left: [
+          '高錕加入研究室，翻查文獻、訪問專家並訂立研究目標',
+          '高錕遭玻璃製作公司拒絕與眾人質疑，仍反覆實驗不放棄',
+          '高錕沒有為光纖研究成果申請專利和爭取收益',
+          '其他球員懶得彎腰撿球，姚明卻主動彎腰撿球、拼命追傳'
+        ],
+        right: [
+          '目標明確、有計劃',
+          '堅毅不屈',
+          '不重視金錢名利',
+          '勤奮認真、積極進取'
+        ],
+        answerMap: [0, 1, 2, 3],
+        explain: '記人文章透過具體事例展現性格：訂目標查文獻（目標明確）、遭拒仍實驗（堅毅）、不申請專利（不重名利）、主動撿球（勤奮認真）。'
+      },
+      {
+        id: 'u4_08', unit: 'u4', chapter: '第 11 課《高錕與光纖》', type: 'mcq',
+        prompt: '在《高錕與光纖》一文中，作者為何「詳寫」研究光纖及解決玻璃雜質的經過，而「略寫」高錕的求學時期？',
+        choices: [
+          '因為作者忘記了高錕求學時期的詳細資料。',
+          '因為詳略安排根據文章中心思想決定，研究經過最能突出高錕的堅毅與貢獻。',
+          '因為記人文章規定開頭和結尾一定要簡略。',
+          '因為高錕小時候沒有做過任何科學實驗。'
+        ],
+        answer: 1,
+        explain: '內容的詳略安排是根據中心思想決定的：與中心思想密切相關的材料要詳寫，關係較疏的則略寫，以突出主題。'
+      },
+      {
+        id: 'u4_09', unit: 'u4', chapter: '單元四總結與評估', type: 'mcq',
+        prompt: '《高錕與光纖》和《籃球明星姚明》兩篇記人課文，較少運用下列哪一種人物描寫手法？',
+        choices: [
+          '行為描寫',
+          '語言描寫',
+          '外貌描寫',
+          '透過他人評價作間接描寫'
+        ],
+        answer: 2,
+        explain: '兩篇課文均較少用外貌描寫，因為讀者通常已熟悉名人的外貌，寫名人會集中詳寫其性格特點、事跡與貢獻。'
+      },
+      {
+        id: 'u4_10', unit: 'u4', chapter: '第 13 課《雜交水稻之父袁隆平》', type: 'mcq',
+        prompt: '根據《雜交水稻之父袁隆平》，下列哪一項最能表現袁隆平「不畏艱辛」的性格？',
+        choices: [
+          '他在讀書時非常愛發問，畢業後立志成為一名教師。',
+          '他在十年間做了十多萬次實驗，一天往田裏走多次，汗流浹背從不叫苦。',
+          '他把研究成果交給國際水稻研究所所長斯瓦米納森。',
+          '他因為稻穀收成減少而決定改種其他農作物。'
+        ],
+        answer: 1,
+        explain: '袁隆平十年間做十多萬次實驗、一天多次下田、汗流浹背沒叫苦，充分展現不畏艱辛的精神（註：他立志學農改善農業，並非立志當教師）。'
+      },
+      {
+        id: 'u4_11', unit: 'u4', chapter: '單元四（續寫句子）', type: 'rewrite',
+        prompt: '【條件複句續寫】請運用「只有……，才……」的句式，完成以下句子：',
+        subhint: '句子開頭：同學只有參加了籃球訓練班，＿＿＿＿＿＿＿＿＿＿。',
+        modelAnswer: '同學只有參加了籃球訓練班，才可以代表我班參加校際比賽。（或：才可以在放學後使用學校的籃球場。）',
+        explain: '「只有……，才……」需在後半句加上「才」，並寫出必須具備前半句條件才能達成的結果。'
+      },
+      // 單元四閱讀理解（同時歸入 reading 專區）
+      {
+        id: 'u4_r1', unit: 'u4', isReading: true, passageKey: 'he', chapter: '閱讀理解四《女飛魚何詩蓓》', type: 'fill', examTag: 'TSA',
+        prompt: '【詞語提取】閱讀《女飛魚何詩蓓》，從文中找出適當的詞語填在橫線上：',
+        items: [
+          { before: '1. 獲勝的部隊', after: '而歸，受到羣眾熱烈歡迎。', accept: ['凱旋'] },
+          { before: '2. 文中哪一個四字詞語有「彼此興趣、志向相同」的意思？', after: '', accept: ['志同道合'] }
+        ],
+        explain: '第 1 段「凱旋而歸」指戰勝歸來；第 2 段「志同道合」指志趣相同、意見一致。'
+      },
+      {
+        id: 'u4_r2', unit: 'u4', isReading: true, passageKey: 'he', chapter: '閱讀理解四《女飛魚何詩蓓》', type: 'mcq', examTag: 'TSA',
+        prompt: '根據《女飛魚何詩蓓》第 4 段，下列哪兩項事情最能表現她「全力以赴、專心致志」的性格？',
+        choices: [
+          '她最初覺得游泳沉悶刻板，並跟朋友聊天玩樂。',
+          '她為了預備考試放棄世錦賽，以及備戰奧運時暫別社交媒體。',
+          '她每天早上八時上學，並在午飯後跟朋友一起游泳。',
+          '她回港後接受電視台訪問，分享游泳技巧。'
+        ],
+        answer: 1,
+        explain: '文中第 4 段以「放棄世錦賽專心備考」及「備戰奧運暫別社交媒體」兩件事，體現她全力以赴、專心致志的態度。'
+      },
+      {
+        id: 'u4_r3', unit: 'u4', isReading: true, passageKey: 'su', chapter: '評估閱讀《神奇小子蘇樺偉》', type: 'fill', examTag: 'TSA',
+        prompt: '【詞語提取】閱讀《神奇小子蘇樺偉》，從文中找出適當的詞語填在橫線上：',
+        items: [
+          { before: '1. 傑強在商店門口', after: '，考慮着要不要進去。', accept: ['徘徊'] },
+          { before: '2. 文中哪一個詞語有「堅決而不猶豫」的意思？', after: '', accept: ['毅然'] }
+        ],
+        explain: '「徘徊」指在一個地方來回走動、猶豫不決；「毅然」指堅決、毫不猶豫。'
+      },
+      {
+        id: 'u4_r4', unit: 'u4', isReading: true, passageKey: 'su', chapter: '評估閱讀《神奇小子蘇樺偉》', type: 'mcq', examTag: 'HKAT',
+        prompt: '在《神奇小子蘇樺偉》第 4 段中，引用蘇樺偉的話「如果想着自己會輸，就不可能會贏」，目的是甚麼？',
+        choices: [
+          '說明蘇樺偉的性格十分驕傲，從不把對手放在眼裏。',
+          '指出蘇樺偉奪得冠軍的跑步技巧。',
+          '突出蘇樺偉面對壓力時永不放棄的精神和決心。',
+          '解釋蘇樺偉在前兩項賽事失利的原因。'
+        ],
+        answer: 2,
+        explain: '引用蘇樺偉的話屬直接語言描寫，旨在突出他在前兩場失利後仍保持信念、永不放棄的堅毅決心。'
+      },
+
+      // ==================== 單元五：名家的散文 ====================
+      {
+        id: 'u5_01', unit: 'u5', chapter: '第 14 課《老藤椅》', type: 'wordbank',
+        prompt: '【供詞填充】從《老藤椅》課文詞語中選出適當詞語填入句子。',
+        sentence: '1. 我們要到別人家玩耍，應先得父母准許，不能[0]。\n2. 陳婆婆[1]地躺在靠椅上，傾聽着往日的樂曲。\n3. 裝飾得[2]的酒店外牆，在舊區裏格外耀眼。\n4. 小妹妹發現迷路了，急得[3]，放聲大哭起來。',
+        pool: ['自作主張', '安詳', '美輪美奐', '不知所措', '歎息', '精神煥發'],
+        answers: ['自作主張', '安詳', '美輪美奐', '不知所措'],
+        explain: '「自作主張」指不徵求意見自己決定；「安詳」形容神態平靜從容；「美輪美奐」形容建築高大華麗；「不知所措」指不知該怎麼辦。'
+      },
+      {
+        id: 'u5_02', unit: 'u5', chapter: '第 14 課《老藤椅》', type: 'fill',
+        prompt: '【以詞代義】請寫出《老藤椅》中能取代括號內解釋的課文詞語：',
+        items: [
+          { before: '1. 我家的牆壁和家具顏色【和諧一致、配合得當】→', after: '', accept: ['協調'] },
+          { before: '2. 媽媽把桌椅【擦抹、清潔】得乾乾淨淨 →', after: '', accept: ['擦拭'] },
+          { before: '3. 打開渠蓋後飄來一陣【濃郁和強烈】的臭味 →', after: '', accept: ['濃重'] }
+        ],
+        explain: '課文認讀重點詞語：「協調」（和諧配合）、「擦拭」（擦抹清潔）、「濃重」（氣味或色彩濃厚）。'
+      },
+      {
+        id: 'u5_03', unit: 'u5', chapter: '第 15 課《桂花雨》', type: 'wordbank',
+        prompt: '【短文填充】選出《桂花雨》課文詞語完成短文。',
+        sentence: '暑假時，我們隨母親返回[0]增城。沿途萬花[1]，當時正是荔枝[2]的季節。在外婆催促下，我們[3]使勁採摘，[4]的荔枝果肉像[5]的珍珠一樣吸引人。',
+        pool: ['故鄉', '盛開', '成熟', '趕緊', '新鮮', '迷人', '無論'],
+        answers: ['故鄉', '盛開', '成熟', '趕緊', '新鮮', '迷人'],
+        explain: '這些皆為第 15 課《桂花雨》方框必學詞語，注意「故鄉」「成熟」「趕緊」的字形與搭配。'
+      },
+      {
+        id: 'u5_04', unit: 'u5', chapter: '第 14 課《老藤椅》（對偶）', type: 'match',
+        prompt: '【對偶句配對】把上句和結構工整、意思呼應的下句配對成完整的對偶句。',
+        left: [
+          '用布條兒纏，',
+          '風輕悄悄的，',
+          '路遙知馬力，',
+          '海內存知己，'
+        ],
+        right: [
+          '用線繩兒綁。',
+          '草軟綿綿的。',
+          '日久見人心。',
+          '天涯若比鄰。'
+        ],
+        answerMap: [0, 1, 2, 3],
+        explain: '對偶要求字數相等、結構相同、詞性相對，讀起來節奏鮮明、抑揚頓挫。'
+      },
+      {
+        id: 'u5_05', unit: 'u5', chapter: '第 14–15 課（修辭手法）', type: 'classify',
+        prompt: '【修辭分類】判斷以下課文及作業例句分別運用了哪種修辭手法。',
+        buckets: ['擬人', '比喻（明喻）', '誇張', '對比'],
+        items: [
+          { text: '老藤椅老得發出了吱吱扭扭的歎息聲。', bucket: 0 },
+          { text: '桂花樹的樣子笨笨的，不像梅樹那樣有姿態。', bucket: 0 },
+          { text: '蝴蝶竟害羞得馬上飛走了。', bucket: 0 },
+          { text: '大雨就像斷了線的珠子不停地落下。', bucket: 1 },
+          { text: '「啊！真像下雨，好香的雨呀！」', bucket: 1 },
+          { text: '杭州小山全是桂花樹，花開時那才是香飄十里。', bucket: 2 },
+          { text: '我累極了，眼皮繫上了千斤重的大石。', bucket: 2 },
+          { text: '婷婷嫌舊扔掉老藤椅，媽媽知道後卻急得不知所措去垃圾站找。', bucket: 3 }
+        ],
+        explain: '擬人賦予事物人的動作神態（歎息、笨笨、害羞）；明喻有喻詞「像／就像」；誇張故意言過其實（香飄十里、千斤重）；對比把兩種相反態度並列突顯感情。'
+      },
+      {
+        id: 'u5_06', unit: 'u5', chapter: '第 14–15 課（散文特點）', type: 'mcq',
+        prompt: '下列哪一項【不是】現代散文的特點？',
+        choices: [
+          '內容大多是真實的，取材自現實生活或作者的親身體驗。',
+          '篇幅通常較短，不要求有完整曲折的故事情節。',
+          '內容大多是虛構的，必須有完整的開端、高潮和結局。',
+          '重視運用多種修辭手法，語言精煉優美，情景交融。'
+        ],
+        answer: 2,
+        explain: '「內容多虛構、要求完整情節」是「故事」的特點；現代散文多寫真實生活片段，不要求完整情節，重在以精煉優美的語言抒發真摯感情。'
+      },
+      {
+        id: 'u5_07', unit: 'u5', chapter: '第 14 課《老藤椅》', type: 'mcq',
+        prompt: '《老藤椅》第 1 段先寫婷婷把老藤椅扔掉了，後面才回憶外祖母和媽媽修補老藤椅的往事。這種記敘次序屬於甚麼手法？',
+        choices: [
+          '順敘法',
+          '倒敘法',
+          '空間順序',
+          '程序順序'
+        ],
+        answer: 1,
+        explain: '把事情的結果（扔掉老藤椅）提前寫在開頭，再回溯前因經過，稱為「倒敘法」，能製造懸念、吸引讀者。'
+      },
+      {
+        id: 'u5_08', unit: 'u5', chapter: '第 15 課《桂花雨》', type: 'mcq',
+        prompt: '《桂花雨》中母親說杭州的桂花再香，「也比不上家鄉院子裏的桂花」，這句話真正表達了甚麼感情？',
+        choices: [
+          '家鄉的土壤比杭州更肥沃，種出來的桂花品種更名貴。',
+          '母親對家鄉懷有深厚的感情和思念，所以覺得家鄉的一切最美好。',
+          '母親不喜歡杭州的天氣，覺得杭州太常打颱風。',
+          '杭州的桂花沒有用來做糕餅和泡茶。'
+        ],
+        answer: 1,
+        explain: '這是「借物抒情」，並非客觀比較香氣濃淡，而是因家鄉桂花承載了生活記憶與鄉情，表達母親深切的思鄉之情。'
+      },
+      {
+        id: 'u5_09', unit: 'u5', chapter: '第 16 課《媽媽喜歡吃魚頭》', type: 'mcq',
+        prompt: '《媽媽喜歡吃魚頭》中，外婆、媽媽和妻子做了母親後都用温和的語氣說「喜歡吃魚頭」，作者寫這篇散文主要想表達甚麼？',
+        choices: [
+          '魚頭的營養價值比魚肚更高，越長大越懂得欣賞。',
+          '讚揚女性刻苦耐勞、善於烹調鰱魚的廚藝。',
+          '表達母愛偉大無私，母親總是把最好的東西留給孩子。',
+          '說明每個家庭的飲食習慣都會代代遺傳。'
+        ],
+        answer: 2,
+        explain: '從飯桌上常剩下魚頭可見魚頭其實不好吃，三代母親自稱喜歡吃魚頭，全為了把鮮美的魚肉留給孩子，體現無私的母愛。'
+      },
+      {
+        id: 'u5_10', unit: 'u5', chapter: '單元五（修辭改寫）', type: 'rewrite',
+        prompt: '【改寫句子】請把以下句子改寫成「明喻句」或「擬人句」（二選一作答，或兩句都寫）：',
+        subhint: '原句 A（改明喻）：荷塘中長滿了又圓又大，綠油油的荷葉。\n原句 B（改擬人）：荷葉和荷花在微風的吹拂下輕輕擺動。',
+        modelAnswer: '【明喻參考】荷塘中長滿了荷葉，好像一個個碧綠的大圓盤。\n【擬人參考】荷葉和荷花在微風的吹拂下翩翩起舞。',
+        explain: '明喻需使用「好像／彷彿／猶如」等喻詞並配貼切喻體（如大圓盤）；擬人則把荷葉荷花當作人來寫（如翩翩起舞、招手微笑）。'
+      },
+      // 單元五閱讀理解
+      {
+        id: 'u5_r1', unit: 'u5', isReading: true, passageKey: 'congcong', chapter: '閱讀理解五《匆匆》', type: 'fill', examTag: 'TSA',
+        prompt: '【詞語提取】閱讀朱自清《匆匆（節選）》，從文中找出適當的詞語填在橫線上：',
+        items: [
+          { before: '1. 妹妹', after: '地唱着歌，跳着舞，就像一隻活潑的小蝴蝶。', accept: ['伶伶俐俐'] },
+          { before: '2. 文中哪一個詞語有「圍繞一個點轉動」的意思？', after: '', accept: ['旋轉'] }
+        ],
+        explain: '「伶伶俐俐」形容輕快靈活的樣子；「旋轉」指圍繞一點轉動。'
+      },
+      {
+        id: 'u5_r2', unit: 'u5', isReading: true, passageKey: 'congcong', chapter: '閱讀理解五《匆匆》', type: 'mcq', examTag: 'HKAT',
+        prompt: '《匆匆（節選）》運用了以下哪些修辭手法？\n(i) 設問　(ii) 排比　(iii) 擬人　(iv) 比喻',
+        choices: [
+          '(i) 和 (ii)',
+          '(ii) 和 (iv)',
+          '(i)、(ii) 和 (iii)',
+          '以上全部皆是'
+        ],
+        answer: 3,
+        explain: '文中「燕子去了…楊柳枯了…桃花謝了…」是排比；「太陽他有腳啊…跨過、飛去」是擬人；「像針尖上一滴水滴在大海裏」是比喻；首尾追問時間為何一去不復返含設問色彩。'
+      },
+      {
+        id: 'u5_r3', unit: 'u5', isReading: true, passageKey: 'beiying', chapter: '自讀《背影（節選）》', type: 'fill', examTag: 'TSA',
+        prompt: '【詞語提取】閱讀朱自清《背影（節選）》，從文中找出適當的詞語填在橫線上：',
+        items: [
+          { before: '1. 媽媽', after: '我要拿穩剛買的生日蛋糕，不要搖來搖去。', accept: ['囑託'] },
+          { before: '2. 文中哪一個詞語有「猶豫不決，拿不定主意」的意思？', after: '', accept: ['躊躇'] }
+        ],
+        explain: '「囑託」指託付照應；「躊躇」指猶豫不決。'
+      },
+      {
+        id: 'u5_r4', unit: 'u5', isReading: true, passageKey: 'beiying', chapter: '自讀《背影（節選）》', type: 'mcq',
+        prompt: '《背影（節選）》的中心思想是甚麼？',
+        choices: [
+          '描寫父親的衣着外貌，批評他不懂得與腳夫講價。',
+          '記述父親在火車站給「我」送行和買橘子，表達父親的關懷，抒發「我」對父親的思念。',
+          '說明「我」二十歲時非常聰明，能獨立往返北京。',
+          '介紹車站月台與鐵道的建築設計。'
+        ],
+        answer: 1,
+        explain: '全文透過父親親送車站與攀爬月台買橘子的背影，展現深沉的父愛及作者事後的懷念與感動。'
+      },
+
+      // ==================== 單元六：民以食為天 ====================
+      {
+        id: 'u6_01', unit: 'u6', chapter: '第 17 課《豆腐頌》', type: 'wordbank',
+        prompt: '【供詞填充】從《豆腐頌》課文詞語中選出適當詞語完成句子。',
+        sentence: '1. 如果時間[0]，老師會讓得獎者逐一上台領獎。\n2. 竹是高尚正直的[1]。\n3. 公務人員應該具有[2]的優良品格。\n4. 海南島陽光充足，[3]植物生長，開滿[4]的花朵。',
+        pool: ['允許', '象徵', '廉潔', '適宜', '鮮豔', '隨心所欲', '滋補'],
+        answers: ['允許', '象徵', '廉潔', '適宜', '鮮豔'],
+        explain: '留意「廉潔」（清廉不貪污）與「適宜」（合適）的用法。'
+      },
+      {
+        id: 'u6_02', unit: 'u6', chapter: '第 18 課《色香味俱全的中國菜》', type: 'fill',
+        prompt: '【以詞代義】請寫出第 18 課中能取代括號內解釋的四字成語：',
+        items: [
+          { before: '1. 何伯伯樂善好施，善舉【不能一個個地列出來】→', after: '', accept: ['不勝枚舉'] },
+          { before: '2. 新鮮杧果的香氣讓我【嘴邊掛着長長的口水】→', after: '', accept: ['垂涎三尺'] },
+          { before: '3. 中國武術內容【廣博而高深】，一輩子也學不完 →', after: '', accept: ['博大精深'] }
+        ],
+        explain: '三個成語皆為第 18 課必學方框詞語：不勝枚舉、垂涎三尺、博大精深。'
+      },
+      {
+        id: 'u6_03', unit: 'u6', chapter: '第 19 課《春卷的故事》', type: 'wordbank',
+        prompt: '【供詞填充】選出《春卷的故事》課文詞語填入橫線。',
+        sentence: '1. 根據古書[0]，剪紙是一種民間的[1]工藝。\n2. 鳳凰山日出的景象[2]，令人目不暇給。\n3. 剛炸好的春卷又香又[3]，「咕嚕肉」則讓人嘗到酸甜的[4]。',
+        pool: ['記載', '傳統', '千變萬化', '脆', '滋味', '沾濕', '捲'],
+        answers: ['記載', '傳統', '千變萬化', '脆', '滋味'],
+        explain: '「記載」指記錄在書冊中；「傳統」指世代相傳的風俗技藝；「千變萬化」形容變化極多。'
+      },
+      {
+        id: 'u6_04', unit: 'u6', chapter: '第 17 課（標點：引號用法）', type: 'classify',
+        prompt: '【引號作用分類】判斷以下各句中引號的作用，放進正確的分類框內。',
+        buckets: ['標明特殊含意／反語', '引用他人話語／諺語', '標明句中重要信息'],
+        items: [
+          { text: '「豆腐西施」是說貌美的貧家女。', bucket: 0 },
+          { text: '弟弟把摔壞了的玩具送給我，真是「大方」啊！', bucket: 0 },
+          { text: '斑馬線兩旁有「之」字形的白線。', bucket: 0 },
+          { text: '江蘇有句諺語：「吃肉不如吃豆腐，又省錢又滋補。」', bucket: 1 },
+          { text: '民間有句諺語：「台上一分鐘，台下十年功。」', bucket: 1 },
+          { text: '它是平民的，但並不平凡，我們的「中國豆腐」！', bucket: 2 },
+          { text: '人們常常用「妙手回春」來讚揚醫生的高明醫術。', bucket: 2 }
+        ],
+        explain: '引號三大核心作用：特殊含意（稱號、形狀借代、反語）、直接引用他人名言諺語、突出強調重要信息。'
+      },
+      {
+        id: 'u6_05', unit: 'u6', chapter: '第 19 課（食物感官詞語）', type: 'classify',
+        prompt: '【食物感官詞語分類】把以下形容食物的詞語按視覺、嗅覺、味覺、觸覺分類。',
+        buckets: ['視覺（形狀顏色）', '嗅覺（氣味）', '味覺（味道）', '觸覺（口感質地）'],
+        items: [
+          { text: '小巧玲瓏', bucket: 0 },
+          { text: '金黃', bucket: 0 },
+          { text: '碧綠', bucket: 0 },
+          { text: '香味四溢', bucket: 1 },
+          { text: '香噴噴', bucket: 1 },
+          { text: '淡而無味', bucket: 2 },
+          { text: '鮮甜', bucket: 2 },
+          { text: '鹹淡適中', bucket: 2 },
+          { text: '軟綿綿', bucket: 3 },
+          { text: '爽滑', bucket: 3 }
+        ],
+        explain: '視覺看外形色澤；嗅覺聞香氣；味覺嘗酸甜苦辣鹹；觸覺感受軟硬滑脆的口感。'
+      },
+      {
+        id: 'u6_06', unit: 'u6', chapter: '第 17–19 課（七大說明方法）', type: 'match',
+        prompt: '【說明方法配對】把課文例句與所運用的說明方法正確配對。',
+        left: [
+          '它像孫大聖，七十二變，卻傲然保持着它的本體。',
+          '豆腐中的鈣質含量和牛奶相同，適合孕婦和嬰幼兒食用。',
+          '女作家孟瑤說：「它潔白，是視覺上的美……」',
+          '春卷是用薄麵皮捲着餡料油炸而成的中國民間傳統小吃。',
+          '中國菜分刀工精細、烹調多樣、重視調味、地方色彩四方面介紹。'
+        ],
+        right: [
+          '比喻說明',
+          '比較說明',
+          '引用說明',
+          '定義說明',
+          '分類說明'
+        ],
+        answerMap: [0, 1, 2, 3, 4],
+        explain: '熟記七大說明方法特徵：像某物（比喻）、與某物相同／不同（比較）、引名人諺語（引用）、概括本質（定義）、分門別類（分類）。'
+      },
+      {
+        id: 'u6_07', unit: 'u6', chapter: '第 18 課《色香味俱全的中國菜》', type: 'mcq',
+        prompt: '「煎、炒、炸、燒、烤、煨、燜、燉」這組跟烹調有關的動詞，在字形部首上有甚麼共同規律？',
+        choices: [
+          '它們全部都帶有「水」部（三點水）。',
+          '它們全部都帶有「火」部（火字旁或四點底）。',
+          '它們全部都帶有「食」部。',
+          '它們全部都帶有「手」部（提手旁）。'
+        ],
+        answer: 1,
+        explain: '這些烹調動詞都與用火加熱有關，部首全是「火」部（「炒、炸、燒、烤、煨、燜、燉」為火字旁，「煎」為四點底）。'
+      },
+      {
+        id: 'u6_08', unit: 'u6', chapter: '第 19 課《春卷的故事》（說明順序）', type: 'classify',
+        prompt: '【說明順序分類】判斷以下段落或標示詞屬於哪一種說明順序。',
+        buckets: ['時間順序', '空間順序', '程序順序'],
+        items: [
+          { text: '春卷由晉朝「春盤」、唐朝、元朝到清朝正式稱「春卷」的演變', bucket: 0 },
+          { text: '千佛山從山腳仰望、山腰兩尊大佛、山上古廟到山頂俯瞰濟南市', bucket: 1 },
+          { text: '製作春卷：第一步製皮、第二步調餡、第三步包餡、最後一步油炸', bucket: 2 },
+          { text: '活字印刷：先製膠泥字塊、然後刻字、接着按韻存放、排版時挑選、印完後拆模', bucket: 2 }
+        ],
+        explain: '按朝代年代演變是「時間順序」；按方位上下裏外移動是「空間順序」；按製作操作步驟（先、然後、第一步……）是「程序順序」。'
+      },
+      {
+        id: 'u6_09', unit: 'u6', chapter: '第 17 課（圖像化策略）', type: 'mcq',
+        prompt: '如果想「比較蘋果和梨的異同」，最適合使用以下哪一種圖像化工具？',
+        choices: [
+          '表格',
+          '時間線',
+          '流程圖',
+          '地圖'
+        ],
+        answer: 0,
+        explain: '課本閱讀策略指出：「表格」最適合把資料以相同項目分類或比較；「概念圖」適合層級分類或描述特性；「時間線」適合時間演變。'
+      },
+      {
+        id: 'u6_10', unit: 'u6', chapter: '第 20 課《東方的文明——筷子》', type: 'mcq',
+        prompt: '古籍中原本用「箸」字稱呼筷子，後來為甚麼改稱「筷子」？',
+        choices: [
+          '因為「箸」字筆畫太多，不容易書寫。',
+          '因為原來的名稱讀音不吉利（與「住」同音，行船人忌諱停住），改稱寓意「快」的「筷子」。',
+          '因為「箸」只代表竹製的餐具，後來改用塑膠製造。',
+          '因為外國傳入的新名稱取代了舊稱。'
+        ],
+        answer: 1,
+        explain: '「箸」屬竹部，反映早期以竹為物料；但因「箸」與「住」同音對船夫不吉利，故反其意改稱「筷（快）子」。'
+      },
+      {
+        id: 'u6_11', unit: 'u6', chapter: '單元六（綜合標點）', type: 'fill',
+        prompt: '【標點符號練習】請在括號位置輸入正確的中文標點符號（如 《 》 ： 「 」 。 ？）：',
+        items: [
+          { before: '長輩常常跟我說', after: '一分耕耘，一分收穫。」（請填引號前兩個標點）', accept: ['：「', ':「'] },
+          { before: '你知道子揚有一個別號嗎', after: '同學都稱他為「辯論選手」。', accept: ['？', '?'] }
+        ],
+        explain: '引用他人話語前用冒號加開引號「：「」；疑問句末尾用問號「？」。'
+      },
+      // 單元六閱讀理解
+      {
+        id: 'u6_r1', unit: 'u6', isReading: true, passageKey: 'mooncake', chapter: '閱讀理解六《月餅》', type: 'fill', examTag: 'TSA',
+        prompt: '【詞語提取】閱讀《月餅》，從文中找出適當的詞語填在橫線上：',
+        items: [
+          { before: '1. 街角的餐廳經過大幅裝修後，今天以', after: '的面貌重新營業。', accept: ['嶄新'] },
+          { before: '2. 文中哪一個四字詞語有「大家相聚在一起」的意思？', after: '', accept: ['聚首一堂'] }
+        ],
+        explain: '「嶄新」指極新、全新；「聚首一堂」指大家歡聚在一起。'
+      },
+      {
+        id: 'u6_r2', unit: 'u6', isReading: true, passageKey: 'mooncake', chapter: '閱讀理解六《月餅》', type: 'match',
+        prompt: '【圖表資訊重整】根據《月餅》第 2 段，把四大傳統月餅派別與其外形／餡料特色配對。',
+        left: [
+          '廣式月餅（華南）',
+          '蘇式月餅（華東）',
+          '潮式月餅（潮汕、閩南）',
+          '京式月餅（北方）'
+        ],
+        right: [
+          '皮薄有光澤、表面有圖案花樣，蓮蓉或豆沙餡',
+          '半球形酥皮，餡料可甜可鹹（五仁、葱油鮮肉）',
+          '外層有螺旋形酥皮，芋泥和豆沙餡',
+          '球形或半球形、外層酥鬆，乾果果仁豌豆餡'
+        ],
+        answerMap: [0, 1, 2, 3],
+        explain: '運用表格或分類法整理說明文，能迅速區分四大派別月餅的特色。'
+      },
+      {
+        id: 'u6_r3', unit: 'u6', isReading: true, passageKey: 'nuomiji', chapter: '評估閱讀《糯米雞》', type: 'mcq', examTag: 'TSA',
+        prompt: '根據《糯米雞》，小販為甚麼棄用瓷碗，改用荷葉來包裹糯米雞？',
+        choices: [
+          '因為瓷碗容易在蒸籠裏裂開，價錢太貴。',
+          '因為瓷碗較重，而且每次用完都要經常清洗，十分不便。',
+          '因為香港的茶樓只允許使用荷葉盛載點心。',
+          '因為荷葉比瓷碗能放進更多豬肉和香菇。'
+        ],
+        answer: 1,
+        explain: '第 2 段明確指出「因為瓷碗較重，而且每次用完都要經常清洗，十分不便」，改用荷葉更添清香。'
+      },
+      {
+        id: 'u6_r4', unit: 'u6', isReading: true, passageKey: 'nuomiji', chapter: '評估閱讀《糯米雞》', type: 'mcq', examTag: 'TSA',
+        prompt: '《糯米雞》這篇文章的主旨是甚麼？',
+        choices: [
+          '呼籲讀者多到茶樓品嘗味美的糯米雞。',
+          '講述在家自己動手製作糯米雞的詳細步驟。',
+          '說明糯米雞的由來、演變和特點。',
+          '比較廣州宵夜與馬來西亞雞窩包哪種更好吃。'
+        ],
+        answer: 2,
+        explain: '文章依次說明糯米雞的起源（廣州瓷碗→荷葉）、香港演變（珍珠雞）及外地特色，主旨是說明其由來、演變與特點。'
+      },
+
+      // ==================== 延伸單元一：大自然的話 ====================
+      {
+        id: 'e1_01', unit: 'e1', chapter: '延伸一《大自然的文字》', type: 'wordbank',
+        prompt: '【供詞填充】從《大自然的文字》課文詞語中選出適當詞語完成句子。',
+        sentence: '1. 悉尼歌劇院是澳洲具特色的[0]之一。\n2. 海中沙粒長年累月[1]，形成獨特地貌。\n3. 我喜歡仰望[2]的天空。\n4. 五彩繽紛的[3]為[4]魚兒提供棲息地。',
+        pool: ['建築', '沉積', '蔚藍', '珊瑚', '成千上萬', '學識', '預報'],
+        answers: ['建築', '沉積', '蔚藍', '珊瑚', '成千上萬'],
+        explain: '留意「沉積」（水中物質沉澱累積）、「蔚藍」（像晴朗天空或大海的深藍色）、「成千上萬」（形容數量極多）。'
+      },
+      {
+        id: 'e1_02', unit: 'e1', chapter: '延伸一《看雲識天氣》', type: 'wordbank',
+        prompt: '【供詞填充】從《看雲識天氣》課文詞語中選出適當詞語完成句子。',
+        sentence: '1. 這款軟件具備[0]手寫字體的功能。\n2. 我經過反覆練習，總算初步[1]了水彩畫技巧。\n3. 爺爺作息定時，生活很有[2]。\n4. 清晨濃霧[3]大地，太陽出來後便逐漸[4]。',
+        pool: ['識別', '掌握', '規律', '籠罩', '消散', '複雜', '陰森'],
+        answers: ['識別', '掌握', '規律', '籠罩', '消散'],
+        explain: '「識別」指辨認；「掌握」指熟練控制運用；「籠罩」指像籠子般罩在上面；「消散」指消失散去。'
+      },
+      {
+        id: 'e1_03', unit: 'e1', chapter: '延伸一《大自然的文字》（近義詞）', type: 'wordbank',
+        prompt: '【近義詞辨析】根據上下文語境，把每組近義詞填入最準確的位置。',
+        sentence: '1. 我在家裏[0]了大半天也找不到學生證，只好[1]家人協助。\n2. 雖然我從一年級便[2]俊平，但是我不[3]他的家境。\n3. 天文台人員會先[4]天氣變化，然後發出天氣[5]。',
+        pool: ['尋找', '尋求', '認識', '瞭解', '預測', '預報'],
+        answers: ['尋找', '尋求', '認識', '瞭解', '預測', '預報'],
+        explain: '「尋找」多配具體失物，「尋求」多配協助／方法；「認識」指初識，「瞭解」程度更深入透徹；「預測」是推算，「預報」是預先向公眾報告。'
+      },
+      {
+        id: 'e1_04', unit: 'e1', chapter: '延伸一《看雲識天氣》（近義詞）', type: 'wordbank',
+        prompt: '【近義詞辨析】選出最切合文意的近義詞填入橫線。',
+        sentence: '1. 古時候，人們[0]書信與親友聯繫；我們長大了，不能總是[1]父母。\n2. 花樣滑冰選手保持體態[2]；海豚[3]地躍出水面。\n3. 這本書以作者親身[4]寫成；陳叔叔具有豐富的航海[5]。',
+        pool: ['依靠', '依賴', '輕盈', '輕巧', '經歷', '經驗'],
+        answers: ['依靠', '依賴', '輕盈', '輕巧', '經歷', '經驗'],
+        explain: '「依靠」指憑藉某事物，「依賴」含過分倚仗他人之意；「輕盈」多形容體態步履，「輕巧」多形容動作靈巧；「經歷」指親身經過的事，「經驗」指累積的知識技能。'
+      },
+      {
+        id: 'e1_05', unit: 'e1', chapter: '延伸一《大自然的文字》', type: 'match',
+        prompt: '【課文配對】把各種「大自然的文字」與它告訴人類的信息配對起來。',
+        left: [
+          '小熊星座中的北極星',
+          '卷雲變厚成為卷層雲',
+          '燕子在空中飛得很高',
+          '白嘴鴉飛來',
+          '工地挖出的石灰石（含貝殼珊瑚）'
+        ],
+        right: [
+          '指示北方的位置',
+          '未來幾天天氣不會好，雨天快來',
+          '表示天氣會晴朗',
+          '表示春天已經來到',
+          '遠古時代這裏曾是一片汪洋'
+        ],
+        answerMap: [0, 1, 2, 3, 4],
+        explain: '課文以「分類說明」介紹天上（星星、雲、鳥兒）和地上（石灰石）四大類大自然的文字。'
+      },
+      {
+        id: 'e1_06', unit: 'e1', chapter: '延伸一《看雲識天氣》', type: 'mcq',
+        prompt: '根據《看雲識天氣》第 3 段，當連綿雨雪快要來臨時，天空的雲層會按以下哪個正確順序演變？',
+        choices: [
+          '積雲 → 卷積雲 → 高積雲 → 卷雲',
+          '卷雲 → 卷層雲 → 高層雲 → 雨層雲',
+          '雨層雲 → 高層雲 → 卷層雲 → 卷雲',
+          '卷雲 → 積雲 → 卷層雲 → 高積雲'
+        ],
+        answer: 1,
+        explain: '雨雪來臨前雲層越來越低、越來越厚：卷雲聚集變「卷層雲」→ 再低厚成「高層雲」（數小時內下雨雪）→ 最後成暗灰色「雨層雲」（連綿雨雪光臨）。'
+      },
+      {
+        id: 'e1_07', unit: 'e1', chapter: '延伸一（比喻說明）', type: 'mcq',
+        prompt: '在說明文中運用「比喻說明」（例如把雲比喻作天氣的「招牌」，把香港太空館比喻作「蛋」），下列哪一項說法最正確？',
+        choices: [
+          '比喻說明應盡量誇張，喻體越陌生越能顯示作者學識淵博。',
+          '能把抽象複雜的事物說得具體生動、淺顯易懂，喻體須是大家熟悉的事物，且要實事求是。',
+          '只有記敘文和散文才可以用比喻，說明文只可以用數字。',
+          '比喻說明的目的是抒發作者對大自然的悲傷之情。'
+        ],
+        answer: 1,
+        explain: '說明文中的比喻說明必須實事求是、不可誇張，喻體應選用讀者熟悉的事物，使抽象特徵具體生動、淺顯易懂。'
+      },
+      {
+        id: 'e1_08', unit: 'e1', chapter: '中華文化：二十四節氣與天氣諺語', type: 'match',
+        prompt: '【中華文化配對】把以下天氣諺語或節氣，與它的正確含義配對起來。',
+        left: [
+          '春天猴兒面，陰晴隨時變。',
+          '早上烏雲蓋，無雨也風來。',
+          '雷公先唱歌，有雨也不多。',
+          '清明、冬至（二十四節氣）'
+        ],
+        right: [
+          '春天天氣變化無常，忽晴忽雨',
+          '早晨黑雲遮日，預示不風即雨',
+          '先聽到雷聲，多半無雨或少雨',
+          '同時也是中國傳統節日的節氣'
+        ],
+        answerMap: [0, 1, 2, 3],
+        explain: '二十四節氣最能幫助農夫安排農事，其中「清明」和「冬至」同時是中國傳統節日；天氣諺語凝聚古代民間智慧。'
+      },
+      {
+        id: 'e1_09', unit: 'e1', chapter: '延伸一《動物遊戲之謎》', type: 'mcq',
+        prompt: '在聆聽課文《動物遊戲之謎》中，科學家舉出「河馬玩耍」的例子，目的是說明甚麼？',
+        choices: [
+          '只有年幼的動物才會玩遊戲。',
+          '成年動物也會通過遊戲自我娛樂。',
+          '河馬喜歡進行戰鬥遊戲來爭奪地盤。',
+          '動物的遊戲方式跟人類完全相同。'
+        ],
+        answer: 1,
+        explain: '河馬玩耍的例子用來支持「自娛說」，說明成年動物也會透過遊戲自我娛樂；而研究專家都同意解開動物遊戲秘密仍需進一步研究。'
+      },
+      // 延伸一閱讀理解
+      {
+        id: 'e1_r1', unit: 'e1', isReading: true, passageKey: 'animal', chapter: '自讀《千奇百怪的動物語言》', type: 'fill', examTag: 'TSA',
+        prompt: '【詞語提取】閱讀《千奇百怪的動物語言（節選）》，從文中找出適當詞語填在橫線上：',
+        items: [
+          { before: '1. 考古學家在古城地下發掘到', after: '的古物。', accept: ['稀罕'] },
+          { before: '2. 文中哪一個四字詞語有「各種各樣奇怪的事物」的意思？', after: '', accept: ['千奇百怪'] }
+        ],
+        explain: '「稀罕」指稀奇少見；「千奇百怪」形容事物奇特多樣。'
+      },
+      {
+        id: 'e1_r2', unit: 'e1', isReading: true, passageKey: 'animal', chapter: '自讀《千奇百怪的動物語言》', type: 'match',
+        prompt: '【分類說明概念圖】根據《千奇百怪的動物語言》，把動物與牠們使用的語言方式配對。',
+        left: [
+          '鯨魚',
+          '螞蟻',
+          '蜜蜂'
+        ],
+        right: [
+          '唱歌（發出歌聲及吼叫哀鳴表達喜怒哀樂）',
+          '氣味語言（彼此「碰頭」傳遞味道和信息）',
+          '舞蹈語言（跳不同舞步通知蜜源方向、距離和花蜜多寡）'
+        ],
+        answerMap: [0, 1, 2],
+        explain: '課文運用分類說明，分別舉鯨魚（唱歌）、螞蟻（氣味語言）、蜜蜂（舞蹈語言）三類說明動物語言千奇百怪。'
+      },
+      {
+        id: 'e1_r3', unit: 'e1', isReading: true, passageKey: 'animal', chapter: '自讀《千奇百怪的動物語言》', type: 'mcq',
+        prompt: '課文把蜜蜂的「舞蹈語言」比喻作「像啞人打手勢一樣」，這句比喻說明了甚麼？',
+        choices: [
+          '說明蜜蜂發不出任何嗡嗡聲。',
+          '說明蜜蜂的舞蹈語言十分完美，能表達出蜜蜂的全部「思想」。',
+          '說明蜜蜂只會用觸角來互相打招呼。',
+          '說明研究蜜蜂是一件十分輕鬆的事情。'
+        ],
+        answer: 1,
+        explain: '以大家熟悉的「啞人打手勢」作比喻，生動說明蜜蜂雖不出聲，卻能靠舞步精準傳達花蜜方向、距離與多寡等全部信息。'
+      },
+      // 補齊各單課均衡題庫
+      {
+        id: 'u4_12', unit: 'u4', chapter: '第 12 課《籃球明星姚明》', type: 'mcq',
+        prompt: '在《籃球明星姚明》中，姚明在巴黎受訓時編號「85」（可能是最差的），他發現中國以外還有許多優秀球員，於是怎樣做？',
+        choices: [
+          '垂頭喪氣地向教練要求退出訓練營。',
+          '沒有氣餒，反而把自己的目標提高，要求自己達到在巴黎看到的水平。',
+          '認為身高不夠高，決定轉行成為考古學家。',
+          '批評其他球員只會站在那兒看着球。'
+        ],
+        answer: 1,
+        explain: '課文第 3 段寫姚明在巴黎受訓後沒有氣餒，反而提高目標，充分表現他「目標明確、不斷自我提升」的性格。'
+      },
+      {
+        id: 'u4_13', unit: 'u4', chapter: '第 12 課《籃球明星姚明》', type: 'mcq',
+        prompt: '「姚明說過：『如果沒有王治郅，我的事業不會有今天這樣的發展，因為從我開始打球的那一天起，目標就是成為像他一樣優秀的球員。』」這句運用了甚麼人物描寫手法？',
+        choices: [
+          '直接描寫（語言描寫）',
+          '間接描寫（語言描寫）',
+          '直接描寫（外貌描寫）',
+          '間接描寫（行為描寫）'
+        ],
+        answer: 0,
+        explain: '句子直接引述主角姚明本人說的話來展現他目標明確，因此屬於「直接描寫（語言描寫）」。'
+      },
+      {
+        id: 'u6_12', unit: 'u6', chapter: '第 18 課《色香味俱全的中國菜》', type: 'mcq',
+        prompt: '《色香味俱全的中國菜》採用「總—分—總」結構，文章中間「分述」部分從哪四方面介紹中國菜？',
+        choices: [
+          '歷史由來、製作工序、價錢平貴、營養價值',
+          '刀工精細、烹調方法多樣化、重視調味、具有豐富的地方色彩',
+          '視覺、聽覺、嗅覺、觸覺四種感官',
+          '早餐、午餐、下午茶、宵夜四種時段'
+        ],
+        answer: 1,
+        explain: '第 2 至 5 段分別以「分類說明」介紹中國菜四大特點：刀工精細、烹調多樣、重視調味、地方色彩（八大菜系）。'
+      },
+      {
+        id: 'u6_13', unit: 'u6', chapter: '第 18 課《色香味俱全的中國菜》', type: 'wordbank',
+        prompt: '【烹調動詞配對】選出最恰當的火部烹調動詞，完成這段家常菜介紹。',
+        sentence: '爸爸今天特地下廚，煮了數道家常菜，包括：[0]雞翅膀、[1]排骨和[2]雜菜。雖然沒有我最喜歡的[3]豬排和炭[4]香腸，但我依然吃得津津有味。',
+        pool: ['炸', '蒸', '炒', '煎', '烤', '燉', '煨'],
+        answers: ['炸', '蒸', '炒', '煎', '烤'],
+        explain: '結合日常飲食與星級作業題目：油炸雞翅膀、隔水蒸排骨、鑊炒雜菜、平底鍋煎豬排、炭烤香腸。'
+      },
+      {
+        id: 'u6_14', unit: 'u6', chapter: '第 19 課《春卷的故事》', type: 'match',
+        prompt: '【時間順序配對】根據《春卷的故事》第 2 段，把朝代與春卷的演變特點配對起來。',
+        left: [
+          '晉朝',
+          '唐朝',
+          '元朝',
+          '清朝'
+        ],
+        right: [
+          '稱為「春盤」，不經油炸，以蔥、韭、蒜等辛香蔬菜作餡',
+          '餡料變得更豐富（杜甫《立春》詩亦有記載）',
+          '開始出現油炸的烹調方法',
+          '正式稱為「春卷」，成為「滿漢全席」主要點心之一'
+        ],
+        answerMap: [0, 1, 2, 3],
+        explain: '課文第 2 段按時間順序（晉→唐→元→清）清楚交代春卷一千多年的歷史演變。'
+      },
+      {
+        id: 'e1_10', unit: 'e1', chapter: '延伸一《大自然的文字》', type: 'mcq',
+        prompt: '中國古代的「二十四節氣」反映季節與氣候變化，最能幫助從事甚麼職業的人安排工作？',
+        choices: [
+          '建築師',
+          '農夫',
+          '銀行家',
+          '飛行員'
+        ],
+        answer: 1,
+        explain: '課本中華文化頁指出，二十四節氣總結了太陽方位、雨霜露雪與動植物生長規律，最能幫助「農夫」安排耕種與收割農事。'
+      },
+      // ==================== 新增校內必考題型（錯別字、粵語讀音、排句成段、病句、非連續性圖表、串句問答、聆聽） ====================
+      {
+        id: 'u4_14', unit: 'u4', chapter: '第 11 課《高錕與光纖》', type: 'typo', examTag: '校內必考',
+        prompt: '【錯別字改正】以下句子中有【一個錯別字】，請先點擊找出錯別字，再輸入正確的字：',
+        sentence: '高錕對待科學研究一向按步就班，即使遭到眾人質疑也絕不氣餒。',
+        wrongChar: '步',
+        correctChar: '部',
+        explain: '成語「按部就班」的「部」指門類、部門，不是「步」行的步。'
+      },
+      {
+        id: 'u4_15', unit: 'u4', chapter: '第 12 課《籃球明星姚明》', type: 'mcq', examTag: '校內必考',
+        prompt: '【粵語讀音辨析】下列哪一組加括號字詞的粵語讀音【完全相同】？（括號內為同音漢字）',
+        choices: [
+          '【切】磋 [設] ／ 一【切】 [砌]',
+          '【淘】汰 [逃] ／ 【陶】醉 [逃]',
+          '【違】背 [圍] ／ 【偉】大 [圍]',
+          '【落】後 [樂] ／ 【略】寫 [樂]'
+        ],
+        answer: 1,
+        explain: '「淘汰」與「陶醉」的「淘／陶」粵音均讀 [逃]（tou4）；「切磋」讀 [砌]（cai3）而「一切」讀 [設]（cit3）；「違」讀 [圍]（wai4）而「偉」讀 [委]（wai5）。'
+      },
+      {
+        id: 'u4_16', unit: 'u4', chapter: '第 11–12 課（排句成段）', type: 'order', examTag: '校內必考',
+        prompt: '【排句成段】請按合理的事件先後次序，把以下四句排列成通順的段落：',
+        sentences: [
+          '1957 年，高錕在電報公司被安排研究光纖通訊，當時許多人認為銅導管技術已很成熟。',
+          '然而高錕不認同光纖沒有可為，他加入實驗室翻查文獻、訪問專家並不斷實驗。',
+          '後來面對減少玻璃雜質的難題，雖遭玻璃公司拒絕，他仍鍥而不捨反覆研究。',
+          '最終他成功研製出低雜質高透明度的石英玻璃，建構了現今的網絡世界。'
+        ],
+        explain: '按時間與研究因果排列：交代背景（1957年）→ 訂立目標研究 → 克服玻璃雜質困難 → 最終成功與貢獻。'
+      },
+      {
+        id: 'u4_17', unit: 'u4', chapter: '單元四（20字兩詞串句）', type: 'rewrite', examTag: '校內必考', minChars: 20,
+        prompt: '【兩詞串句（不少於 20 字）】請同時運用「鍥而不捨」和「遠見卓識」這兩個成語，寫出一個意思完整、合乎邏輯的句子（連標點不少於 20 字）：',
+        subhint: '提示：可結合科學家、發明家或努力追夢的人物事例造句。',
+        modelAnswer: '科學家們憑着遠見卓識和鍥而不捨的研究精神，終於發明出造福人類的新科技。',
+        explain: '須同時準確運用「鍥而不捨」（堅持不懈）與「遠見卓識」（目光遠大、見識卓越），且全句不少於 20 字、文意通順。'
+      },
+      {
+        id: 'u5_11', unit: 'u5', chapter: '第 14 課《老藤椅》', type: 'typo', examTag: '校內必考',
+        prompt: '【錯別字改正】以下句子中有【一個錯別字】，請先點擊找出錯別字，再輸入正確的字：',
+        sentence: '修好後的老藤椅精神換發，媽媽安詳地坐在上面讀書，比買了新沙發還高興。',
+        wrongChar: '換',
+        correctChar: '煥',
+        explain: '「精神煥發」的「煥」是火部，形容光彩四射、精神飽滿，不可寫作「換」。'
+      },
+      {
+        id: 'u5_12', unit: 'u5', chapter: '第 14–15 課（形近字組詞）', type: 'fill', examTag: '校內必考',
+        prompt: '【形近字辨析填充】請在橫線上填入正確的形近字（選自：藤／騰、詳／祥、燥／躁）：',
+        items: [
+          { before: '1. 媽媽請老工匠把老', after: '椅修補好，令它煥然一新。', accept: ['藤'] },
+          { before: '2. 外婆安', after: '地坐在院子裏，聽我們說學校的趣事。', accept: ['詳', '祥'] },
+          { before: '3. 面對枯', after: '的練習，我們不應急躁，而要耐心堅持。', accept: ['燥'] }
+        ],
+        explain: '「藤」是草部指植物藤條（騰是馬部指奔騰）；「安詳」多作言部「詳」（亦見示部「安祥」，課文作「安詳」）；「枯燥」指單調無味（火部），「急躁」是足部。'
+      },
+      {
+        id: 'u5_13', unit: 'u5', chapter: '第 14 課《老藤椅》（25字課文問答）', type: 'rewrite', examTag: '校內必考', minChars: 25,
+        prompt: '【課文問答（不少於 25 字）】在《老藤椅》中，婷婷對老藤椅的看法有甚麼轉變？是甚麼事情促使她改變想法？（不少於 25 字）',
+        subhint: '答題技巧：先寫前、後轉變，再寫出關鍵事件（鄰居小女孩的話）。',
+        modelAnswer: '婷婷起初嫌老藤椅破舊，與新家具不協調而扔掉它；後來她聽到鄰居小女孩說坐在上面像奶奶抱着自己，才感悟到老藤椅滿載媽媽對外祖母的思念，於是把它擦拭乾淨搬回家。',
+        explain: '須包含：① 原本嫌舊扔掉；② 聽到小女孩的話而感悟母愛與思念；③ 擦拭搬回家；字數達 25 字以上。'
+      },
+      {
+        id: 'u5_14', unit: 'u5', chapter: '第 15 課《桂花雨》（病句辨析）', type: 'mcq', examTag: '校內必考',
+        prompt: '【病句辨析】以下哪一個句子【沒有語病】，意思最通順合理？',
+        choices: [
+          '雖然杭州的桂花香飄十里，所以母親最懷念家鄉的桂花。',
+          '透過閱讀琦君的《桂花雨》，使我深刻體會到作者濃濃的思鄉之情。',
+          '只要我們留心觀察生活細節，就能發現身邊許多動人的散文題材。',
+          '中秋節前後，故鄉的桂花樹上盛開着迷人的香味。'
+        ],
+        answer: 2,
+        explain: 'A 關聯詞錯配（應為「雖然……但是……」）；B 缺主語（刪去「透過」或「使」）；D 搭配不當（「盛開」不能搭配「香味」，應作「散發香味」）。只有 C 完全正確。'
+      },
+      {
+        id: 'u6_15', unit: 'u6', chapter: '第 17 課《豆腐頌》', type: 'typo', examTag: '校內必考',
+        prompt: '【錯別字改正】以下句子中有【一個錯別字】，請先點擊找出錯別字，再輸入正確的字：',
+        sentence: '豆腐在中國社會是貧苦老實的象徵，清正連潔的官員常被稱為「豆腐官」。',
+        wrongChar: '連',
+        correctChar: '廉',
+        explain: '「廉潔」的「廉」指清廉不貪污，不可誤寫作「連」。'
+      },
+      {
+        id: 'u6_16', unit: 'u6', chapter: '第 18–19 課（粵語多音字）', type: 'mcq', examTag: '校內必考',
+        prompt: '【粵語多音字讀音】「根據古書記【載】，春卷已流傳千【載】。」句中兩個「載」字的粵語讀音分別是：',
+        choices: [
+          '記【載】[再] ／ 千【載】[再]',
+          '記【載】[宰] ／ 千【載】[再]',
+          '記【載】[再] ／ 千【載】[宰]',
+          '記【載】[在] ／ 千【載】[在]'
+        ],
+        answer: 2,
+        explain: '「記載」指記錄、登載，粵音讀 [再]（zoi3）；「千載」「一年半載」指年份，粵音讀 [宰]（zoi2）。'
+      },
+      {
+        id: 'u6_17', unit: 'u6', chapter: '第 19 課《春卷的故事》（排句成段）', type: 'order', examTag: '校內必考',
+        prompt: '【排句成段（程序順序）】請按製作春卷的正確先後工序排列以下四句：',
+        sentences: [
+          '第一步是製皮，需用特製平底鍋把稀稠合度的麵粉漿烙成圓圓薄薄的春卷皮。',
+          '第二步是調餡，餡料可葷可素、可鹹可甜，非常豐富多樣。',
+          '第三步是包餡，把適量餡料放在皮上捲好，注意不可包得太慢或餡太多。',
+          '最後一步是油炸，包好後須儘快下鍋炸至金黃香脆，免得外皮乾裂。'
+        ],
+        explain: '依照程序標示語「第一步→第二步→第三步→最後一步」排列，完整重現製作春卷四工序。'
+      },
+      {
+        id: 'u6_18', unit: 'u6', chapter: '單元六（非連續性文本閱讀）', type: 'noncont', examTag: '校內必考',
+        prompt: '【非連續性文本：圖表資料判斷】細閱以下《常見食物營養與特點對比表》，判斷各生活情境說法是否正確（○ 正確 ／ × 錯誤）：',
+        chartTitle: '📊 常見食物營養與價格特點對比表（節選整理自單元六課文與資料）',
+        tableHeaders: ['食物名稱', '蛋白質含量', '鈣質含量', '碳水化合物', '價格與適用對象'],
+        tableRows: [
+          ['豆腐', '約為牛豬肉的一半', '與牛奶相同（高）', '極少', '價錢便宜；適合減肥人士、孕婦及嬰幼兒'],
+          ['牛肉／豬肉', '高（約為豆腐兩倍）', '較低', '極少', '價格較高；適合需要大量動物蛋白人士'],
+          ['牛奶', '中', '高（與豆腐相同）', '適中', '價格中等；適合發育中兒童與長者'],
+          ['油炸春卷', '視餡料而定', '較低', '較高（含麵皮與油分）', '香脆美味；不宜過量進食以防攝取過多油脂']
+        ],
+        statements: [
+          { text: '1. 根據表格，豆腐的蛋白質含量比牛肉和豬肉還要高。', ok: false },
+          { text: '2. 孕婦和發育中的嬰幼兒除了喝牛奶，也可以多吃豆腐來補充同等含量的鈣質。', ok: true },
+          { text: '3. 正在減肥的人士吃豆腐十分適宜，因為豆腐的碳水化合物極少。', ok: true },
+          { text: '4. 由於油炸春卷碳水化合物極少，每天多吃也不會攝取過多油脂。', ok: false }
+        ],
+        explain: '對照表格：1. 豆腐蛋白質是牛豬肉的一半（×）；2. 豆腐鈣質與牛奶相同且適合孕婦嬰幼兒（○）；3. 豆腐碳水化合物極少宜減肥（○）；4. 油炸春卷碳水化合物較高且含油分不宜過量（×）。'
+      },
+      {
+        id: 'e1_11', unit: 'e1', chapter: '延伸一《看雲識天氣》', type: 'typo', examTag: '校內必考',
+        prompt: '【錯別字改正】以下句子中有【一個錯別字】，請先點擊找出錯別字，再輸入正確的字：',
+        sentence: '我們要學會看雲識天氣，就要留心觀察雲的變化，在反覆實踐中常握它們的規律。',
+        wrongChar: '常',
+        correctChar: '掌',
+        explain: '「掌握」的「掌」指手掌、控制，不可誤寫作「常」。'
+      },
+      {
+        id: 'e1_12', unit: 'e1', chapter: '延伸一（非連續性文本：節氣圖表）', type: 'noncont', examTag: '校內必考',
+        prompt: '【非連續性文本：二十四節氣圖表判斷】細閱以下節氣資料表，判斷各句是否正確（○ 正確 ／ × 錯誤）：',
+        chartTitle: '📅 中國二十四節氣精選資料表（節選自課本 P.81）',
+        tableHeaders: ['季節', '節氣', '大概日期', '節氣含義與習俗'],
+        tableRows: [
+          ['春季', '驚蟄', '3月5–7日', '春雷乍動，驚醒藏起來冬眠的動物'],
+          ['春季', '清明', '4月4–6日', '天氣明朗、草木繁茂；傳統節日，掃墓郊遊'],
+          ['夏季', '夏至', '6月20–22日', '太陽直射最北，一年中白晝最長'],
+          ['冬季', '冬至', '12月21–23日', '太陽直射最南，白晝最短；南方團聚吃飯，北方吃餃子']
+        ],
+        statements: [
+          { text: '1. 「驚蟄」在三月上旬，代表春雷響起，喚醒了冬眠的動物。', ok: true },
+          { text: '2. 「夏至」那天白晝時間最短，天氣開始變得寒冷。', ok: false },
+          { text: '3. 「清明」與「冬至」同時都是中國的傳統節日。', ok: true },
+          { text: '4. 根據表格，冬至時北方人的傳統習俗是一家人吃餃子。', ok: true }
+        ],
+        explain: '對照表格：「夏至」是白晝最長、炎熱夏天將臨（第 2 句為 ×）；其餘第 1、3、4 句均完全符合表格資料（○）。'
+      },
+      {
+        id: 'e1_13', unit: 'e1', chapter: '延伸一《大自然的文字》（25字問答）', type: 'rewrite', examTag: '校內必考', minChars: 25,
+        prompt: '【課文問答（不少於 25 字）】我們怎樣才能認識「大自然的文字」？認識這些文字對人類有甚麼好處？（不少於 25 字）',
+        subhint: '提示：結合課文末段（到郊外走走、留心觀察）及課文例子（辨別方向、預知天氣等）。',
+        modelAnswer: '我們應當常常到郊外走走，留心觀察大自然的一切事物，不可老是坐着不動。認識大自然的文字可以幫助人類辨別方向、預知天氣和季節變化，以及瞭解地球遠古的歷史。',
+        explain: '須兼顧兩問：① 方法（常到郊外、留心觀察）；② 好處（辨方向、知天氣季節、瞭解遠古地質）；字數不少於 25 字。'
+      },
+      // ==================== 聆聽模擬測驗專題（5題，每題2分＝10分） ====================
+      {
+        id: 'ls_01', unit: 'u6', chapter: '聆聽模擬卷《飲食與大自然》', type: 'listening', examTag: '聆聽測驗',
+        audioKey: 'campus_share',
+        prompt: '【聆聽題 1】這段錄音中，陳老師和兩位同學正在籌備哪一項校園活動？',
+        choices: [
+          '中華飲食與大自然文化週分享會',
+          '全校籃球友誼賽開幕禮',
+          '小學畢業典禮朗誦比賽',
+          '郊野公園露營燒烤日'
+        ],
+        answer: 0,
+        explain: '錄音開頭陳老師明確提及下星期五將舉辦「中華飲食與大自然文化週分享會」。'
+      },
+      {
+        id: 'ls_02', unit: 'u6', chapter: '聆聽模擬卷《飲食與大自然》', type: 'listening', examTag: '聆聽測驗',
+        audioKey: 'campus_share',
+        prompt: '【聆聽題 2】子軒決定在分享會中介紹「春卷」，他提到春卷在【哪一個朝代】才正式稱為「春卷」？',
+        choices: [
+          '晉朝',
+          '唐朝',
+          '元朝',
+          '清朝'
+        ],
+        answer: 3,
+        explain: '子軒在錄音中按時間順序說明：晉朝叫「春盤」、元朝開始油炸、直到「清朝」才正式改稱「春卷」。'
+      },
+      {
+        id: 'ls_03', unit: 'u6', chapter: '聆聽模擬卷《飲食與大自然》', type: 'listening', examTag: '聆聽測驗',
+        audioKey: 'campus_share',
+        prompt: '【聆聽題 3】為了響應環保，陳老師建議當天的試食攤位怎樣減少使用「方便筷子」？',
+        choices: [
+          '改用大量即棄塑膠匙羹代替筷子。',
+          '鼓勵同學自備環保餐具，並為自備餐具的同學蓋上環保印章。',
+          '取消所有食物試食環節。',
+          '請同學直接用手抓春卷和豆腐吃。'
+        ],
+        answer: 1,
+        explain: '陳老師提醒濫用方便筷子會砍伐大量木材，因此鼓勵同學自備環保餐具並派發環保印章作獎勵。'
+      },
+      {
+        id: 'ls_04', unit: 'e1', chapter: '聆聽模擬卷《飲食與大自然》', type: 'listening', examTag: '聆聽測驗',
+        audioKey: 'campus_share',
+        prompt: '【聆聽題 4】美欣負責「看雲識天氣」攤位，她提醒大家如果當天早上看到天空出現【暗灰色厚密的雨層雲】，應該怎樣辦？',
+        choices: [
+          '表示天氣一定整天晴朗，不用帶傘。',
+          '表示連綿雨雪快要來臨，應把攤位搬到有蓋操場。',
+          '表示燕子會飛得很高，適合放風箏。',
+          '表示冬天已經結束，春天馬上到來。'
+        ],
+        answer: 1,
+        explain: '美欣根據課文知識指出，低而厚密的暗灰色雨層雲是連綿雨雪的預兆，若出現應把攤位移至有蓋操場。'
+      },
+      {
+        id: 'ls_05', unit: 'u6', chapter: '聆聽模擬卷《飲食與大自然》', type: 'listening', examTag: '聆聽測驗',
+        audioKey: 'campus_share',
+        prompt: '【聆聽題 5】整段對話最後帶出了甚麼核心道理？',
+        choices: [
+          '只有學會煮中國菜才能成為優秀的學生。',
+          '分工合作、提前做好計劃，並懂得欣賞文化與愛護大自然。',
+          '籌備活動太辛苦，以後應該由老師獨自完成。',
+          '看雲比香港天文台的天氣預報更準確。'
+        ],
+        answer: 1,
+        explain: '陳老師最後總結：透過按部就班分工計劃，既能欣賞中華飲食文化，又能學會觀察和愛護大自然。'
+      },
+      // ==================== 擴充精選多樣化題庫（每課均達 8–12 題，避免重複單一題型） ====================
+      // --- 單元四擴充（第 11、12、13 課）---
+      {
+        id: 'u4_18', unit: 'u4', chapter: '第 11 課《高錕與光纖》', type: 'fill',
+        prompt: '【形近字辨析】請在橫線上填入正確的形近字（選自：纖／懺、磋／蹉、撼／憾）：',
+        items: [
+          { before: '1. 高錕被譽為「光', after: '之父」，為現代網絡奠定基石。', accept: ['纖'] },
+          { before: '2. 他加入實驗室與各領域專才共同討論切', after: '，解決難題。', accept: ['磋'] },
+          { before: '3. 這個驚人的科學發現', after: '動了整個通訊業界。', accept: ['撼'] }
+        ],
+        explain: '「光纖」是糸部指極細絲狀物；「切磋」是石部指互相研究商討；「撼動」是手部指搖動、震動（遺憾才是心部）。'
+      },
+      {
+        id: 'u4_19', unit: 'u4', chapter: '第 11 課《高錕與光纖》', type: 'match',
+        prompt: '【成語拆詞配對】運用課本「拆詞法」，把成語與最準確的釋義配對起來。',
+        left: [
+          '按部就班',
+          '勇往直前',
+          '遠見卓識',
+          '不以為然'
+        ],
+        right: [
+          '做事按照一定的門類和次序進行',
+          '勇敢地一直向前進，毫不退縮',
+          '有遠大的目光和卓越的見識',
+          '不認為是這樣，表示不在意或不贊同'
+        ],
+        answerMap: [0, 1, 2, 3],
+        explain: '運用「拆詞法」先理解每個字的意思，再連成整詞詞義，是單元四重要自學策略。'
+      },
+      {
+        id: 'u4_20', unit: 'u4', chapter: '第 12 課《籃球明星姚明》', type: 'typo',
+        prompt: '【錯別字改正】以下句子中有【一個錯別字】，請點選錯別字並輸入正確的字：',
+        sentence: '姐姐自從輸掉朗誦比賽後，就一直垂頭喪汽，大家都很擔心她。',
+        wrongChar: '汽',
+        correctChar: '氣',
+        explain: '「垂頭喪氣」指情緒低落、失去勇氣，「氣」不帶三點水。'
+      },
+      {
+        id: 'u4_21', unit: 'u4', chapter: '第 12 課《籃球明星姚明》', type: 'order',
+        prompt: '【排句成段】請按姚明成長與成為 NBA 球星的先後經歷排列以下四句：',
+        sentences: [
+          '九歲時，姚明在父母安排下進入上海少年體育學校，起初球技最差甚至遭教練批評。',
+          '十三歲進入上海青年隊後，他沒有氣餒，憑着堅持在十八歲入選中國國家籃球隊。',
+          '後來赴巴黎受訓時，他細心觀察世界各地優秀球員，主動把自己的目標提高了。',
+          '二零零二年，姚明憑着明確目標與勤奮認真，成功加盟美國 NBA 火箭隊擔任中鋒。'
+        ],
+        explain: '按年齡與時間線（9歲少體校 → 13至18歲入國家隊 → 巴黎受訓提高目標 → 2002年加盟 NBA）排列。'
+      },
+      {
+        id: 'u4_22', unit: 'u4', chapter: '第 12 課《籃球明星姚明》', type: 'fill',
+        prompt: '【形近字辨析】請在橫線上填入正確的形近字（選自：汰／太、峯／蜂、違／圍）：',
+        items: [
+          { before: '1. 偉聰在比賽中發揮失準，結果被淘', after: '出局。', accept: ['汰'] },
+          { before: '2. 爺爺是守信用的人，絕不會輕易', after: '背諾言。', accept: ['違'] },
+          { before: '3. 姚明憑着努力一步步攀上籃球事業的高', after: '。', accept: ['峯', '峰'] }
+        ],
+        explain: '「淘汰」為水部（篩選除去）；「違背」為辵部（違反不遵守）；「高峯／高峰」為山部。'
+      },
+      {
+        id: 'u4_23', unit: 'u4', chapter: '第 12 課《籃球明星姚明》', type: 'rewrite', minChars: 20,
+        prompt: '【兩詞串句（不少於 20 字）】請同時運用「得天獨厚」和「勤奮」造一個完整的句子：',
+        subhint: '提示：可寫某人雖有天賦條件，但仍須勤奮努力才能成功。',
+        modelAnswer: '即使一個人擁有得天獨厚的運動天賦，也必須靠後天勤奮苦練，才能攀上事業的高峯。',
+        explain: '須準確運用「得天獨厚」（先天條件優越）與「勤奮」，字數達 20 字以上且合乎邏輯。'
+      },
+      {
+        id: 'u4_r5', unit: 'u4', isReading: true, passageKey: 'xu', chapter: '自讀《熱愛電影的許鞍華》', type: 'fill', examTag: 'TSA',
+        prompt: '【詞語提取】閱讀《熱愛電影的許鞍華》，從文中找出適當的詞語填在橫線上：',
+        items: [
+          { before: '1. 大家來到郊外，野果和野菇雖然', after: '，但千萬不可隨便採摘。', accept: ['隨處可見'] },
+          { before: '2. 文中哪一個四字詞語有「不用懷疑」的意思？', after: '', accept: ['毋庸置疑'] }
+        ],
+        explain: '第 1 段「毋庸置疑」指不必懷疑；第 4 段「隨處可見」指到處都能看見。'
+      },
+      {
+        id: 'u4_r6', unit: 'u4', isReading: true, passageKey: 'xu', chapter: '自讀《熱愛電影的許鞍華》', type: 'mcq', examTag: 'HKAT',
+        prompt: '根據《熱愛電影的許鞍華》第 3 段，劇組拍攝《桃姐》時為甚麼每天只能拍攝四至六小時？',
+        choices: [
+          '因為許鞍華導演每天還要去大學任教。',
+          '因為劇組在真實的老人院拍攝，為了不打擾院友休息。',
+          '因為當時電影票房低落，拍攝經費不足。',
+          '因為演員只答應每天工作四小時。'
+        ],
+        answer: 1,
+        explain: '第 3 段明確交代劇組在真實老人院取景，為免打擾院友休息才限制每天拍攝 4–6 小時，許導演因而細心準備分鏡圖維持高效率。'
+      },
+      {
+        id: 'u4_r7', unit: 'u4', isReading: true, passageKey: 'xu', chapter: '自讀《熱愛電影的許鞍華》', type: 'match',
+        prompt: '【電影取材配對】根據《熱愛電影的許鞍華》，把許鞍華的代表作與其題材來源／人物評價配對。',
+        left: [
+          '《傾城之戀》、《半生緣》',
+          '《天水圍的日與夜》、《桃姐》',
+          '票房低落時轉做策劃、監製、大學任教',
+          '劉德華稱她為「電影教科書」'
+        ],
+        right: [
+          '改編自小說或作家的故事',
+          '從平凡小人物的生活取材',
+          '展現永不放棄、不離電影圈的熱誠',
+          '透過他人評價作間接描寫'
+        ],
+        answerMap: [0, 1, 2, 3],
+        explain: '梳理記人文章的題材、事例與間接描寫手法，有助深入把握人物性格。'
+      },
+      // --- 單元五擴充（第 14、15、16 課）---
+      {
+        id: 'u5_15', unit: 'u5', chapter: '第 14 課《老藤椅》', type: 'match',
+        prompt: '【牆上的角色配對】根據《老藤椅》，把婷婷和媽媽對老藤椅的不同看法與對應角色配對。',
+        left: [
+          '覺得老藤椅太老舊，與新家具不協調',
+          '覺得花很多錢請老工匠修補很值得',
+          '坐在老藤椅上讀書看電視感到特別安詳',
+          '聽到鄰居小女孩的話後才領悟老藤椅承載的愛'
+        ],
+        right: [
+          '婷婷（前期的想法）',
+          '媽媽（對老藤椅的態度）',
+          '媽媽（對外祖母的思念）',
+          '婷婷（後期的感悟與轉變）'
+        ],
+        answerMap: [0, 1, 2, 3],
+        explain: '課文運用對比手法寫母女前期想法迥異，再透過小女孩的話促成婷婷的轉變。'
+      },
+      {
+        id: 'u5_16', unit: 'u5', chapter: '第 14 課《老藤椅》', type: 'order',
+        prompt: '【還原時間順序】《老藤椅》採用倒敘法，請按事情實際發生的先後時間順序排列以下四句：',
+        sentences: [
+          '外祖母生前常坐在老藤椅上，懷抱小時候的婷婷講故事、唱歌謠。',
+          '外祖母去世後，媽媽細心修補老藤椅，前年更花錢請老工匠換上新藤條。',
+          '家裏換了新家具，婷婷覺得老藤椅不協調，趁媽媽不在家時自作主張把它扔掉。',
+          '媽媽急忙到垃圾站尋找，婷婷聽到小女孩的話後深感愧疚，把老藤椅擦拭搬回家。'
+        ],
+        explain: '課文第 1 段倒敘先寫「扔掉老藤椅」，若還原成順敘時間線，應由外祖母生前開始。'
+      },
+      {
+        id: 'u5_17', unit: 'u5', chapter: '第 14 課《老藤椅》', type: 'fill',
+        prompt: '【形近字辨析】請在橫線上填入正確的形近字（選自：擅／顫、拭／試、歎／漢）：',
+        items: [
+          { before: '1. 未經同意不可', after: '自拿走別人的物品。', accept: ['擅'] },
+          { before: '2. 婷婷拿濕毛巾把老藤椅擦', after: '得一塵不染。', accept: ['拭'] },
+          { before: '3. 老藤椅老得發出吱吱扭扭的', after: '息聲。', accept: ['歎', '嘆'] }
+        ],
+        explain: '「擅自」是手部指自作主張；「擦拭」是手部指擦抹清潔；「歎息」指嘆氣。'
+      },
+      {
+        id: 'u5_18', unit: 'u5', chapter: '第 15 課《桂花雨》', type: 'classify',
+        prompt: '【多感官描寫分類】把《桂花雨》及散文例句按所運用的感官描寫分類。',
+        buckets: ['視覺描寫', '嗅覺描寫', '聽覺／觸覺描寫'],
+        items: [
+          { text: '桂花樹的樣子笨笨的，花朵細小。', bucket: 0 },
+          { text: '桂花紛紛落下來，滿頭滿身都是桂花。', bucket: 0 },
+          { text: '整個村子都浸在桂花的香氣裏，香飄十里。', bucket: 1 },
+          { text: '新鮮的桂花泡茶，散發出迷人的清香。', bucket: 1 },
+          { text: '老藤椅發出吱吱扭扭的聲響。', bucket: 2 },
+          { text: '微風吹過，草軟綿綿的十分舒服。', bucket: 2 }
+        ],
+        explain: '《桂花雨》善用視覺（樹形、花落如雨）與嗅覺（香氣迷人、香飄十里）多感官描寫桂花。'
+      },
+      {
+        id: 'u5_19', unit: 'u5', chapter: '第 15 課《桂花雨》', type: 'typo',
+        prompt: '【錯別字改正】以下句子中有【一個錯別字】，請點選錯別字並輸入正確的字：',
+        sentence: '颱風快要來了，母親催促我們感緊搖下成熟的桂花，以免被狂風吹落。',
+        wrongChar: '感',
+        correctChar: '趕',
+        explain: '「趕緊」指抓緊時間、連忙，走部「趕」，不可寫作「感」。'
+      },
+      {
+        id: 'u5_20', unit: 'u5', chapter: '第 15 課《桂花雨》', type: 'match',
+        prompt: '【作家與散文作品配對】把本單元認識的名家與他們的代表作配對起來。',
+        left: [
+          '金波（北京兒童文學作家）',
+          '琦君（台灣女作家，原名潘希真）',
+          '朱自清（現代散文名家）'
+        ],
+        right: [
+          '《老藤椅》、《和樹談心》',
+          '《桂花雨》、《煙愁》',
+          '《背影》、《匆匆》'
+        ],
+        answerMap: [0, 1, 2],
+        explain: '單元五「語文自學」重點介紹金波、琦君及朱自清三位散文名家及其作品。'
+      },
+      {
+        id: 'u5_21', unit: 'u5', chapter: '第 15 課《桂花雨》', type: 'rewrite', minChars: 20,
+        prompt: '【兩詞串句（不少於 20 字）】請同時運用「無論」和「迷人」寫出一個通順完整的句子：',
+        subhint: '提示：可描寫故鄉的風景、花朵或四季變化。',
+        modelAnswer: '無論春天百花盛開，還是秋天桂花飄香，故鄉的景色總是那麼迷人，讓我念念不忘。',
+        explain: '「無論……（都／總）……」表示條件複句，搭配「迷人」並達 20 字以上。'
+      },
+      {
+        id: 'u5_22', unit: 'u5', chapter: '第 16 課《背影》與《匆匆》', type: 'mcq',
+        prompt: '在朱自清《背影（節選）》中，作者寫「我那時真是聰明過分，總覺他說話不大漂亮，非自己插嘴不可」，這句話中「聰明過分」其實是甚麼修辭與情感？',
+        choices: [
+          '誇張修辭，炫耀自己二十歲時比父親更懂世故。',
+          '反語修辭，表面說自己聰明，實際是自責當時年輕不懂事，未能體會父親的關愛。',
+          '比喻修辭，把茶房比喻成聰明的人。',
+          '對偶修辭，稱讚父親與腳夫講價很聰明。'
+        ],
+        answer: 1,
+        explain: '「聰明過分」是反語，作者事後回想深感愧疚，暗嘲自己當年自以為是、不懂父愛。'
+      },
+      {
+        id: 'u5_23', unit: 'u5', chapter: '第 16 課《匆匆》', type: 'fill',
+        prompt: '【主旨填充】根據朱自清散文《匆匆（節選）》的中心思想，填上兩個四字詞語：',
+        items: [
+          { before: '作者從生活細節感受時間一去不復返，指出我們要', after: '，', accept: ['珍惜時間', '珍惜光陰', '珍惜時光'] },
+          { before: '並告誡我們不要', after: '。', accept: ['虛度光陰', '浪費時間', '虛度年華'] }
+        ],
+        explain: '星級作業閱讀理解五標準答案：要「珍惜時間」，不要「虛度光陰」。'
+      },
+      // --- 單元六擴充（第 17、18、19、20 課）---
+      {
+        id: 'u6_19', unit: 'u6', chapter: '第 17 課《豆腐頌》', type: 'classify',
+        prompt: '【《雞蛋仔》說明方法辨析】把介紹香港小吃「雞蛋仔」的句子按說明方法分類。',
+        buckets: ['定義說明', '比喻說明', '比較說明', '舉例說明'],
+        items: [
+          { text: '「雞蛋仔」是一種香港地道的街頭小吃。', bucket: 0 },
+          { text: '金黃色的雞蛋仔，像一個又一個連起來的乒乓球。', bucket: 1 },
+          { text: '昔日小販以炭爐製作，現在都改用電爐。', bucket: 2 },
+          { text: '現在雞蛋仔味道五花八門，有巧克力味、咖啡味、草莓味……', bucket: 3 }
+        ],
+        explain: '源自星級作業練習十二：定義（是甚麼）、比喻（像乒乓球）、比較（昔日 vs 現在）、舉例（列舉多種口味）。'
+      },
+      {
+        id: 'u6_20', unit: 'u6', chapter: '第 17 課《豆腐頌》', type: 'fill',
+        prompt: '【標點符號綜合】在《西遊記》句中填上正確的標點符號（書名號、頓號、省略號）：',
+        items: [
+          { before: '1. ', after: '西遊記》是中國古代著名小說。（填開書名號）', accept: ['《'] },
+          { before: '2. 主要角色有孫悟空', after: '豬八戒……（填並列詞語間的標點）', accept: ['、'] },
+          { before: '3. 豬八戒', after: '每個角色都形象鮮明。（填表示列舉未盡的標點）', accept: ['……', '...'] }
+        ],
+        explain: '源自星級作業評估練習三：書名用《》，並列名詞用頓號「、」，列舉未盡用省略號「……」。'
+      },
+      {
+        id: 'u6_21', unit: 'u6', chapter: '第 17 課《豆腐頌》', type: 'rewrite', minChars: 20,
+        prompt: '【兩詞串句（不少於 20 字）】請同時運用「隨心所欲」和「適宜」造一個通順完整的句子：',
+        subhint: '提示：可結合旅遊、飲食或課餘活動造句。',
+        modelAnswer: '這間餐廳環境清靜，非常適宜一家人聚餐，但我們也不能隨心所欲地大聲喧嘩。',
+        explain: '「適宜」（合適）與「隨心所欲」（隨著自己心意想做甚麼就做甚麼）搭配須合乎語境，且達 20 字以上。'
+      },
+      {
+        id: 'u6_22', unit: 'u6', chapter: '第 18 課《色香味俱全的中國菜》', type: 'wordbank',
+        prompt: '【短文填充（日本和食）】從第 18 課詞語中選出適當詞語完成這段飲食介紹。',
+        sentence: '日本人[0]飲食節制，因此和食的[1]分量不多。廚師在[2]時嚴格控制火力，並把食物切割得十分[3]，擺放得非常[4]，讓和食列入《世界非物質文化[5]名錄》，取得[6]成就。',
+        pool: ['講究', '菜餚', '烹調', '精細', '美觀', '遺產', '輝煌', '垂涎三尺'],
+        answers: ['講究', '菜餚', '烹調', '精細', '美觀', '遺產', '輝煌'],
+        explain: '源自星級作業練習十三原題，完整覆蓋第 18 課 7 個必學方框詞語。'
+      },
+      {
+        id: 'u6_23', unit: 'u6', chapter: '第 18 課《色香味俱全的中國菜》', type: 'classify',
+        prompt: '【烹調受熱方式分類】根據星級作業練習十三，把以下中國菜烹調動詞按受熱方式分類。',
+        buckets: ['乾熱法（熱空氣／熱油）', '濕熱法（液體／蒸氣）', '乾濕混合法（先乾熱後濕熱）'],
+        items: [
+          { text: '炒', bucket: 0 },
+          { text: '烤', bucket: 0 },
+          { text: '煎', bucket: 0 },
+          { text: '炸', bucket: 0 },
+          { text: '蒸', bucket: 1 },
+          { text: '燉', bucket: 1 },
+          { text: '燒', bucket: 2 },
+          { text: '燜', bucket: 2 }
+        ],
+        explain: '乾熱法（炒、烤、煎、炸）；濕熱法（蒸、燉）；乾濕混合法（燒、燜）。'
+      },
+      {
+        id: 'u6_24', unit: 'u6', chapter: '第 18 課《色香味俱全的中國菜》', type: 'match',
+        prompt: '【中國八大菜系配對】把簡稱與對應的省份或特色配對起來。',
+        left: [
+          '粵菜（代表菜：清蒸魚、烤乳豬）',
+          '川菜（以麻辣除濕聞名）',
+          '魯菜',
+          '閩菜'
+        ],
+        right: [
+          '廣東菜（講究清、鮮、嫩、爽、滑）',
+          '四川菜',
+          '山東菜',
+          '福建菜'
+        ],
+        answerMap: [0, 1, 2, 3],
+        explain: '中國八大菜系：川（四川）、蘇（江蘇）、粵（廣東）、閩（福建）、徽（安徽）、湘（湖南）、魯（山東）、浙（浙江）。'
+      },
+      {
+        id: 'u6_25', unit: 'u6', chapter: '第 18 課《色香味俱全的中國菜》', type: 'typo',
+        prompt: '【錯別字改正】以下句子中有【一個錯別字】，請點選錯別字並輸入正確的字：',
+        sentence: '剛出爐的烤乳豬香氣四溢，令人垂延三尺，恨不得馬上大快朵頤。',
+        wrongChar: '延',
+        correctChar: '涎',
+        explain: '「垂涎三尺」的「涎」指口水，從水部，不可寫作「延」。'
+      },
+      {
+        id: 'u6_26', unit: 'u6', chapter: '第 19 課《春卷的故事》', type: 'mcq',
+        prompt: '【中華文化：古詩中的美食】唐代詩人白居易《寄胡餅與楊萬州》：「胡麻餅樣學京都，面脆油香新出爐。」詩中的「胡餅」是指甚麼美食？',
+        choices: [
+          '用糯米和荷葉蒸熟的糯米雞',
+          '表面撒滿胡麻、外皮香脆的燒餅',
+          '過年時用桂花做成的桂花糕',
+          '用薄麵皮包蔬菜油炸的春卷'
+        ],
+        answer: 1,
+        explain: '課本 P.65 註釋指出：胡餅（又稱胡麻餅）是表面撒滿胡麻的燒餅，當時長安輔興坊賣的最有名。'
+      },
+      {
+        id: 'u6_27', unit: 'u6', chapter: '第 19 課《春卷的故事》', type: 'fill',
+        prompt: '【形近字辨析】請在橫線上填入正確的形近字（選自：餡／陷、韌／刃、脆／跪）：',
+        items: [
+          { before: '1. 春卷的', after: '料多種多樣，可鹹可甜。', accept: ['餡'] },
+          { before: '2. 揉好的麵皮既薄又柔', after: '，不容易破損。', accept: ['韌'] },
+          { before: '3. 剛炸好的春卷金黃香', after: '，口感極佳。', accept: ['脆'] }
+        ],
+        explain: '「餡料」為食部；「柔韌」為韋部（柔軟而堅韌）；「香脆」為肉（月）部。'
+      },
+      {
+        id: 'u6_28', unit: 'u6', chapter: '第 19 課《春卷的故事》', type: 'mcq',
+        prompt: '「工匠先用膠泥製成小方塊，然後刻上字體，接着把字塊按韻排列存放，排版時挑選單字塗墨印刷，印完後拆出字模。」這段話主要運用了哪一種說明順序？',
+        choices: [
+          '時間順序',
+          '空間順序',
+          '程序順序',
+          '邏輯倒敘'
+        ],
+        answer: 2,
+        explain: '源自星級作業練習十四：句中「先、然後、接着、排版時、印完後」為典型操作步驟標示語，屬於「程序順序」。'
+      },
+      {
+        id: 'u6_r5', unit: 'u6', isReading: true, passageKey: 'daipaidong', chapter: '自讀《大牌檔——香港文化的縮影》', type: 'fill', examTag: 'TSA',
+        prompt: '【詞語提取】閱讀《大牌檔——香港文化的縮影》，從文中找出適當的詞語填在橫線上：',
+        items: [
+          { before: '1. 我們做事不能一成不變，應按實際情況', after: '。', accept: ['靈活應變'] },
+          { before: '2. 文中哪一個四字詞語有「無所不談」的意思？', after: '', accept: ['天南地北'] }
+        ],
+        explain: '第 3 段「靈活應變」指根據變化靈活處置；第 4 段「天南地北」形容談話範圍極廣、無所不談。'
+      },
+      {
+        id: 'u6_r6', unit: 'u6', isReading: true, passageKey: 'daipaidong', chapter: '自讀《大牌檔——香港文化的縮影》', type: 'mcq',
+        prompt: '在《大牌檔——香港文化的縮影》中，第 2 段列舉深水埗麥婆婆賣麵五十年的事例，目的是甚麼？',
+        choices: [
+          '說明深水埗的牛雜麵比其他地區更便宜。',
+          '具體地說明大牌檔反映香港人生存掙扎的歷程，展示堅忍不拔、逆境自強的精神。',
+          '呼籲政府向市民免費發放更多大牌檔牌照。',
+          '證明香港的麵檔只適合長者經營。'
+        ],
+        answer: 1,
+        explain: '運用「舉例說明」，以麥婆婆賣麵五十年養活一家的真實事例，具體印證香港人逆境自強的奮鬥精神。'
+      },
+      {
+        id: 'u6_r7', unit: 'u6', isReading: true, passageKey: 'daipaidong', chapter: '自讀《大牌檔——香港文化的縮影》', type: 'mcq',
+        prompt: '根據《大牌檔——香港文化的縮影》，下列哪一項【不是】大牌檔吸引香港人光顧的「口味」或特點？',
+        choices: [
+          '地點方便、上菜速度快',
+          '價廉物美、款式中西合璧',
+          '冷氣充足、環境豪華舒適',
+          '氣氛輕鬆、充滿濃厚人情味'
+        ],
+        answer: 2,
+        explain: '第 4 段明確說明大牌檔「環境簡陋」，並非環境豪華舒適，卻勝在方便、快捷、實惠且有人情味。'
+      },
+      // --- 延伸單元一擴充（延伸一、二、三）---
+      {
+        id: 'e1_14', unit: 'e1', chapter: '延伸一《大自然的文字》', type: 'wordbank',
+        prompt: '【近義詞進階辨析】選出最切合語境的近義詞填入橫線。',
+        sentence: '1. 他歷盡磨練，才登上這萬人[0]的位置；我們[1]夜空尋找北極星。\n2. 我[2]不會忘記生日那天的事；這份友誼是[3]不變的。\n3. 慧明從小喜愛[4]大自然，長大後在天文台負責[5]氣象。',
+        pool: ['仰望', '仰視', '永遠', '永恆', '觀察', '觀測'],
+        answers: ['仰望', '仰視', '永遠', '永恆', '觀察', '觀測'],
+        explain: '「仰望」含敬仰盼望之意，「仰視」指抬頭向上看；「觀察」指細看自然現象，「觀測」指專業儀器測量氣象。'
+      },
+      {
+        id: 'e1_15', unit: 'e1', chapter: '延伸一《大自然的文字》', type: 'typo',
+        prompt: '【錯別字改正】以下句子中有【一個錯別字】，請點選錯別字並輸入正確的字：',
+        sentence: '海中的沙粒和貝殼長年累月沉績下來，最終形成了灰色的石灰石。',
+        wrongChar: '績',
+        correctChar: '積',
+        explain: '「沉積」指水中物質沉澱累積，禾部「積」；「成績」才是糸部「績」。'
+      },
+      {
+        id: 'e1_16', unit: 'e1', chapter: '延伸一《大自然的文字》', type: 'classify',
+        prompt: '【分類說明練習】根據星級作業練習十五，把以下運動項目按三大類別分類。',
+        buckets: ['心肺耐力鍛煉運動', '肌肉鍛煉運動', '伸展運動'],
+        items: [
+          { text: '游泳', bucket: 0 },
+          { text: '踏自行車', bucket: 0 },
+          { text: '緩步跑', bucket: 0 },
+          { text: '器械健體', bucket: 1 },
+          { text: '舉啞鈴', bucket: 1 },
+          { text: '動態伸展', bucket: 2 },
+          { text: '靜態伸展', bucket: 2 }
+        ],
+        explain: '按性質和功用分門別類逐一介紹，即為「分類說明」，能使內容條理分明、清晰易懂。'
+      },
+      {
+        id: 'e1_17', unit: 'e1', chapter: '延伸一《看雲識天氣》', type: 'match',
+        prompt: '【晴天四種雲配對】根據《看雲識天氣》第 2 段，把四種晴天雲與其形態特徵配對。',
+        left: [
+          '卷雲（最高、很薄）',
+          '卷積雲（很高、很薄）',
+          '積雲（兩千米左右、較薄）',
+          '高積雲（兩千米左右、較薄）'
+        ],
+        right: [
+          '絲絲縷縷飄浮着，像白色羽毛、潔白綾紗',
+          '成羣成行的卷雲，像微風吹過水面的粼波',
+          '一朵朵分散着像棉花團，上午出現、午後最多、傍晚消散',
+          '成羣的扁球狀雲塊排列勻稱，像草原上雪白的羊羣'
+        ],
+        answerMap: [0, 1, 2, 3],
+        explain: '課文第 2 段以分類說明配比喻說明介紹四種代表晴天的薄雲。'
+      },
+      {
+        id: 'e1_18', unit: 'e1', chapter: '延伸一《看雲識天氣》', type: 'match',
+        prompt: '【建築物比喻說明配對】根據星級作業練習十六，把香港地標建築與文中運用的比喻配對。',
+        left: [
+          '香港太空館的外形',
+          '香港太空館天象廳外牆（一格格正方形）',
+          '理工大學賽馬會創新樓的外形'
+        ],
+        right: [
+          '比喻為「蛋」，說明其圓拱形設計',
+          '比喻為「菠蘿包」外層脆皮',
+          '比喻為「帆船」和「飛鳥」，說明充滿生氣和動感'
+        ],
+        answerMap: [0, 1, 2],
+        explain: '以大家熟悉的日常事物（蛋、菠蘿包、帆船、飛鳥）作喻體，能把建築特色說明得淺顯生動。'
+      },
+      {
+        id: 'e1_19', unit: 'e1', chapter: '延伸一《看雲識天氣》', type: 'match',
+        prompt: '【近義詞配對】把《看雲識天氣》中的詞語與其對應近義詞配對起來。',
+        left: [
+          '潔白（乾淨清白）',
+          '氣候（長年平均大氣狀況）',
+          '連綿（連接延續）',
+          '覆蓋（掩覆遮蓋）'
+        ],
+        right: [
+          '雪白（像雪一般潔白）',
+          '天氣（一定時間內大氣狀況）',
+          '不斷（持續不間斷）',
+          '籠罩（像籠子般覆蓋）'
+        ],
+        answerMap: [0, 1, 2, 3],
+        explain: '源自課本 P.85「語文知識與運用」近義詞練習，注意各組詞義範圍與搭配的細微差別。'
+      },
+      {
+        id: 'e1_20', unit: 'e1', chapter: '延伸一《看雲識天氣》', type: 'mcq',
+        prompt: '【天氣諺語理解】民間諺語「冬至無雨一冬晴」和「冷得早，回暖早」分別表示甚麼意思？',
+        choices: [
+          '冬至不下雨整個隆冬多晴天；最冷時段提前則春天可能早來。',
+          '冬至下雨表示夏天會很熱；冬天越冷春天就越遲來。',
+          '冬至一定要吃餃子；早上起牀越早天氣就越暖。',
+          '冬至後不再颳風；冬天不會出現任何霜雪。'
+        ],
+        answer: 0,
+        explain: '課本 P.85 解釋：「冬至無雨一冬晴」指冬至無雨則隆冬多晴天；「冷得早，回暖早」指最冷時段提前，季節相應提前、春天可能早來。'
+      },
+      {
+        id: 'e1_21', unit: 'e1', chapter: '延伸一《動物遊戲之謎》', type: 'match',
+        prompt: '【動物遊戲學說配對】根據聆聽課文《動物遊戲之謎》，把科學家提出的假說與其核心觀點配對。',
+        left: [
+          '演習說',
+          '自娛說（例：河馬玩耍）',
+          '學習說（例：給黑猩猩棍子觀察）',
+          '操縱事物的遊戲'
+        ],
+        right: [
+          '遊戲行為對動物未來的生存適應很重要',
+          '成年動物也會通過遊戲自我娛樂',
+          '動物透過遊戲學習使用工具等技能',
+          '反映動物具有支配環境的能力'
+        ],
+        answerMap: [0, 1, 2, 3],
+        explain: '完整整理《動物遊戲之謎》的遊戲分類（單獨、戰鬥、操縱事物）及三大假說（演習說、自娛說、學習說）。'
+      },
+      {
+        id: 'e1_22', unit: 'e1', chapter: '自讀《千奇百怪的動物語言》', type: 'rewrite', minChars: 25,
+        prompt: '【課文問答（不少於 25 字）】為甚麼作者說研究動物語言是一項「艱苦的工作」？請從課文舉出一個例子說明（不少於 25 字）：',
+        subhint: '提示：結合課文第 4 段科學家研究鯨魚或其他動物的例子作答。',
+        modelAnswer: '因為科學家需要長期觀察和瞭解動物的語言與行動，過程十分辛苦。例如有些科學家為了研究鯨魚的語言，有時甚至連續跟蹤鯨魚半年之久。',
+        explain: '須點出「需要長期觀察」＋舉出課文實例（連續跟蹤鯨魚半年／成天和蛙、鴨、狗、猴生活在一起），且字數不少於 25 字。'
+      }
+    ];
+
+    // 聆聽錄音文稿庫（透過 Web Speech API 粵語／普通話播放）
+    const AUDIO_SCRIPTS = {
+      campus_share: {
+        title: '《中華飲食與大自然文化週分享會》籌備對話',
+        script: '陳老師說：各位同學，下星期五學校將舉辦「中華飲食與大自然文化週分享會」，今天我們先來分工和確認內容。子軒，你負責中華美食組，準備得怎樣了？子軒回答：老師，我打算介紹「春卷的故事」和「豆腐」。我會按時間順序告訴大家，晉朝時人們吃的是不經油炸的「春盤」，元朝開始用油炸，直到清朝才正式稱為「春卷」！我還準備了豆腐試食攤位，介紹豆腐又省錢又滋補。陳老師讚賞地說：非常好！不過大家記得嗎？我們學過濫用「方便筷子」會導致大量木材被砍伐，威脅大自然資源。所以當天我們會鼓勵同學自備環保餐具，只要自備餐具，就可以獲得一個環保印章作為獎勵！接着陳老師問：美欣，你負責的大自然觀察攤位又怎樣安排呢？美欣回答：老師，我會介紹「看雲識天氣」。如果活動當天天空出現輕盈薄薄的卷雲或積雲，就表示天氣晴朗，我們可以在露天操場擺攤；但如果發現天空佈滿暗灰色、低而厚密的雨層雲，就預告連綿的雨雪快要光臨了，我們便要立刻把攤位搬到有蓋操場，當然也會參考香港天文台的天氣預報！陳老師笑着總結說：太周到了！只要我們按部就班、分工合作做好計劃，大家不但能欣賞優秀的中華飲食文化，更能學會觀察和愛護我們珍貴的大自然。'
+      }
+    };
+
+    // 校內測驗模擬卷藍圖（固定試卷結構＋真實配分）
+    const MOCK_EXAMS = {
+      mock1: {
+        title: '校內綜合測驗模擬卷（一）：單元四＋單元五（滿分 100 分）',
+        ids: ['u5_12', 'u4_01', 'u4_14', 'u5_11', 'u4_15', 'u4_04', 'u5_04', 'u4_06', 'u5_14', 'u4_16', 'u4_17', 'u5_13', 'u4_r1', 'u4_r2', 'u5_r2']
+      },
+      mock2: {
+        title: '校內綜合測驗模擬卷（二）：單元六＋延伸一（滿分 100 分）',
+        ids: ['u6_02', 'e1_03', 'u6_15', 'e1_11', 'u6_16', 'u6_04', 'u6_06', 'u6_17', 'u6_18', 'e1_12', 'e1_13', 'u6_r3', 'u6_r4', 'e1_r2', 'e1_r3']
+      },
+      mock_listen: {
+        title: '校內聆聽測驗模擬卷：中華飲食與大自然（滿分 10 分）',
+        ids: ['ls_01', 'ls_02', 'ls_03', 'ls_04', 'ls_05']
+      }
+    };
+
+    // =========================================================================
+    // 4. 分課定義、狀態管理與統計儲存（以課為單位，支援自由複選）
+    // =========================================================================
+    const LESSON_GROUPS = [
+      {
+        unitKey: 'u4',
+        title: '單元四：飛越名人村（記人）',
+        lessons: [
+          { key: 'l11', name: '第 11 課《高錕與光纖》', desc: '講讀｜詞語、條件複句、直接／間接描寫、詳略' },
+          { key: 'l12', name: '第 12 課《籃球明星姚明》', desc: '導讀｜詞語、成語褒貶、人物描寫比較' },
+          { key: 'l13', name: '第 13 課《袁隆平》＆閱讀', desc: '聆聽＋閱讀理解《何詩蓓》《蘇樺偉》', isReadingLesson: true }
+        ]
+      },
+      {
+        unitKey: 'u5',
+        title: '單元五：名家的散文（記事抒情）',
+        lessons: [
+          { key: 'l14', name: '第 14 課《老藤椅》', desc: '講讀｜詞語、以詞代義、對偶、散文特點、倒敘' },
+          { key: 'l15', name: '第 15 課《桂花雨》', desc: '導讀｜詞語、擬人／明喻／誇張修辭與改寫' },
+          { key: 'l16', name: '第 16 課《魚頭》＆閱讀', desc: '聆聽＋閱讀理解《匆匆》《背影》', isReadingLesson: true }
+        ]
+      },
+      {
+        unitKey: 'u6',
+        title: '單元六：民以食為天（事物說明）',
+        lessons: [
+          { key: 'l17', name: '第 17 課《豆腐頌》', desc: '講讀｜詞語、引號作用、七大說明方法、圖像化' },
+          { key: 'l18', name: '第 18 課《中國菜》', desc: '導讀｜成語、火部烹調動詞、總分總結構' },
+          { key: 'l19', name: '第 19 課《春卷的故事》', desc: '講讀｜詞語、四感官詞語、時間／空間／程序順序' },
+          { key: 'l20', name: '第 20 課《筷子》＆閱讀', desc: '視聽＋閱讀理解《月餅》《糯米雞》', isReadingLesson: true }
+        ]
+      },
+      {
+        unitKey: 'e1',
+        title: '延伸單元一：大自然的話（分類與比喻）',
+        lessons: [
+          { key: 'e1_1', name: '延伸（一）《大自然的文字》', desc: '講讀｜詞語、近義詞辨析、比喻說明、二十四節氣' },
+          { key: 'e1_2', name: '延伸（二）《看雲識天氣》', desc: '導讀｜詞語、近義詞、雲層演變、天氣諺語' },
+          { key: 'e1_3', name: '延伸（三）《動物遊戲與語言》', desc: '聆聽＋自讀閱讀理解《千奇百怪的動物語言》', isReadingLesson: true }
+        ]
+      }
+    ];
+
+    const ALL_LESSONS = LESSON_GROUPS.flatMap(g => g.lessons);
+    const LESSON_NAME_MAP = Object.fromEntries(ALL_LESSONS.map(l => [l.key, l.name]));
+
+    // 精準對應每道題目所屬課次（共 122 題，每課 8–13 題）
+    const QUESTION_LESSON_MAP = {
+      u4_01: 'l11', u4_03: 'l11', u4_04: 'l11', u4_05: 'l11', u4_06: 'l11', u4_07: 'l11', u4_08: 'l11', u4_11: 'l11', u4_14: 'l11', u4_16: 'l11', u4_17: 'l11', u4_18: 'l11', u4_19: 'l11',
+      u4_02: 'l12', u4_09: 'l12', u4_12: 'l12', u4_13: 'l12', u4_15: 'l12', u4_20: 'l12', u4_21: 'l12', u4_22: 'l12', u4_23: 'l12',
+      u4_10: 'l13', u4_r1: 'l13', u4_r2: 'l13', u4_r3: 'l13', u4_r4: 'l13', u4_r5: 'l13', u4_r6: 'l13', u4_r7: 'l13',
+      u5_01: 'l14', u5_02: 'l14', u5_04: 'l14', u5_06: 'l14', u5_07: 'l14', u5_11: 'l14', u5_12: 'l14', u5_13: 'l14', u5_15: 'l14', u5_16: 'l14', u5_17: 'l14',
+      u5_03: 'l15', u5_05: 'l15', u5_08: 'l15', u5_10: 'l15', u5_14: 'l15', u5_18: 'l15', u5_19: 'l15', u5_20: 'l15', u5_21: 'l15',
+      u5_09: 'l16', u5_r1: 'l16', u5_r2: 'l16', u5_r3: 'l16', u5_r4: 'l16', u5_22: 'l16', u5_23: 'l16',
+      u6_01: 'l17', u6_04: 'l17', u6_06: 'l17', u6_09: 'l17', u6_11: 'l17', u6_15: 'l17', u6_18: 'l17', u6_19: 'l17', u6_20: 'l17', u6_21: 'l17',
+      u6_02: 'l18', u6_07: 'l18', u6_12: 'l18', u6_13: 'l18', u6_16: 'l18', u6_22: 'l18', u6_23: 'l18', u6_24: 'l18', u6_25: 'l18',
+      u6_03: 'l19', u6_05: 'l19', u6_08: 'l19', u6_14: 'l19', u6_17: 'l19', u6_26: 'l19', u6_27: 'l19', u6_28: 'l19',
+      u6_10: 'l20', u6_r1: 'l20', u6_r2: 'l20', u6_r3: 'l20', u6_r4: 'l20', u6_r5: 'l20', u6_r6: 'l20', u6_r7: 'l20', ls_01: 'l20', ls_02: 'l20', ls_03: 'l20', ls_05: 'l20',
+      e1_01: 'e1_1', e1_03: 'e1_1', e1_05: 'e1_1', e1_07: 'e1_1', e1_10: 'e1_1', e1_12: 'e1_1', e1_13: 'e1_1', e1_14: 'e1_1', e1_15: 'e1_1', e1_16: 'e1_1',
+      e1_02: 'e1_2', e1_04: 'e1_2', e1_06: 'e1_2', e1_08: 'e1_2', e1_11: 'e1_2', e1_17: 'e1_2', e1_18: 'e1_2', e1_19: 'e1_2', e1_20: 'e1_2',
+      e1_09: 'e1_3', e1_r1: 'e1_3', e1_r2: 'e1_3', e1_r3: 'e1_3', ls_04: 'e1_3', e1_21: 'e1_3', e1_22: 'e1_3'
+    };
+    QUESTIONS.forEach(q => { q.lesson = QUESTION_LESSON_MAP[q.id] || 'l11'; });
+
+    const STORAGE_KEY = 'p5_chinese_5b_stats_v1';
+    const TYPE_LABELS = {
+      wordbank: '供詞填充',
+      fill: '填充／以詞代義',
+      classify: '分類辨析',
+      match: '配對題',
+      mcq: '選擇題',
+      rewrite: '改寫／串句問答',
+      typo: '錯別字改正',
+      order: '排句成段',
+      noncont: '圖表資料 ○×',
+      listening: '聆聽測驗'
+    };
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { totalQ: 0, correctQ: 0, sessions: 0, wrongIds: [], conqueredCount: 0 };
+    }
+    function saveStats(s) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
+    }
+
+    let stats = loadStats();
+    let selectedLessons = new Set(['l11']); // 預設選中第 11 課，方便直接按進度加選或單練
+    let activeHomeTab = 'u4';
+    let selectedCount = 999;
+    let selectedMode = 'practice';
+    let voiceLang = 'zh-HK';
+    let session = null;
+    let curState = {};
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // =========================================================================
+    // 5. 語音朗讀引擎（粵語 / 普通話 Web Speech API）
+    // =========================================================================
+    let isSpeechPaused = false;
+
+    function syncPauseBtn() {
+      const btn = document.getElementById('pauseSpeechBtn');
+      if (!btn || !('speechSynthesis' in window)) return;
+      const active = window.speechSynthesis.speaking || window.speechSynthesis.pending || isSpeechPaused;
+      btn.classList.toggle('show', active);
+      btn.textContent = isSpeechPaused ? '▶ 繼續' : '⏸ 暫停';
+    }
+
+    function togglePauseSpeech() {
+      if (!('speechSynthesis' in window)) return;
+      if (!isSpeechPaused && window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+        isSpeechPaused = true;
+      } else if (isSpeechPaused) {
+        window.speechSynthesis.resume();
+        isSpeechPaused = false;
+      }
+      syncPauseBtn();
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) return;
+      isSpeechPaused = false;
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/\[\d+\]/g, '，空格，').replace(/【[^】]+】/g, '');
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = voiceLang;
+      u.rate = 0.94;
+      const voices = window.speechSynthesis.getVoices();
+      const matched = voices.find(v => v.lang.toLowerCase().includes(voiceLang.toLowerCase()))
+        || voices.find(v => v.lang.toLowerCase().startsWith('zh'));
+      if (matched) u.voice = matched;
+      u.onstart = syncPauseBtn;
+      u.onend = () => { isSpeechPaused = false; syncPauseBtn(); };
+      u.onerror = () => { isSpeechPaused = false; syncPauseBtn(); };
+      window.speechSynthesis.speak(u);
+      syncPauseBtn();
+    }
+
+    document.getElementById('pauseSpeechBtn').addEventListener('click', togglePauseSpeech);
+
+    document.querySelectorAll('.voice-lang-btn').forEach(btn => {
+      btn.onclick = () => {
+        voiceLang = btn.dataset.lang;
+        document.querySelectorAll('.voice-lang-btn').forEach(b => b.classList.toggle('active', b === btn));
+      };
+    });
+
+    // =========================================================================
+    // 6. 主頁儀表板與題目抽取
+    // =========================================================================
+    function syncImmersiveLayout() {
+      const inQuiz = document.getElementById('quizScreen').classList.contains('active');
+      document.body.classList.toggle('in-quiz-mode', inQuiz);
+      const pArea = document.getElementById('passageArea');
+      const hasSplit = inQuiz && Boolean(pArea && pArea.innerHTML.trim());
+      const appEl = document.querySelector('.app');
+      const bodyEl = document.getElementById('qBodyLayout');
+      if (appEl) appEl.classList.toggle('reading-wide', hasSplit);
+      if (bodyEl) bodyEl.classList.toggle('has-split', hasSplit);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
+      syncImmersiveLayout();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function getPoolByLesson(lessonKey) {
+      return QUESTIONS.filter(q => q.lesson === lessonKey);
+    }
+
+    function getSelectedPool(isWrongMode = false) {
+      if (isWrongMode) return QUESTIONS.filter(q => stats.wrongIds.includes(q.id));
+      return QUESTIONS.filter(q => selectedLessons.has(q.lesson));
+    }
+
+    function getSelectionLabel(isWrongMode = false) {
+      if (isWrongMode) return '錯題重練專區';
+      if (selectedLessons.size === 0) return '尚未選擇課次';
+      if (selectedLessons.size === ALL_LESSONS.length) return '五上第 2 冊全冊總複習';
+      const names = ALL_LESSONS.filter(l => selectedLessons.has(l.key)).map(l => l.name);
+      if (names.length <= 3) return names.join('、');
+      return `${names.slice(0, 2).join('、')} 等共 ${names.length} 課`;
+    }
+
+    // 智能題型交錯抽題演算法：優先輪換不同題型，避免連續出現相似題型，並兼顧各題型均衡分佈
+    function pickQuestions(isWrongMode, count) {
+      const pool = shuffle(getSelectedPool(isWrongMode));
+      if (!pool.length) return [];
+
+      // 按題型分桶（每桶內已隨機打亂）
+      const byType = {};
+      pool.forEach(q => {
+        if (!byType[q.type]) byType[q.type] = [];
+        byType[q.type].push(q);
+      });
+
+      const targetCount = Math.min(count, pool.length);
+      const result = [];
+      let lastType = null;
+      let secondLastType = null;
+
+      while (result.length < targetCount) {
+        const availTypes = Object.keys(byType).filter(t => byType[t].length > 0);
+        if (!availTypes.length) break;
+
+        // 優先選擇與上一題、上兩題不同題型的桶，並優先從剩餘題數較多的不同題型中隨機抽取
+        let candidates = availTypes.filter(t => t !== lastType && t !== secondLastType);
+        if (!candidates.length) candidates = availTypes.filter(t => t !== lastType);
+        if (!candidates.length) candidates = availTypes;
+
+        // 均衡輪流：從候選題型中隨機挑一種（帶少許權重平衡避免全擠在尾端）
+        candidates.sort((a, b) => (byType[b].length - byType[a].length) + (Math.random() * 2 - 1));
+        const chosenType = candidates[0];
+        const nextQ = byType[chosenType].pop();
+        result.push(nextQ);
+        secondLastType = lastType;
+        lastType = chosenType;
+      }
+      return result;
+    }
+
+    function renderLessonSelector() {
+      const wrap = document.getElementById('lessonGroups');
+      wrap.innerHTML = '';
+      LESSON_GROUPS.forEach(group => {
+        const groupDiv = document.createElement('div');
+        groupDiv.className = 'lesson-group' + (activeHomeTab === group.unitKey ? ' active' : '');
+        groupDiv.dataset.unit = group.unitKey;
+
+        const allInGroup = group.lessons.every(l => selectedLessons.has(l.key));
+        const head = document.createElement('div');
+        head.className = 'lg-head';
+        head.innerHTML = `<div class="lg-title">${group.title}</div>`;
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'lg-toggle-btn' + (allInGroup ? ' all-on' : '');
+        toggleBtn.textContent = allInGroup ? '取消本單元' : '全選本單元';
+        toggleBtn.onclick = () => {
+          if (allInGroup) {
+            group.lessons.forEach(l => selectedLessons.delete(l.key));
+          } else {
+            group.lessons.forEach(l => selectedLessons.add(l.key));
+          }
+          renderLessonSelector();
+        };
+        head.appendChild(toggleBtn);
+        groupDiv.appendChild(head);
+
+        const grid = document.createElement('div');
+        grid.className = 'lesson-grid';
+        group.lessons.forEach(l => {
+          const cnt = getPoolByLesson(l.key).length;
+          const isOn = selectedLessons.has(l.key);
+          const chip = document.createElement('button');
+          chip.className = 'lesson-chip' + (isOn ? ' selected' : '');
+          chip.innerHTML = `
+            <div class="lc-top">
+              <span class="lc-name">${l.name}</span>
+              <span class="lc-check">${isOn ? '✓ ' : ''}${cnt} 題</span>
+            </div>
+            <div class="lc-desc">${l.desc}</div>
+          `;
+          chip.onclick = () => {
+            if (selectedLessons.has(l.key)) selectedLessons.delete(l.key);
+            else selectedLessons.add(l.key);
+            renderLessonSelector();
+          };
+          grid.appendChild(chip);
+        });
+        groupDiv.appendChild(grid);
+        wrap.appendChild(groupDiv);
+      });
+
+      const totalSelectedQ = getSelectedPool(false).length;
+      document.getElementById('selSummary').textContent = `已選 ${selectedLessons.size} 課（共 ${totalSelectedQ} 題）`;
+      document.getElementById('startBtn').disabled = totalSelectedQ === 0;
+      document.getElementById('homePrintBtn').disabled = totalSelectedQ === 0;
+      syncHomeTabBadges();
+    }
+
+    function renderDashboard() {
+      document.getElementById('statTotal').textContent = stats.totalQ;
+      const acc = stats.totalQ ? Math.round((stats.correctQ / stats.totalQ) * 100) : 0;
+      document.getElementById('statAcc').textContent = acc + '%';
+      document.getElementById('statWrong').textContent = stats.wrongIds.length;
+      document.getElementById('statConquered').textContent = stats.conqueredCount;
+      document.getElementById('wrongBtnCnt').textContent = stats.wrongIds.length;
+      document.getElementById('wrongBankBtn').disabled = stats.wrongIds.length === 0;
+      renderLessonSelector();
+    }
+
+    // =========================================================================
+    // 7. 開始作答與題目渲染引擎
+    // =========================================================================
+    function startQuiz(isWrongMode = false) {
+      const count = isWrongMode ? 999 : selectedCount;
+      const qs = pickQuestions(isWrongMode, count);
+      if (!qs.length) {
+        alert(isWrongMode ? '目前沒有錯題需要重練！' : '請至少勾選一課再開始練習！');
+        return;
+      }
+      session = {
+        scopeLabel: getSelectionLabel(isWrongMode),
+        mode: selectedMode,
+        questions: qs,
+        index: 0,
+        results: []
+      };
+      showScreen('quizScreen');
+      renderQuestion();
+    }
+
+    let quizTimerId = null;
+    let quizStartTime = 0;
+
+    function startTimer() {
+      stopTimer();
+      quizStartTime = Date.now();
+      const el = document.getElementById('quizTimer');
+      el.classList.add('show');
+      const tick = () => {
+        const sec = Math.floor((Date.now() - quizStartTime) / 1000);
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        el.textContent = `⏱️ ${mm}:${ss}`;
+      };
+      tick();
+      quizTimerId = setInterval(tick, 1000);
+    }
+
+    function stopTimer() {
+      if (quizTimerId) { clearInterval(quizTimerId); quizTimerId = null; }
+      const el = document.getElementById('quizTimer');
+      if (el) el.classList.remove('show');
+    }
+
+    window.startMockExam = function(mockKey) {
+      const cfg = MOCK_EXAMS[mockKey];
+      if (!cfg) return;
+      const qMap = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+      const qs = cfg.ids.map(id => qMap[id]).filter(Boolean);
+      session = {
+        scopeLabel: cfg.title,
+        mode: selectedMode,
+        isMock: true,
+        questions: qs,
+        index: 0,
+        results: []
+      };
+      showScreen('quizScreen');
+      startTimer();
+      renderQuestion();
+    };
+
+    window.printMockExam = function(mockKey) {
+      const cfg = MOCK_EXAMS[mockKey];
+      if (!cfg) return;
+      const qMap = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+      const qs = cfg.ids.map(id => qMap[id]).filter(Boolean);
+      printWorksheet(cfg.title, qs);
+    };
+
+    function renderQuestion() {
+      const q = session.questions[session.index];
+      const total = session.questions.length;
+      curState = { submitted: false };
+
+      document.getElementById('quizUnitLabel').textContent = session.scopeLabel;
+      document.getElementById('quizStepLabel').textContent = `第 ${session.index + 1} / ${total} 題`;
+      document.getElementById('progressFill').style.width = `${((session.index) / total) * 100}%`;
+
+      document.getElementById('qChapterBadge').textContent = q.chapter;
+      document.getElementById('qTypeBadge').textContent = TYPE_LABELS[q.type];
+      const tagBadge = document.getElementById('qTagBadge');
+      if (q.examTag) {
+        tagBadge.textContent = q.examTag + ' 題型';
+        tagBadge.style.display = 'inline-block';
+      } else {
+        tagBadge.style.display = 'none';
+      }
+
+      // 渲染閱讀理解短文
+      const pArea = document.getElementById('passageArea');
+      if (q.passageKey && PASSAGES[q.passageKey]) {
+        const ps = PASSAGES[q.passageKey];
+        pArea.innerHTML = `
+          <div class="passage-box">
+            <div class="passage-title">
+              <span>📄 閱讀篇章：《${ps.title}》</span>
+              <button class="speak-btn" style="padding:3px 9px;font-size:0.78rem;" onclick="speakPassage('${q.passageKey}')">🔊 朗讀文章</button>
+            </div>
+            ${ps.paragraphs.map((p, i) => `<p class="passage-p"><span class="p-num">${i + 1}</span>${p}</p>`).join('')}
+          </div>`;
+      } else {
+        pArea.innerHTML = '';
+      }
+
+      document.getElementById('qPrompt').textContent = q.prompt;
+      document.getElementById('qSubhint').textContent = q.subhint || '';
+      document.getElementById('qSubhint').style.display = q.subhint ? 'block' : 'none';
+
+      const fb = document.getElementById('feedbackBox');
+      fb.className = 'feedback-box';
+      document.getElementById('submitBtn').style.display = 'inline-flex';
+      document.getElementById('submitBtn').disabled = false;
+      document.getElementById('nextBtn').style.display = 'none';
+
+      const body = document.getElementById('qBody');
+      body.innerHTML = '';
+
+      if (q.type === 'wordbank') renderWordbank(q, body);
+      else if (q.type === 'fill') renderFill(q, body);
+      else if (q.type === 'classify') renderClassify(q, body);
+      else if (q.type === 'match') renderMatch(q, body);
+      else if (q.type === 'mcq') renderMcq(q, body);
+      else if (q.type === 'rewrite') renderRewrite(q, body);
+      else if (q.type === 'typo') renderTypo(q, body);
+      else if (q.type === 'order') renderOrder(q, body);
+      else if (q.type === 'noncont') renderNoncont(q, body);
+      else if (q.type === 'listening') renderListening(q, body);
+      syncImmersiveLayout();
+    }
+
+    window.speakPassage = function(key) {
+      const ps = PASSAGES[key];
+      if (ps) speakText(ps.title + '。' + ps.paragraphs.join('。'));
+    };
+
+    // 7.1 供詞填充
+    function renderWordbank(q, container) {
+      const slots = new Array(q.answers.length).fill(null);
+      const poolShuffled = shuffle(q.pool.map((w, idx) => ({ id: idx, word: w })));
+      curState = { submitted: false, slots, activeSlot: 0, poolShuffled };
+
+      const sentBox = document.createElement('div');
+      sentBox.className = 'wb-sentence';
+      const poolBox = document.createElement('div');
+      poolBox.className = 'wb-pool';
+
+      function draw() {
+        const html = q.sentence.replace(/\n/g, '<br>').replace(/\[(\d+)\]/g, (_, idxStr) => {
+          const idx = Number(idxStr);
+          const item = curState.slots[idx];
+          const cls = ['wb-blank'];
+          if (!curState.submitted && curState.activeSlot === idx) cls.push('active-slot');
+          if (curState.submitted) {
+            cls.push(item && item.word === q.answers[idx] ? 'correct' : 'wrong');
+          }
+          return `<span class="${cls.join(' ')}" data-slot="${idx}">${item ? item.word : `（${idx + 1}）`}</span>`;
+        });
+        sentBox.innerHTML = html;
+
+        sentBox.querySelectorAll('.wb-blank').forEach(el => {
+          el.onclick = () => {
+            if (curState.submitted) return;
+            const sIdx = Number(el.dataset.slot);
+            if (curState.slots[sIdx]) {
+              curState.slots[sIdx] = null;
+              curState.activeSlot = sIdx;
+            } else {
+              curState.activeSlot = sIdx;
+            }
+            draw();
+          };
+        });
+
+        const usedIds = new Set(curState.slots.filter(Boolean).map(x => x.id));
+        poolBox.innerHTML = '';
+        curState.poolShuffled.forEach(item => {
+          const btn = document.createElement('button');
+          btn.className = 'wb-chip' + (usedIds.has(item.id) ? ' used' : '');
+          btn.textContent = item.word;
+          btn.onclick = () => {
+            if (curState.submitted) return;
+            let target = curState.activeSlot;
+            if (target === null || curState.slots[target]) {
+              target = curState.slots.findIndex(s => !s);
+            }
+            if (target === -1) return;
+            curState.slots[target] = item;
+            const nextEmpty = curState.slots.findIndex(s => !s);
+            curState.activeSlot = nextEmpty === -1 ? target : nextEmpty;
+            draw();
+          };
+          poolBox.appendChild(btn);
+        });
+      }
+
+      container.appendChild(sentBox);
+      container.appendChild(poolBox);
+      curState.redraw = draw;
+      draw();
+    }
+
+    // 7.2 填充／以詞代義／標點
+    function renderFill(q, container) {
+      const list = document.createElement('div');
+      list.className = 'fill-list';
+      const inputs = [];
+      q.items.forEach((it, i) => {
+        const row = document.createElement('div');
+        row.className = 'fill-row';
+        const inp = document.createElement('input');
+        inp.type = 'text';
+        inp.className = 'text-input';
+        inp.placeholder = '輸入答案…';
+        inp.autocomplete = 'off';
+        inputs.push(inp);
+
+        const s1 = document.createElement('span');
+        s1.textContent = it.before;
+        const s2 = document.createElement('span');
+        s2.textContent = it.after;
+        row.appendChild(s1);
+        row.appendChild(inp);
+        if (it.after) row.appendChild(s2);
+        list.appendChild(row);
+      });
+      container.appendChild(list);
+      curState.inputs = inputs;
+    }
+
+    // 7.3 分類題
+    function renderClassify(q, container) {
+      const items = shuffle(q.items.map((it, idx) => ({ id: idx, text: it.text, bucket: it.bucket, assigned: null })));
+      curState = { submitted: false, items, selectedItemId: null };
+
+      const hint = document.createElement('div');
+      hint.className = 'q-subhint';
+      hint.textContent = '💡 操作方式：先點選下方詞卡，再點選上方的分類框放入（點已放入的詞卡可退回）。';
+      container.appendChild(hint);
+
+      const bucketsWrap = document.createElement('div');
+      bucketsWrap.className = 'classify-buckets';
+      const poolWrap = document.createElement('div');
+      poolWrap.className = 'classify-pool';
+
+      function draw() {
+        bucketsWrap.innerHTML = '';
+        q.buckets.forEach((bTitle, bIdx) => {
+          const bDiv = document.createElement('div');
+          bDiv.className = 'bucket' + (curState.selectedItemId !== null && !curState.submitted ? ' ready-drop' : '');
+          bDiv.innerHTML = `<div class="bucket-title">${bTitle}</div><div class="bucket-items"></div>`;
+          const inner = bDiv.querySelector('.bucket-items');
+          curState.items.filter(it => it.assigned === bIdx).forEach(it => {
+            const chip = document.createElement('button');
+            chip.className = 'c-chip';
+            if (curState.submitted) {
+              chip.classList.add(it.assigned === it.bucket ? 'correct' : 'wrong');
+            }
+            chip.textContent = it.text;
+            chip.onclick = (e) => {
+              e.stopPropagation();
+              if (curState.submitted) return;
+              it.assigned = null;
+              draw();
+            };
+            inner.appendChild(chip);
+          });
+          bDiv.onclick = () => {
+            if (curState.submitted || curState.selectedItemId === null) return;
+            const found = curState.items.find(x => x.id === curState.selectedItemId);
+            if (found) found.assigned = bIdx;
+            curState.selectedItemId = null;
+            draw();
+          };
+          bucketsWrap.appendChild(bDiv);
+        });
+
+        poolWrap.innerHTML = '';
+        const unassigned = curState.items.filter(it => it.assigned === null);
+        if (!unassigned.length) {
+          poolWrap.innerHTML = '<span style="font-size:0.88rem;color:var(--text-muted);font-weight:700;">✅ 已全部放入分類框，請按下方提交答案。</span>';
+        } else {
+          unassigned.forEach(it => {
+            const chip = document.createElement('button');
+            chip.className = 'c-chip' + (curState.selectedItemId === it.id ? ' selected' : '');
+            chip.textContent = it.text;
+            chip.onclick = () => {
+              if (curState.submitted) return;
+              curState.selectedItemId = curState.selectedItemId === it.id ? null : it.id;
+              draw();
+            };
+            poolWrap.appendChild(chip);
+          });
+        }
+      }
+
+      container.appendChild(bucketsWrap);
+      container.appendChild(poolWrap);
+      curState.redraw = draw;
+      draw();
+    }
+
+    // 7.4 配對題
+    function renderMatch(q, container) {
+      const rightShuffled = shuffle(q.right.map((txt, origIdx) => ({ origIdx, text: txt })));
+      const pairs = new Array(q.left.length).fill(null); // stores rightShuffled index
+      curState = { submitted: false, rightShuffled, pairs, activeLeft: 0 };
+
+      const hint = document.createElement('div');
+      hint.className = 'q-subhint';
+      hint.textContent = '💡 先點左邊項目，再點右邊對應項目即可完成配對。';
+      container.appendChild(hint);
+
+      const grid = document.createElement('div');
+      grid.className = 'match-grid';
+      const colL = document.createElement('div');
+      colL.className = 'match-col';
+      const colR = document.createElement('div');
+      colR.className = 'match-col';
+      grid.appendChild(colL);
+      grid.appendChild(colR);
+      container.appendChild(grid);
+
+      function draw() {
+        colL.innerHTML = '';
+        colR.innerHTML = '';
+        q.left.forEach((lText, lIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'match-btn';
+          const pairedR = curState.pairs[lIdx];
+          if (!curState.submitted) {
+            if (curState.activeLeft === lIdx) btn.classList.add('active');
+            else if (pairedR !== null) btn.classList.add('paired');
+          } else {
+            const isOk = pairedR !== null && curState.rightShuffled[pairedR].origIdx === q.answerMap[lIdx];
+            btn.classList.add(isOk ? 'correct' : 'wrong');
+          }
+          btn.innerHTML = `<span>${lIdx + 1}. ${lText}</span>` + (pairedR !== null ? `<span class="pair-tag">配 ${String.fromCharCode(65 + pairedR)}</span>` : '');
+          btn.onclick = () => {
+            if (curState.submitted) return;
+            curState.activeLeft = lIdx;
+            draw();
+          };
+          colL.appendChild(btn);
+        });
+
+        curState.rightShuffled.forEach((rObj, rIdx) => {
+          const btn = document.createElement('button');
+          btn.className = 'match-btn';
+          const linkedL = curState.pairs.findIndex(p => p === rIdx);
+          if (!curState.submitted) {
+            if (linkedL !== -1) btn.classList.add('paired');
+          } else if (linkedL !== -1) {
+            const isOk = rObj.origIdx === q.answerMap[linkedL];
+            btn.classList.add(isOk ? 'correct' : 'wrong');
+          }
+          btn.innerHTML = `<span>${String.fromCharCode(65 + rIdx)}. ${rObj.text}</span>` + (linkedL !== -1 ? `<span class="pair-tag">第 ${linkedL + 1} 項</span>` : '');
+          btn.onclick = () => {
+            if (curState.submitted || curState.activeLeft === null) return;
+            const prevL = curState.pairs.findIndex(p => p === rIdx);
+            if (prevL !== -1) curState.pairs[prevL] = null;
+            curState.pairs[curState.activeLeft] = rIdx;
+            const nextUnpaired = curState.pairs.findIndex(p => p === null);
+            curState.activeLeft = nextUnpaired === -1 ? curState.activeLeft : nextUnpaired;
+            draw();
+          };
+          colR.appendChild(btn);
+        });
+      }
+
+      curState.redraw = draw;
+      draw();
+    }
+
+    // 7.5 選擇題
+    function renderMcq(q, container) {
+      const shuffledChoices = shuffle(q.choices.map((c, idx) => ({ origIdx: idx, text: c })));
+      curState = { submitted: false, shuffledChoices, selectedIdx: null };
+
+      const list = document.createElement('div');
+      list.className = 'mcq-list';
+      const letters = ['A', 'B', 'C', 'D'];
+
+      function draw() {
+        list.innerHTML = '';
+        curState.shuffledChoices.forEach((cObj, i) => {
+          const btn = document.createElement('button');
+          btn.className = 'mcq-opt';
+          if (!curState.submitted) {
+            if (curState.selectedIdx === i) btn.classList.add('selected');
+          } else {
+            if (cObj.origIdx === q.answer) btn.classList.add('correct');
+            else if (curState.selectedIdx === i) btn.classList.add('wrong');
+          }
+          btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${cObj.text}</span>`;
+          btn.onclick = () => {
+            if (curState.submitted) return;
+            curState.selectedIdx = i;
+            draw();
+          };
+          list.appendChild(btn);
+        });
+      }
+
+      container.appendChild(list);
+      curState.redraw = draw;
+      draw();
+    }
+
+    // 7.6 改寫／續寫／串句／問答自評題（附即時字數計數器）
+    function renderRewrite(q, container) {
+      const ta = document.createElement('textarea');
+      ta.className = 'textarea-input';
+      ta.placeholder = q.minChars
+        ? `請輸入完整句子（要求不少於 ${q.minChars} 字），完成後按「提交答案」核對範本並自評…`
+        : '請在此輸入你的改寫或續寫句子，完成後按「提交答案」核對參考範本並自評…';
+      container.appendChild(ta);
+
+      if (q.minChars) {
+        const counter = document.createElement('div');
+        counter.className = 'char-counter';
+        const updateCnt = () => {
+          const len = ta.value.replace(/\s+/g, '').length;
+          counter.classList.toggle('ok', len >= q.minChars);
+          counter.innerHTML = `<span>目前字數：<strong>${len}</strong> 字</span><span>${len >= q.minChars ? '✅ 已達標！' : `⚠️ 尚差 ${q.minChars - len} 字（要求 ≥ ${q.minChars} 字）`}</span>`;
+        };
+        ta.addEventListener('input', updateCnt);
+        updateCnt();
+        container.appendChild(counter);
+      }
+
+      const modelWrap = document.createElement('div');
+      modelWrap.id = 'rewriteModelWrap';
+      container.appendChild(modelWrap);
+
+      curState = { submitted: false, textarea: ta, selfCorrect: null };
+    }
+
+    // 7.7 錯別字改正
+    function renderTypo(q, container) {
+      const chars = Array.from(q.sentence);
+      const box = document.createElement('div');
+      box.className = 'typo-box';
+      const ctrl = document.createElement('div');
+      ctrl.className = 'typo-controls';
+      const pickedLabel = document.createElement('span');
+      const inp = document.createElement('input');
+      inp.type = 'text';
+      inp.maxLength = 2;
+      inp.className = 'text-input';
+      inp.style.maxWidth = '120px';
+      inp.placeholder = '輸入正字';
+      ctrl.innerHTML = '<span>已點選錯別字：</span>';
+      ctrl.appendChild(pickedLabel);
+      const arrow = document.createElement('span');
+      arrow.textContent = '→ 改正為：';
+      ctrl.appendChild(arrow);
+      ctrl.appendChild(inp);
+
+      curState = { submitted: false, pickedIdx: null, pickedChar: '', input: inp };
+
+      function draw() {
+        box.innerHTML = '';
+        chars.forEach((ch, idx) => {
+          const sp = document.createElement('span');
+          const isPunct = /[，。、「」！？；：（）\s]/.test(ch);
+          sp.textContent = ch;
+          if (!isPunct) {
+            sp.className = 'typo-char';
+            if (!curState.submitted && curState.pickedIdx === idx) sp.classList.add('picked');
+            if (curState.submitted) {
+              if (ch === q.wrongChar) sp.classList.add('correct-mark');
+              else if (curState.pickedIdx === idx) sp.classList.add('wrong-mark');
+            }
+            sp.onclick = () => {
+              if (curState.submitted) return;
+              curState.pickedIdx = idx;
+              curState.pickedChar = ch;
+              draw();
+              inp.focus();
+            };
+          }
+          box.appendChild(sp);
+        });
+        pickedLabel.innerHTML = curState.pickedChar
+          ? `<strong style="color:var(--primary);font-size:1.15rem;">「${curState.pickedChar}」</strong>`
+          : '<span style="color:var(--text-muted);">（請先點上方句中的錯字）</span>';
+      }
+
+      container.appendChild(box);
+      container.appendChild(ctrl);
+      curState.redraw = draw;
+      draw();
+    }
+
+    // 7.8 排句成段
+    function renderOrder(q, container) {
+      const items = shuffle(q.sentences.map((txt, origIdx) => ({ origIdx, text: txt })));
+      curState = { submitted: false, pool: items, placed: [] };
+
+      const hint = document.createElement('div');
+      hint.className = 'q-subhint';
+      hint.textContent = '💡 依序點擊下方句子卡片排入上方順序框；點擊已排好的句子可退回重排。';
+      container.appendChild(hint);
+
+      const slotsBox = document.createElement('div');
+      slotsBox.className = 'order-slots';
+      const poolBox = document.createElement('div');
+      poolBox.className = 'order-pool';
+
+      function draw() {
+        slotsBox.innerHTML = '';
+        if (!curState.placed.length) {
+          slotsBox.innerHTML = '<div style="text-align:center;color:var(--text-muted);font-weight:700;padding:16px 0;">（點擊下方句子開始排列順序）</div>';
+        } else {
+          curState.placed.forEach((item, pos) => {
+            const btn = document.createElement('button');
+            btn.className = 'order-card placed';
+            if (curState.submitted) {
+              btn.classList.remove('placed');
+              btn.classList.add(item.origIdx === pos ? 'correct' : 'wrong');
+            }
+            btn.innerHTML = `<span class="order-num">${pos + 1}</span><span>${item.text}</span>`;
+            btn.onclick = () => {
+              if (curState.submitted) return;
+              curState.placed.splice(pos, 1);
+              draw();
+            };
+            slotsBox.appendChild(btn);
+          });
+        }
+
+        poolBox.innerHTML = '';
+        const placedSet = new Set(curState.placed.map(x => x.origIdx));
+        curState.pool.filter(it => !placedSet.has(it.origIdx)).forEach(item => {
+          const btn = document.createElement('button');
+          btn.className = 'order-card';
+          btn.innerHTML = `<span class="order-num" style="background:var(--secondary);">＋</span><span>${item.text}</span>`;
+          btn.onclick = () => {
+            if (curState.submitted) return;
+            curState.placed.push(item);
+            draw();
+          };
+          poolBox.appendChild(btn);
+        });
+      }
+
+      container.appendChild(slotsBox);
+      container.appendChild(poolBox);
+      curState.redraw = draw;
+      draw();
+    }
+
+    // 7.9 非連續性文本圖表與 ○× 判斷
+    function renderNoncont(q, container) {
+      const chart = document.createElement('div');
+      chart.className = 'chart-card';
+      chart.innerHTML = `
+        <div class="chart-title">${q.chartTitle}</div>
+        <table class="data-table">
+          <thead><tr>${q.tableHeaders.map(h => `<th>${h}</th>`).join('')}</tr></thead>
+          <tbody>${q.tableRows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+        </table>`;
+      const pArea = document.getElementById('passageArea');
+      if (pArea && !pArea.innerHTML.trim()) pArea.appendChild(chart);
+      else container.appendChild(chart);
+
+      const list = document.createElement('div');
+      const answers = new Array(q.statements.length).fill(null);
+      curState = { submitted: false, answers };
+
+      function draw() {
+        list.innerHTML = '';
+        q.statements.forEach((st, idx) => {
+          const row = document.createElement('div');
+          row.className = 'tf-row';
+          row.innerHTML = `<span>${st.text}</span>`;
+          const btns = document.createElement('div');
+          btns.className = 'tf-btns';
+
+          [true, false].forEach(val => {
+            const b = document.createElement('button');
+            b.className = 'tf-btn';
+            b.textContent = val ? '○' : '×';
+            if (!curState.submitted) {
+              if (curState.answers[idx] === val) b.classList.add('selected');
+            } else {
+              if (st.ok === val) b.classList.add('correct');
+              else if (curState.answers[idx] === val) b.classList.add('wrong');
+            }
+            b.onclick = () => {
+              if (curState.submitted) return;
+              curState.answers[idx] = val;
+              draw();
+            };
+            btns.appendChild(b);
+          });
+          row.appendChild(btns);
+          list.appendChild(row);
+        });
+      }
+
+      container.appendChild(list);
+      curState.redraw = draw;
+      draw();
+    }
+
+    // 7.10 聆聽測驗題
+    function renderListening(q, container) {
+      const audio = AUDIO_SCRIPTS[q.audioKey];
+      const card = document.createElement('div');
+      card.className = 'audio-card';
+      card.innerHTML = `
+        <div class="audio-row">
+          <strong style="color:var(--secondary);">🎧 聆聽錄音：${audio ? audio.title : ''}</strong>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button class="speak-btn" id="playAudioBtn">▶ 播放錄音（${voiceLang === 'zh-HK' ? '粵語' : '普通話'}）</button>
+            <button class="quick-btn" id="stopAudioBtn">⏹ 停止</button>
+            <button class="quick-btn" id="toggleScriptBtn" style="display:none;">📜 展開錄音文稿</button>
+          </div>
+        </div>
+        <div class="audio-transcript" id="audioTranscript">${audio ? audio.script : ''}</div>
+      `;
+      container.appendChild(card);
+
+      card.querySelector('#playAudioBtn').onclick = () => { if (audio) speakText(audio.script); };
+      card.querySelector('#stopAudioBtn').onclick = () => { isSpeechPaused = false; if ('speechSynthesis' in window) window.speechSynthesis.cancel(); syncPauseBtn(); };
+      card.querySelector('#toggleScriptBtn').onclick = () => {
+        card.querySelector('#audioTranscript').classList.toggle('show');
+      };
+
+      const mcqWrap = document.createElement('div');
+      container.appendChild(mcqWrap);
+      renderMcq(q, mcqWrap);
+      curState.toggleScriptBtn = card.querySelector('#toggleScriptBtn');
+    }
+
+    // =========================================================================
+    // 8. 評分、記錄錯題與進入下一題
+    // =========================================================================
+    function evaluateCurrent() {
+      const q = session.questions[session.index];
+      if (curState.submitted) return;
+
+      // 自評題特殊流程：先顯示參考答案，讓學生點擊「我寫對了／需要改進」
+      if (q.type === 'rewrite') {
+        const val = curState.textarea.value.trim();
+        if (!val) {
+          alert('請先嘗試寫下你的句子，再查看參考範本喔！');
+          return;
+        }
+        curState.textarea.disabled = true;
+        document.getElementById('submitBtn').style.display = 'none';
+        const wrap = document.getElementById('rewriteModelWrap');
+        wrap.innerHTML = `
+          <div class="model-box">
+            <strong>🌟 參考範本：</strong><br>${q.modelAnswer.replace(/\n/g, '<br>')}
+            <div style="margin-top:6px;color:var(--text-muted);"><strong>評分要點：</strong>${q.explain}</div>
+            <div class="self-grade-row">
+              <button class="btn btn-primary" style="background:var(--success);flex:1;" id="sgPass">✅ 符合要求（算答對）</button>
+              <button class="btn btn-danger-soft" style="flex:1;" id="sgFail">📌 還需加強（收入錯題本）</button>
+            </div>
+          </div>`;
+        document.getElementById('sgPass').onclick = () => finalizeEval(true, val);
+        document.getElementById('sgFail').onclick = () => finalizeEval(false, val);
+        return;
+      }
+
+      let isCorrect = false;
+      let userSummary = '';
+
+      if (q.type === 'wordbank') {
+        if (curState.slots.some(s => !s)) { alert('請先填滿所有空格再提交！'); return; }
+        isCorrect = curState.slots.every((s, idx) => s.word === q.answers[idx]);
+        userSummary = curState.slots.map(s => s.word).join('、');
+      } else if (q.type === 'fill') {
+        const vals = curState.inputs.map(inp => inp.value.trim());
+        if (vals.some(v => !v)) { alert('請先填寫所有空格再提交！'); return; }
+        let allOk = true;
+        q.items.forEach((it, i) => {
+          const ok = it.accept.some(a => a.replace(/\s+/g, '') === vals[i].replace(/\s+/g, ''));
+          curState.inputs[i].classList.add(ok ? 'correct' : 'wrong');
+          curState.inputs[i].disabled = true;
+          if (!ok) allOk = false;
+        });
+        isCorrect = allOk;
+        userSummary = vals.join('／');
+      } else if (q.type === 'classify') {
+        if (curState.items.some(it => it.assigned === null)) { alert('請把所有詞卡都放進分類框再提交！'); return; }
+        isCorrect = curState.items.every(it => it.assigned === it.bucket);
+        userSummary = isCorrect ? '全部分類正確' : '部分項目分類有誤';
+      } else if (q.type === 'match') {
+        if (curState.pairs.some(p => p === null)) { alert('請完成所有配對再提交！'); return; }
+        isCorrect = curState.pairs.every((rIdx, lIdx) => curState.rightShuffled[rIdx].origIdx === q.answerMap[lIdx]);
+        userSummary = isCorrect ? '全部配對正確' : '部分配對有誤';
+      } else if (q.type === 'mcq' || q.type === 'listening') {
+        if (curState.selectedIdx === null) { alert('請先選擇一個答案！'); return; }
+        isCorrect = curState.shuffledChoices[curState.selectedIdx].origIdx === q.answer;
+        userSummary = curState.shuffledChoices[curState.selectedIdx].text;
+        if (curState.toggleScriptBtn) curState.toggleScriptBtn.style.display = 'inline-block';
+      } else if (q.type === 'typo') {
+        const fix = curState.input.value.trim();
+        if (!curState.pickedChar || !fix) { alert('請先點選句中的錯別字，並輸入正確的字！'); return; }
+        isCorrect = curState.pickedChar === q.wrongChar && fix === q.correctChar;
+        curState.input.disabled = true;
+        curState.input.classList.add(isCorrect ? 'correct' : 'wrong');
+        userSummary = `「${curState.pickedChar}」改為「${fix}」`;
+      } else if (q.type === 'order') {
+        if (curState.placed.length < q.sentences.length) { alert('請把所有句子都排入順序框再提交！'); return; }
+        isCorrect = curState.placed.every((item, idx) => item.origIdx === idx);
+        userSummary = isCorrect ? '段落排序完全正確' : '句子順序有誤';
+      } else if (q.type === 'noncont') {
+        if (curState.answers.some(a => a === null)) { alert('請完成所有 ○ / × 判斷題再提交！'); return; }
+        isCorrect = q.statements.every((st, idx) => curState.answers[idx] === st.ok);
+        userSummary = curState.answers.map((a, i) => `${i + 1}.${a ? '○' : '×'}`).join(' ');
+      }
+
+      finalizeEval(isCorrect, userSummary);
+    }
+
+    function finalizeEval(isCorrect, userSummary) {
+      const q = session.questions[session.index];
+      curState.submitted = true;
+      if (curState.redraw) curState.redraw();
+
+      // 更新統計與錯題本
+      stats.totalQ += 1;
+      if (isCorrect) {
+        stats.correctQ += 1;
+        const wIdx = stats.wrongIds.indexOf(q.id);
+        if (wIdx !== -1) {
+          stats.wrongIds.splice(wIdx, 1);
+          stats.conqueredCount += 1;
+        }
+      } else {
+        if (!stats.wrongIds.includes(q.id)) stats.wrongIds.push(q.id);
+      }
+      saveStats(stats);
+
+      session.results.push({ q, isCorrect, userSummary });
+
+      document.getElementById('submitBtn').style.display = 'none';
+      const nextBtn = document.getElementById('nextBtn');
+      nextBtn.style.display = 'inline-flex';
+      nextBtn.textContent = session.index === session.questions.length - 1 ? '查看總成績 →' : '下一題 →';
+
+      if (session.mode === 'practice') {
+        const fb = document.getElementById('feedbackBox');
+        fb.className = 'feedback-box show ' + (isCorrect ? 'ok' : 'no');
+        document.getElementById('feedbackTitle').textContent = isCorrect ? '🎉 答對了！做得非常好！' : '💡 再看清楚一點，這題已加入錯題本：';
+        document.getElementById('feedbackDetail').innerHTML = `<strong>標準答案：</strong>${formatAnswerText(q)}<br><strong>老師解析：</strong>${q.explain}`;
+      } else {
+        // 測驗模式直接進下一題或按按鈕
+        const fb = document.getElementById('feedbackBox');
+        fb.className = 'feedback-box show ok';
+        document.getElementById('feedbackTitle').textContent = '📝 已記錄本作答';
+        document.getElementById('feedbackDetail').textContent = '測驗模式將於交卷後統一顯示成績與詳細解析。';
+      }
+    }
+
+    function formatAnswerText(q) {
+      if (q.type === 'wordbank') return q.answers.map((a, i) => `(${i + 1}) ${a}`).join('　');
+      if (q.type === 'fill') return q.items.map((it, i) => `(${i + 1}) ${it.accept[0]}`).join('　');
+      if (q.type === 'classify') {
+        return q.buckets.map((b, bi) => `${b}：${q.items.filter(it => it.bucket === bi).map(it => it.text).join('、')}`).join(' ｜ ');
+      }
+      if (q.type === 'match') return q.left.map((l, i) => `${i + 1}→${q.right[q.answerMap[i]]}`).join('；');
+      if (q.type === 'mcq' || q.type === 'listening') return q.choices[q.answer];
+      if (q.type === 'rewrite') return q.modelAnswer;
+      if (q.type === 'typo') return `錯別字「${q.wrongChar}」→ 應改為「${q.correctChar}」`;
+      if (q.type === 'order') return q.sentences.map((s, i) => `(${i + 1}) ${s}`).join(' ');
+      if (q.type === 'noncont') return q.statements.map((st, i) => `${i + 1}.${st.ok ? '○' : '×'}`).join('　');
+      return '';
+    }
+
+    function goNext() {
+      if (session.index < session.questions.length - 1) {
+        session.index += 1;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      stopTimer();
+      stats.sessions += 1;
+      saveStats(stats);
+      showScreen('resultScreen');
+
+      const total = session.results.length;
+      const right = session.results.filter(r => r.isCorrect).length;
+      const pct = total ? Math.round((right / total) * 100) : 0;
+
+      document.getElementById('resScore').textContent = pct + '%';
+      document.getElementById('resFraction').textContent = `${right} / ${total} 題`;
+      let title = '表現出色！繼續保持！';
+      if (pct === 100) title = '🏆 滿分通關！小五中文大師！';
+      else if (pct >= 80) title = '🌟 成績優異！掌握得很扎實！';
+      else if (pct >= 60) title = '👍 達標了！再溫習錯題就能拿高分！';
+      else title = '💪 加油！點開「溫習重點速查」再挑戰一次！';
+      document.getElementById('resTitle').textContent = title;
+      document.getElementById('resDesc').textContent = `範圍：${session.scopeLabel}（${session.mode === 'exam' ? '測驗模式' : '溫習模式'}）`;
+
+      const list = document.getElementById('reviewList');
+      list.innerHTML = session.results.map((r, i) => `
+        <div class="review-item ${r.isCorrect ? 'ok' : 'no'}">
+          <div style="font-weight:900;margin-bottom:4px;">
+            ${r.isCorrect ? '✅' : '❌'} 第 ${i + 1} 題【${r.q.chapter}】${r.q.prompt}
+          </div>
+          <div style="font-size:0.88rem;color:var(--text-muted);">
+            <strong>你的作答：</strong>${r.userSummary}<br>
+            <strong>標準答案：</strong>${formatAnswerText(r.q)}<br>
+            <strong>解析：</strong>${r.q.explain}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. 事件綁定與速查筆記彈窗
+    // =========================================================================
+    document.getElementById('btnSelectAll').onclick = () => {
+      ALL_LESSONS.forEach(l => selectedLessons.add(l.key));
+      renderLessonSelector();
+    };
+
+    document.getElementById('btnSelectReading').onclick = () => {
+      selectedLessons.clear();
+      ALL_LESSONS.filter(l => l.isReadingLesson).forEach(l => selectedLessons.add(l.key));
+      renderLessonSelector();
+    };
+
+    document.getElementById('btnClearLessons').onclick = () => {
+      selectedLessons.clear();
+      renderLessonSelector();
+    };
+
+    document.querySelectorAll('#countPills .pill-btn').forEach(btn => {
+      btn.onclick = () => {
+        selectedCount = Number(btn.dataset.count);
+        document.querySelectorAll('#countPills .pill-btn').forEach(b => b.classList.toggle('selected', b === btn));
+      };
+    });
+
+    document.querySelectorAll('#modePills .pill-btn').forEach(btn => {
+      btn.onclick = () => {
+        selectedMode = btn.dataset.mode;
+        document.querySelectorAll('#modePills .pill-btn').forEach(b => b.classList.toggle('selected', b === btn));
+      };
+    });
+
+    document.getElementById('startBtn').onclick = () => startQuiz(false);
+    document.getElementById('wrongBankBtn').onclick = () => startQuiz(true);
+    document.getElementById('homePrintBtn').onclick = () => printWorksheet(getSelectionLabel(false), pickQuestions(false, selectedCount));
+    document.getElementById('resultPrintBtn').onclick = () => printWorksheet(session.scopeLabel, session.questions);
+    document.getElementById('backHomeBtn').onclick = () => { stopTimer(); renderDashboard(); showScreen('homeScreen'); };
+    document.getElementById('resultHomeBtn').onclick = () => { renderDashboard(); showScreen('homeScreen'); };
+    document.getElementById('submitBtn').onclick = evaluateCurrent;
+    document.getElementById('nextBtn').onclick = goNext;
+
+    document.getElementById('speakBtn').onclick = () => {
+      const q = session.questions[session.index];
+      let text = q.prompt;
+      if (q.sentence) text += '。' + q.sentence;
+      speakText(text);
+    };
+
+    document.getElementById('clearRecordsBtn').onclick = () => {
+      if (confirm('確定要清除所有學習統計與錯題紀錄嗎？')) {
+        stats = { totalQ: 0, correctQ: 0, sessions: 0, wrongIds: [], conqueredCount: 0 };
+        saveStats(stats);
+        renderDashboard();
+      }
+    };
+
+    function showNoteTab(key) {
+      document.querySelectorAll('.note-tab').forEach(t => t.classList.toggle('active', t.dataset.ntab === key));
+      document.getElementById('noteContent').innerHTML = NOTES_DATA[key];
+    }
+    document.getElementById('openNotesBtn').onclick = () => {
+      document.getElementById('notesModal').classList.add('open');
+      showNoteTab('u4');
+    };
+    document.getElementById('closeNotesBtn').onclick = () => document.getElementById('notesModal').classList.remove('open');
+    document.getElementById('notesModal').onclick = (e) => {
+      if (e.target.id === 'notesModal') document.getElementById('notesModal').classList.remove('open');
+    };
+    document.querySelectorAll('.note-tab').forEach(t => { t.onclick = () => showNoteTab(t.dataset.ntab); });
+
+    // =========================================================================
+    // 10. A4 紙本練習卷生成器（含獨立家長／教師參考答案與解析頁）
+    // =========================================================================
+    function printWorksheet(scopeLabel, qs) {
+      if (!qs || !qs.length) return;
+      const sheet = document.getElementById('printSheet');
+      const unitName = scopeLabel || '五上第 2 冊中文練習';
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
+      const printedPassages = new Set();
+
+      let html = `
+        <div class="ps-header">
+          <div class="ps-title">小學五年級中文科（五上第 2 冊）紙本練習卷</div>
+          <div class="ps-sub">範圍：${unitName}　｜　共 ${qs.length} 題（《我愛學語文》第二版）</div>
+          <div class="ps-meta">
+            <span>姓名：__________________</span>
+            <span>班別：小五（　）</span>
+            <span>日期：_____月_____日</span>
+            <span>成績：_______ / 100</span>
+          </div>
+        </div>
+      `;
+
+      const ansRows = [];
+
+      qs.forEach((q, idx) => {
+        const num = idx + 1;
+        let body = '';
+
+        if (q.passageKey && PASSAGES[q.passageKey] && !printedPassages.has(q.passageKey)) {
+          printedPassages.add(q.passageKey);
+          const ps = PASSAGES[q.passageKey];
+          body += `<div class="ps-passage"><strong>閱讀篇章：《${ps.title}》</strong><br>${ps.paragraphs.map((p, pi) => `(${pi + 1}) ${p}`).join('<br>')}</div>`;
+        }
+
+        if (q.type === 'wordbank') {
+          const poolS = shuffle(q.pool);
+          body += `<div class="ps-wordbank">${poolS.map(w => `<span>${w}</span>`).join('')}</div>`;
+          body += `<div>${q.sentence.replace(/\n/g, '<br>').replace(/\[(\d+)\]/g, () => `<span class="ps-line"></span>`)}</div>`;
+        } else if (q.type === 'fill') {
+          body += q.items.map(it => `<div>${it.before}<span class="ps-line" style="min-width:96px;"></span>${it.after}</div>`).join('');
+        } else if (q.type === 'classify') {
+          const itemsS = shuffle(q.items);
+          body += `<div class="ps-wordbank">${itemsS.map((it, i) => `<span>${letters[i]}. ${it.text}</span>`).join('')}</div>`;
+          body += `<table class="ps-table"><tr>${q.buckets.map(b => `<th>${b}</th>`).join('')}</tr><tr>${q.buckets.map(() => `<td style="height:36px;"></td>`).join('')}</tr></table>`;
+        } else if (q.type === 'match') {
+          const rightS = shuffle(q.right);
+          body += `<div class="ps-match-grid">
+            <div>${q.left.map((l, i) => `<div style="margin-bottom:4px;">${i + 1}. ${l}　（　）</div>`).join('')}</div>
+            <div>${rightS.map((r, j) => `<div style="margin-bottom:4px;">${letters[j]}. ${r}</div>`).join('')}</div>
+          </div>`;
+        } else if (q.type === 'mcq' || q.type === 'listening') {
+          if (q.type === 'listening' && q.audioKey && AUDIO_SCRIPTS[q.audioKey] && !printedPassages.has('aud_' + q.audioKey)) {
+            printedPassages.add('aud_' + q.audioKey);
+            const au = AUDIO_SCRIPTS[q.audioKey];
+            body += `<div class="ps-passage"><strong>聆聽文稿（供家長／教師朗讀）：${au.title}</strong><br>${au.script}</div>`;
+          }
+          body += `<div>${q.choices.map((c, i) => `<div>${letters[i]}. ${c}</div>`).join('')}</div><div style="text-align:right;font-weight:700;">答案：（　　）</div>`;
+        } else if (q.type === 'rewrite') {
+          if (q.subhint) body += `<div style="margin-bottom:4px;">${q.subhint.replace(/\n/g, '<br>')}</div>`;
+          body += `<div class="ps-short-line"></div><div class="ps-short-line"></div>`;
+        } else if (q.type === 'typo') {
+          body += `<div style="margin:4px 0;">句子：${q.sentence}</div><div>錯別字：（　　）　→　應改正為：（　　）</div>`;
+        } else if (q.type === 'order') {
+          const shufS = shuffle(q.sentences);
+          body += shufS.map((s, i) => `<div>（　）${letters[i]}. ${s}</div>`).join('');
+        } else if (q.type === 'noncont') {
+          body += `<table class="ps-table"><tr>${q.tableHeaders.map(h => `<th>${h}</th>`).join('')}</tr>${q.tableRows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+          body += q.statements.map(st => `<div style="margin-top:4px;">${st.text}　（　○ ／ ×　）</div>`).join('');
+        }
+
+        html += `
+          <div class="ps-q">
+            <div class="ps-q-title"><span class="ps-q-tag">${TYPE_LABELS[q.type]}</span>第 ${num} 題　${q.prompt.replace(/^【[^】]+】/, '')}</div>
+            ${body}
+          </div>
+        `;
+        ansRows.push(`<div class="ps-ans-item"><strong>第 ${num} 題（${q.chapter}）：</strong>${formatAnswerText(q)}<br><span style="color:#444;">解析：${q.explain}</span></div>`);
+      });
+
+      html += `
+        <div class="ps-ans-page">
+          <div class="ps-header">
+            <div class="ps-title">參考答案與解析（家長／教師對卷專用）</div>
+            <div class="ps-sub">範圍：${unitName}　｜　共 ${qs.length} 題</div>
+          </div>
+          ${ansRows.join('')}
+        </div>
+      `;
+
+      sheet.innerHTML = html;
+      setTimeout(() => window.print(), 80);
+    }
+
+    // =========================================================================
+    // v3 新增：首頁 5 格橫向分頁標籤切換與已選課數同步
+    // =========================================================================
+    function syncHomeTabBadges() {
+      LESSON_GROUPS.forEach(group => {
+        const cnt = group.lessons.filter(l => selectedLessons.has(l.key)).length;
+        const badge = document.querySelector(`.tab-sel-count[data-tcnt="${group.unitKey}"]`);
+        if (!badge) return;
+        badge.textContent = String(cnt);
+        badge.classList.toggle('show', cnt > 0);
+      });
+    }
+
+    function activateHomeTab(tabKey) {
+      activeHomeTab = tabKey;
+      document.querySelectorAll('#homeTabs .home-tab-btn').forEach(btn => {
+        const isAct = btn.dataset.tab === tabKey;
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      const isMock = tabKey === 'mock';
+      document.getElementById('lessonSelectPane').style.display = isMock ? 'none' : 'block';
+      document.getElementById('mockExamPane').classList.toggle('active', isMock);
+      const ctaRow = document.getElementById('homeCtaRow');
+      if (ctaRow) ctaRow.style.display = isMock ? 'none' : '';
+      if (!isMock) {
+        document.querySelectorAll('#lessonGroups .lesson-group').forEach(grp => {
+          grp.classList.toggle('active', grp.dataset.unit === tabKey);
+        });
+      }
+    }
+
+    document.querySelectorAll('#homeTabs .home-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => activateHomeTab(btn.dataset.tab));
+    });
+
+    // =========================================================================
+    // v5 新增：沉浸作答模式快捷語音／速查按鈕同步
+    // =========================================================================
+    function syncQuizVoiceQuickBtn() {
+      const btn = document.getElementById('quizVoiceQuickBtn');
+      if (!btn) return;
+      btn.textContent = voiceLang === 'zh-HK' ? '🔊 粵語' : '🔊 普通話';
+    }
+
+    document.getElementById('quizVoiceQuickBtn').addEventListener('click', () => {
+      const targetLang = voiceLang === 'zh-HK' ? 'zh-CN' : 'zh-HK';
+      const targetBtn = document.querySelector(`.voice-lang-btn[data-lang="${targetLang}"]`);
+      if (targetBtn) targetBtn.click();
+    });
+
+    document.querySelectorAll('.voice-lang-btn').forEach(btn => {
+      btn.addEventListener('click', syncQuizVoiceQuickBtn);
+    });
+
+    document.getElementById('quizNotesQuickBtn').addEventListener('click', () => {
+      document.getElementById('openNotesBtn').click();
+    });
+
+    // 初始化
+    renderDashboard();
+    activateHomeTab(activeHomeTab);
+    syncQuizVoiceQuickBtn();
+    syncImmersiveLayout();
+  </script>
+</body>
+</html>

@@ -1,0 +1,4799 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>小五常識平板練習本（五上全冊版）</title>
+  <style>
+    :root {
+      --bg-page: #F6F1E6;
+      --bg-card: #FFFDF8;
+      --bg-soft: #EFE8D8;
+      --primary: #2B8A84;
+      --primary-dark: #1F6B66;
+      --primary-light: #E2F2F0;
+      --accent: #E08E45;
+      --accent-light: #FDF1E3;
+      --text-main: #2A3535;
+      --text-muted: #5F6F6E;
+      --border: #DDD4C3;
+      --success: #2E8B57;
+      --success-bg: #E7F6EC;
+      --error: #C84B4B;
+      --error-bg: #FCECEB;
+      --warn: #B87314;
+      --warn-bg: #FFF5E0;
+      --shadow: 0 6px 20px rgba(42, 53, 53, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      min-height: 100dvh;
+      touch-action: manipulation;
+      line-height: 1.55;
+    }
+
+    .app {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 16px 16px 36px;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      gap: 16px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* 頂部語音與快捷列 */
+    .voice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(42, 53, 53, 0.05);
+    }
+
+    .voice-bar-label {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .voice-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .voice-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .voice-lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .voice-lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(43, 138, 132, 0.25);
+    }
+
+    .notes-open-btn {
+      border: 2px solid var(--accent);
+      background: var(--accent-light);
+      color: #9A5512;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 7px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    .notes-open-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Hero 與通用卡片 */
+    .hero {
+      background: linear-gradient(135deg, #2B8A84, #3EA39C);
+      color: #FFFDF8;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.45rem, 4vw, 2.1rem);
+      letter-spacing: 0.5px;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 0.98rem;
+      opacity: 0.95;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 儀表板 */
+    .dashboard-card {
+      background: linear-gradient(180deg, #FFFDF8 0%, #FAF5E8 100%);
+    }
+
+    .dash-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+
+    .dash-header .section-title {
+      margin: 0;
+    }
+
+    .clear-records-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 620px) {
+      .dash-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .dash-stat {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .dash-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.2;
+    }
+
+    .dash-stat.has-wrong .dash-val {
+      color: var(--error);
+    }
+
+    .dash-lbl {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .dash-sub {
+      font-size: 0.76rem;
+      color: var(--success);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .wrongbank-cta {
+      width: 100%;
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 12px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .wrongbank-cta.active-wrong {
+      background: #FFF0EE;
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .wrongbank-cta:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    /* 單元分組 */
+    .stage-group {
+      margin-bottom: 18px;
+    }
+
+    .stage-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .stage-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .stage-sub {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .unit-btn {
+      text-align: left;
+      background: var(--bg-card);
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .unit-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .unit-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(43, 138, 132, 0.15);
+    }
+
+    .unit-btn.review-btn.selected {
+      background: var(--accent-light);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(224, 142, 69, 0.18);
+    }
+
+    .unit-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .unit-btn.review-btn .unit-badge {
+      background: var(--accent);
+    }
+
+    .unit-name {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .unit-desc {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* 模式與題數列 */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill-btn {
+      flex: 1 1 140px;
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.96rem;
+      font-weight: 800;
+      padding: 12px 14px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+
+    .pill-btn.selected {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .primary-cta {
+      width: 100%;
+      border: none;
+      background: linear-gradient(135deg, #2B8A84, #1F6B66);
+      color: #fff;
+      font-size: 1.2rem;
+      font-weight: 900;
+      padding: 16px 24px;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(43, 138, 132, 0.28);
+      transition: transform 0.12s ease;
+    }
+
+    .primary-cta:active {
+      transform: scale(0.985);
+    }
+
+    .home-cta-row {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .home-cta-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .print-cta {
+      width: 100%;
+      border: 2.5px solid var(--primary);
+      background: #FFFDF8;
+      color: var(--primary-dark);
+      font-size: 1.06rem;
+      font-weight: 900;
+      padding: 15px 18px;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(42, 53, 53, 0.06);
+      transition: all 0.14s ease;
+    }
+
+    .print-cta:hover {
+      background: var(--primary-light);
+    }
+
+    .print-cta:active {
+      transform: scale(0.985);
+    }
+
+    /* ==================== A4 列印紙本試卷專屬樣式 ==================== */
+    #printSheet {
+      display: none;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 13mm 14mm;
+    }
+
+    @media print {
+      html, body {
+        background: #fff !important;
+        color: #111 !important;
+        font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", serif !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .app, .modal-backdrop {
+        display: none !important;
+      }
+
+      #printSheet {
+        display: block !important;
+        width: 100%;
+        color: #111;
+        font-size: 10.5pt;
+        line-height: 1.55;
+      }
+
+      .ps-header {
+        text-align: center;
+        border-bottom: 2px solid #111;
+        padding-bottom: 8px;
+        margin-bottom: 12px;
+      }
+
+      .ps-title {
+        font-size: 16pt;
+        font-weight: 900;
+        margin: 0 0 4px;
+        letter-spacing: 1px;
+      }
+
+      .ps-sub {
+        font-size: 10pt;
+        color: #333;
+        margin: 0 0 8px;
+      }
+
+      .ps-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 10pt;
+        font-weight: 700;
+        margin-top: 6px;
+      }
+
+      .ps-q {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed #bbb;
+      }
+
+      .ps-q-title {
+        font-weight: 800;
+        margin-bottom: 6px;
+        font-size: 10.8pt;
+      }
+
+      .ps-q-tag {
+        display: inline-block;
+        font-size: 8.5pt;
+        border: 1px solid #444;
+        border-radius: 4px;
+        padding: 0 5px;
+        margin-right: 5px;
+        font-weight: 800;
+      }
+
+      .ps-wordbank {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        border: 1.4px solid #333;
+        padding: 6px 10px;
+        margin: 5px 0 8px;
+        font-weight: 700;
+        background: #fafafa;
+      }
+
+      .ps-line {
+        display: inline-block;
+        min-width: 78px;
+        border-bottom: 1.3px solid #111;
+        margin: 0 3px;
+      }
+
+      .ps-svg-wrap {
+        text-align: center;
+        margin: 6px 0 8px;
+      }
+
+      .ps-svg-wrap svg {
+        max-width: 340px;
+        max-height: 165px;
+        height: auto;
+      }
+
+      .ps-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 6px;
+        font-size: 9.8pt;
+      }
+
+      .ps-table th, .ps-table td {
+        border: 1.2px solid #222;
+        padding: 5px 8px;
+        text-align: left;
+      }
+
+      .ps-table th {
+        background: #f0f0f0;
+        text-align: center;
+        font-weight: 800;
+      }
+
+      .ps-match-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 6px;
+      }
+
+      .ps-img-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 6px;
+      }
+
+      .ps-img-cell {
+        border: 1.2px solid #444;
+        border-radius: 6px;
+        padding: 5px;
+        text-align: center;
+      }
+
+      .ps-img-cell svg {
+        width: 100%;
+        max-height: 76px;
+        height: auto;
+      }
+
+      .ps-img-cap {
+        font-size: 8.6pt;
+        font-weight: 700;
+        margin: 3px 0;
+      }
+
+      .ps-short-line {
+        border-bottom: 1.2px solid #333;
+        height: 22px;
+        margin-top: 4px;
+      }
+
+      .ps-ans-page {
+        break-before: page;
+        page-break-before: always;
+      }
+
+      .ps-ans-item {
+        margin-bottom: 6px;
+        font-size: 9.5pt;
+        line-height: 1.5;
+      }
+    }
+
+    /* 答題畫面頂部 */
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .back-btn {
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .progress-meta {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background: var(--bg-soft);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2B8A84, #4BB5AE);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* 題目卡片 */
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-tags {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .q-badge.type-badge {
+      background: var(--accent-light);
+      color: #9A5512;
+    }
+
+    .speak-btn {
+      border: 2px solid var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .q-prompt {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 0 0 14px;
+      line-height: 1.65;
+    }
+
+    .q-subhint {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: -6px 0 14px;
+      font-weight: 600;
+    }
+
+    /* SVG 圖示容器 */
+    .svg-box {
+      background: #FCF9F2;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: auto;
+    }
+
+    .svg-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 1. 供詞填充 Wordbank */
+    .wb-sentence {
+      font-size: 1.12rem;
+      line-height: 2.1;
+      background: #FAF6EC;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .wb-blank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 90px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-bottom: 3px solid var(--primary);
+      background: #fff;
+      border-radius: 8px 8px 2px 2px;
+      color: var(--primary-dark);
+      font-weight: 900;
+      cursor: pointer;
+      vertical-align: baseline;
+      transition: all 0.15s ease;
+    }
+
+    .wb-blank.active-slot {
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(43, 138, 132, 0.2);
+    }
+
+    .wb-blank.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .wb-blank.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    .wb-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .wb-chip {
+      border: 2px solid var(--primary);
+      background: #fff;
+      color: var(--primary-dark);
+      font-size: 1rem;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .wb-chip.used {
+      opacity: 0.35;
+      border-style: dashed;
+      pointer-events: none;
+    }
+
+    /* 2. 不供詞填充 */
+    .fill-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fill-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #FAF6EC;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1.06rem;
+      font-weight: 700;
+    }
+
+    .text-input {
+      flex: 1 1 160px;
+      max-width: 260px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      padding: 10px 14px;
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+      font-family: inherit;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(43, 138, 132, 0.16);
+    }
+
+    .text-input.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .text-input.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* 3. 分類題 */
+    .classify-buckets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .bucket {
+      background: #FAF6EC;
+      border: 2.5px dashed var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      min-height: 112px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bucket.ready-drop {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .bucket-title {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      text-align: center;
+      padding-bottom: 6px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .bucket-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .classify-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 12px;
+      background: var(--bg-soft);
+      border-radius: 14px;
+    }
+
+    .c-item {
+      border: 2px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .c-item.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    .c-item.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .c-item.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* 4. 填圖題 */
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .diag-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #FAF6EC;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .diag-letter {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .diag-select {
+      flex: 1;
+      font-size: 0.98rem;
+      font-weight: 800;
+      padding: 8px 10px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .diag-select.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .diag-select.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* 5. 連線配對題 */
+    .match-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .match-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-col-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .match-btn {
+      text-align: left;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 13px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.14s ease;
+    }
+
+    .match-btn.active-left {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      box-shadow: 0 0 0 3px rgba(224, 142, 69, 0.2);
+    }
+
+    .match-tag {
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 8px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    /* 6. 選擇與是非改錯 */
+    .choice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      border: 2.5px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: all 0.14s ease;
+    }
+
+    .choice-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .choice-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .choice-btn.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    .choice-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .choice-btn.selected .choice-key {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .tf-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .tf-btn {
+      border: 2.5px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tf-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .tf-correct-box {
+      background: #FFF9EE;
+      border: 2px solid var(--accent);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tf-correct-box.show {
+      display: flex;
+    }
+
+    /* 7. 簡答題 */
+    .short-textarea {
+      width: 100%;
+      min-height: 92px;
+      border: 2.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+      resize: vertical;
+    }
+
+    .short-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* 8. 看圖判斷題（✓ / ✗）與看圖排序題（1–4） */
+    .img-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .img-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .img-card {
+      background: #FCF9F2;
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .img-card.order-card {
+      cursor: pointer;
+    }
+
+    .img-card.order-card:hover {
+      border-color: var(--primary);
+    }
+
+    .img-card.order-selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(43, 138, 132, 0.16);
+    }
+
+    .img-card.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .img-card.wrong {
+      border-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .img-card-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 0.94rem;
+      color: var(--primary-dark);
+    }
+
+    .order-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      color: var(--text-muted);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+    }
+
+    .order-badge.filled {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .img-card svg {
+      width: 100%;
+      max-width: 190px;
+      height: auto;
+      display: block;
+    }
+
+    .img-caption {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .judge-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .judge-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 8px 6px;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .judge-btn.sel-yes {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .judge-btn.sel-no {
+      background: var(--error);
+      border-color: var(--error);
+      color: #fff;
+    }
+
+    /* 回饋框與操作按鈕 */
+    .feedback-box {
+      display: none;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-top: 16px;
+      border: 2px solid;
+      line-height: 1.65;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #1D5E3A;
+    }
+
+    .feedback-box.no {
+      background: var(--error-bg);
+      border-color: var(--error);
+      color: #8E2B2B;
+    }
+
+    .feedback-title {
+      font-size: 1.1rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .warn-callout {
+      margin-top: 8px;
+      padding: 8px 12px;
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn);
+      border-radius: 8px;
+      color: #7A4B08;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .action-bar {
+      display: flex;
+      gap: 12px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-submit {
+      flex: 1;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 900;
+      padding: 14px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .btn-next {
+      flex: 1;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 1.08rem;
+      font-weight: 900;
+      padding: 14px 20px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: none;
+    }
+
+    .btn-next.show {
+      display: block;
+    }
+
+    /* 結算頁 */
+    .result-hero {
+      text-align: center;
+      padding: 24px 16px;
+      background: linear-gradient(135deg, #2B8A84, #3EA39C);
+      color: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .score-big {
+      font-size: 3.2rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .stamp-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 6px 16px;
+      border: 2.5px solid #FFE8C2;
+      border-radius: 99px;
+      color: #FFE8C2;
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .review-item {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      background: #fff;
+    }
+
+    .review-item.is-wrong {
+      border-color: #E7B2B2;
+      background: #FFF9F9;
+    }
+
+    .review-item.is-ok {
+      border-color: #B4DFC5;
+      background: #F6FCF8;
+    }
+
+    /* 彈窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(30, 40, 40, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 86dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.12rem;
+    }
+
+    .modal-close {
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-weight: 900;
+      font-size: 1rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      line-height: 1.7;
+    }
+
+    .note-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .note-tab {
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .note-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .note-box h4 {
+      margin: 12px 0 6px;
+      color: var(--primary-dark);
+    }
+
+    .note-box ul {
+      margin: 0 0 10px;
+      padding-left: 20px;
+    }
+
+    /* ==========================================
+       v2 新增：首頁 3 等分橫向分頁標籤（Tabs）
+       ========================================== */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 2px 0 12px;
+      margin-bottom: 10px;
+    }
+
+    .stage-tab-btn {
+      position: relative;
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border-radius: 14px;
+      padding: 10px 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+    }
+
+    @media (max-width: 540px) {
+      .stage-tabs {
+        gap: 6px;
+      }
+      .stage-tab-btn {
+        font-size: 0.84rem;
+        padding: 9px 4px;
+        gap: 4px;
+      }
+    }
+
+    .stage-tab-btn:active {
+      transform: scale(0.97);
+    }
+
+    .stage-tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(43, 138, 132, 0.25);
+    }
+
+    .stage-tab-btn[data-stage="stage3"].active {
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 3px 10px rgba(224, 142, 69, 0.28);
+    }
+
+    .stage-tab-dot {
+      display: none;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .stage-tab-btn.has-selected .stage-tab-dot {
+      display: inline-block;
+    }
+
+    .stage-tab-btn.active .stage-tab-dot {
+      background: #FFE58F;
+    }
+
+    #unitOptions .stage-group {
+      display: none;
+      margin-bottom: 0;
+      animation: tabFadeIn 0.18s ease;
+    }
+
+    #unitOptions .stage-group.active {
+      display: block;
+    }
+
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================
+       v3 新增：精簡卡片文字、Segmented Control 設定列與底部固定開始列
+       ========================================== */
+    .unit-btn {
+      border-width: 2px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      gap: 4px;
+    }
+
+    .unit-badge {
+      font-size: 0.76rem;
+      padding: 2px 9px;
+    }
+
+    .unit-name {
+      font-size: 1.02rem;
+      line-height: 1.3;
+    }
+
+    .unit-desc {
+      font-size: 0.84rem;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* 緊湊設定區（Segmented Control） */
+    .settings-card {
+      padding: 16px 18px;
+    }
+
+    .settings-card .section-title {
+      margin-bottom: 12px;
+      font-size: 1.1rem;
+    }
+
+    .settings-compact-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 12px 14px;
+    }
+
+    .setting-sub-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin: 0 0 6px;
+    }
+
+    .settings-card .pill-row {
+      display: grid;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 4px;
+      gap: 4px;
+      margin-bottom: 0 !important;
+    }
+
+    #countPills {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    #modePills {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .settings-card .pill-btn {
+      flex: none;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+    }
+
+    .settings-card .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .settings-card .pill-btn.selected {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(43, 138, 132, 0.25);
+    }
+
+    .settings-card .pill-btn[data-mode="exam"].selected {
+      background: #2D6A9F;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(45, 106, 159, 0.25);
+    }
+
+    /* 首頁底部固定操作列（開始作答 + 列印） */
+    #homeScreen {
+      padding-bottom: 8px;
+    }
+
+    .home-cta-row {
+      position: sticky;
+      bottom: 12px;
+      z-index: 40;
+      background: rgba(255, 253, 248, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: 0 8px 24px rgba(42, 53, 53, 0.14);
+      gap: 10px;
+    }
+
+    .home-cta-row .primary-cta {
+      padding: 14px 18px;
+      font-size: 1.15rem;
+      border-radius: 14px;
+    }
+
+    .home-cta-row .print-cta {
+      padding: 13px 12px;
+      font-size: 0.98rem;
+      border-width: 2px;
+      border-radius: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .settings-compact-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .home-cta-row {
+        grid-template-columns: 1.25fr 1fr;
+        padding: 8px;
+      }
+      .home-cta-row .primary-cta {
+        padding: 13px 10px;
+        font-size: 1.04rem;
+      }
+      .home-cta-row .print-cta {
+        padding: 13px 8px;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* ==========================================
+       v4 新增：作答畫面沉浸化（收起頂部語音列＋平板橫向 SVG 左圖右題並排）
+       ========================================== */
+    body.in-quiz-mode .voice-bar {
+      display: none;
+    }
+
+    body.in-quiz-mode .app {
+      padding-top: 10px;
+      padding-bottom: 20px;
+    }
+
+    .quiz-topbar-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-quick-btn {
+      border: 2px solid var(--border);
+      background: var(--bg-card);
+      color: var(--primary-dark);
+      border-radius: 11px;
+      padding: 6px 11px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .quiz-quick-btn:active {
+      transform: scale(0.96);
+    }
+
+    .quiz-quick-btn:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .quiz-quick-btn.notes-quick {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      color: #9A5512;
+    }
+
+    .quiz-quick-btn.muted {
+      background: var(--bg-soft);
+      color: var(--text-muted);
+    }
+
+    .q-body-layout,
+    .q-main-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 平板橫向 / 寬螢幕：含 SVG 圖解的題目自動切換「左圖、右作答區」並排 */
+    @media (min-width: 900px) {
+      .app.svg-wide {
+        max-width: 1180px;
+      }
+
+      .q-body-layout.has-svg-split {
+        display: grid;
+        grid-template-columns: minmax(360px, 1.05fr) minmax(380px, 1fr);
+        gap: 18px;
+        align-items: start;
+      }
+
+      .q-body-layout.has-svg-split #svgBox {
+        position: sticky;
+        top: 12px;
+        margin-bottom: 0;
+      }
+
+      .q-body-layout.has-svg-split .diagram-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hub-back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 11px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .hub-back-link:hover {
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    .pause-btn {
+      border: 2px solid var(--accent);
+      background: var(--accent-light);
+      color: #9A5512;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: none;
+    }
+    .pause-btn.show {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- 頂部語音與速查筆記列 -->
+    <div class="voice-bar">
+      <div style="display:inline-flex;align-items:center;gap:8px;"><a class="hub-back-link" href="index.html">🏠 總大廳</a><div class="voice-bar-label">🔊 朗讀語音</div></div>
+      <div class="voice-bar-label">🔊 朗讀語音</div>
+      <div class="voice-bar-right">
+        <div class="voice-switch" id="voiceSwitch">
+          <button type="button" class="voice-lang-btn active" data-voice="zh-HK">廣東話</button>
+          <button type="button" class="voice-lang-btn" data-voice="off">靜音</button>
+        </div>
+        <button type="button" class="notes-open-btn" id="openNotesBtn">📖 速查重點筆記</button>
+      </div>
+    </div>
+
+    <!-- ==================== 首頁 ==================== -->
+    <section id="homeScreen" class="screen active">
+      <div class="hero">
+        <h1>小五常識平板練習本（五上全冊版）</h1>
+        <p>澳門五上 4 單元・11 課題・還原大小測真實題型・SVG 圖解・智能錯題本</p>
+      </div>
+
+      <!-- 學習統計儀表板 -->
+      <div class="card dashboard-card">
+        <div class="dash-header">
+          <h2 class="section-title">📊 學習統計儀表板</h2>
+          <button type="button" class="clear-records-btn" id="clearRecordsBtn">🗑️ 清除紀錄</button>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-stat">
+            <div class="dash-val" id="dashTotalQ">0</div>
+            <div class="dash-lbl">累計作答題數</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-val" id="dashAccuracy">—</div>
+            <div class="dash-lbl">整體正確率</div>
+          </div>
+          <div class="dash-stat">
+            <div class="dash-val" id="dashSessions">0</div>
+            <div class="dash-lbl">完成測驗次數</div>
+          </div>
+          <div class="dash-stat" id="dashWrongTile">
+            <div class="dash-val" id="dashWrongCount">0</div>
+            <div class="dash-lbl">待攻克錯題</div>
+            <div class="dash-sub" id="dashConqueredSub">已攻克 0 題</div>
+          </div>
+        </div>
+        <button type="button" class="wrongbank-cta" id="wrongBankBtn" disabled>
+          🎉 目前沒有待攻克的錯題！
+        </button>
+      </div>
+
+      <!-- 1. 選擇單元 -->
+      <div class="card">
+        <h2 class="section-title">1. 選擇練習單元（依五上全冊進度）</h2>
+        <div id="unitOptions">
+          <div class="stage-tabs" id="stageTabs" role="tablist" aria-label="練習階段切換">
+            <button type="button" class="stage-tab-btn active has-selected" data-stage="stage1" role="tab" aria-selected="true"><span class="stage-tab-label">📘 第一段（1–6）</span><span class="stage-tab-dot" aria-hidden="true"></span></button>
+            <button type="button" class="stage-tab-btn" data-stage="stage2" role="tab" aria-selected="false"><span class="stage-tab-label">📗 第二段（7–11）</span><span class="stage-tab-dot" aria-hidden="true"></span></button>
+            <button type="button" class="stage-tab-btn" data-stage="stage3" role="tab" aria-selected="false"><span class="stage-tab-label">🏆 全冊總複習</span><span class="stage-tab-dot" aria-hidden="true"></span></button>
+          </div>
+
+        <div class="stage-group active" data-stage="stage1">
+          <div class="stage-header">
+            <h3 class="stage-title">📘 第一段：人之初 ＆ 祖國面面觀</h3>
+            <span class="stage-sub">對應課題 1–6（小測一、二與第一段大測）</span>
+          </div>
+          <div class="option-grid">
+            <button type="button" class="unit-btn selected" data-unit="u1">
+              <span class="unit-badge">單元 1</span>
+              <div class="unit-name">人之初（課題 1–3）</div>
+              <p class="unit-desc">第二性徵、生殖系統填圖、受孕與自我保護</p>
+            </button>
+            <button type="button" class="unit-btn" data-unit="u2">
+              <span class="unit-badge">單元 2</span>
+              <div class="unit-name">祖國面面觀（課題 4–6）</div>
+              <p class="unit-desc">疆域鄰國、三級階梯地形、河流與 34 行政區</p>
+            </button>
+            <button type="button" class="unit-btn review-btn" data-unit="stage1">
+              <span class="unit-badge">階段大測</span>
+              <div class="unit-name">第一段大測模擬</div>
+              <p class="unit-desc">混合單元 1–2，全面演練第一段大測題型</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-group" data-stage="stage2">
+          <div class="stage-header">
+            <h3 class="stage-title">📗 第二段：生物的繁殖（二）＆ 地球秘密</h3>
+            <span class="stage-sub">對應課題 7–11（第二段小測與大測）</span>
+          </div>
+          <div class="option-grid">
+            <button type="button" class="unit-btn" data-unit="u3">
+              <span class="unit-badge">單元 3</span>
+              <div class="unit-name">生物的繁殖（二）（課題 7–8）</div>
+              <p class="unit-desc">動物分類陷阱、求偶、胎卵生與變態發育</p>
+            </button>
+            <button type="button" class="unit-btn" data-unit="u4">
+              <span class="unit-badge">單元 4</span>
+              <div class="unit-name">地球秘密（課題 9–11）</div>
+              <p class="unit-desc">地表石景、地球圈層、板塊火山與防震海嘯</p>
+            </button>
+            <button type="button" class="unit-btn review-btn" data-unit="stage2">
+              <span class="unit-badge">階段大測</span>
+              <div class="unit-name">第二段大測模擬</div>
+              <p class="unit-desc">混合單元 3–4，全面演練第二段大測題型</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="stage-group" data-stage="stage3">
+          <div class="stage-header">
+            <h3 class="stage-title">🏆 五上全冊總複習</h3>
+            <span class="stage-sub">全部 4 單元・11 課題（共 94 題：含 16 題大測看圖解題＋香港題庫精選）</span>
+          </div>
+          <div class="option-grid">
+            <button type="button" class="unit-btn review-btn" data-unit="all">
+              <span class="unit-badge">全冊挑戰</span>
+              <div class="unit-name">五上全冊綜合測驗</div>
+              <p class="unit-desc">隨機混合全冊 11 課題與所有真實考卷題型</p>
+            </button>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <!-- 2. 模式與題數 -->
+      <div class="card settings-card">
+        <h2 class="section-title">2. 選擇練習題數與模式</h2>
+        <div class="settings-compact-grid">
+          <div class="setting-sub">
+            <div class="setting-sub-label">練習題數</div>
+            <div class="pill-row" id="countPills">
+              <button type="button" class="pill-btn" data-count="8">8 題</button>
+              <button type="button" class="pill-btn selected" data-count="12">12 題</button>
+              <button type="button" class="pill-btn" data-count="18">18 題</button>
+              <button type="button" class="pill-btn" data-count="999">全部</button>
+            </div>
+          </div>
+          <div class="setting-sub">
+            <div class="setting-sub-label">作答模式</div>
+            <div class="pill-row" id="modePills">
+              <button type="button" class="pill-btn selected" data-mode="practice">🎯 即時回饋</button>
+              <button type="button" class="pill-btn" data-mode="exam">📝 模擬考試</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-cta-row">
+        <button type="button" class="primary-cta" id="startBtn">🚀 開始互動練習</button>
+        <button type="button" class="print-cta" id="homePrintBtn">🖨️ 列印 A4 紙本練習卷</button>
+      </div>
+    </section>
+
+    <!-- ==================== 答題畫面 ==================== -->
+    <section id="quizScreen" class="screen">
+      <div class="quiz-topbar">
+        <button type="button" class="back-btn" id="backHomeBtn">← 返回首頁</button>
+        <div class="quiz-topbar-right">
+          <div class="progress-meta" id="progressText">第 1 / 12 題</div>
+          <button type="button" class="quiz-quick-btn" id="quizVoiceQuickBtn" title="切換語音朗讀">🔊 廣東話</button>
+          <button type="button" class="quiz-quick-btn notes-quick" id="quizNotesQuickBtn" title="速查重點筆記">📖 筆記</button>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="card" id="questionCard">
+        <div class="q-header">
+          <div class="q-tags">
+            <span class="q-badge" id="qUnitTag">單元 1</span>
+            <span class="q-badge type-badge" id="qTypeTag">供詞填充</span>
+          </div>
+          <div style="display:inline-flex;gap:6px;align-items:center;"><button type="button" class="speak-btn" id="speakBtn">🔊 朗讀題目</button><button type="button" class="pause-btn" id="pauseSpeechBtn">⏸ 暫停</button></div>
+        </div>
+
+        <div class="q-prompt" id="qPrompt"></div>
+        <div class="q-subhint" id="qSubhint"></div>
+        <div class="q-body-layout" id="qBodyLayout">
+          <div class="svg-box" id="svgBox" style="display:none;"></div>
+          <div class="q-main-col">
+            <div id="interactiveArea"></div>
+
+            <div class="feedback-box" id="feedbackBox"></div>
+
+            <div class="action-bar">
+              <button type="button" class="btn-submit" id="submitBtn">✅ 檢查答案</button>
+              <button type="button" class="btn-next" id="nextBtn">下一題 →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 結算畫面 ==================== -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div style="font-weight:800; opacity:0.95;" id="resultUnitLabel">練習完成</div>
+        <div class="score-big" id="resultScore">100 分</div>
+        <div id="resultSummary">答對 12 / 12 題</div>
+        <div class="stamp-badge" id="resultStamp">🌟 表現非常出色！</div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">📋 作答詳解回顧</h2>
+        <div id="reviewList"></div>
+        <div class="action-bar">
+          <button type="button" class="btn-submit" id="resultPrintBtn" style="background:#1F6B66;">🖨️ 列印本份 A4 練習卷</button>
+          <button type="button" class="btn-submit" id="retryWrongBtn" style="display:none; background:#C84B4B;">🔁 只重練錯題</button>
+          <button type="button" class="btn-submit" id="resultHomeBtn">🏠 返回首頁</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- A4 列印紙本練習卷專用容器 -->
+  <div id="printSheet" aria-hidden="true"></div>
+
+  <!-- 速查重點筆記彈窗 -->
+  <div class="modal-backdrop" id="notesModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>📖 五上常識全冊速查重點筆記</h3>
+        <button type="button" class="modal-close" id="closeNotesBtn">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="note-tabs" id="noteTabs">
+          <button type="button" class="note-tab active" data-ntab="u1">單元 1：人之初</button>
+          <button type="button" class="note-tab" data-ntab="u2">單元 2：祖國面面觀</button>
+          <button type="button" class="note-tab" data-ntab="u3">單元 3：生物繁殖</button>
+          <button type="button" class="note-tab" data-ntab="u4">單元 4：地球秘密</button>
+        </div>
+        <div class="note-box" id="noteContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 內嵌 SVG 教學圖庫（解剖圖、五大地形、地球圈層、火山構造、變態發育）
+    // =========================================================================
+    const SVGS = {
+      male_system: `
+        <svg viewBox="0 0 420 230" width="400" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="230" rx="12" fill="#FFFDF8"/>
+          <!-- 膀胱 -->
+          <ellipse cx="205" cy="52" rx="42" ry="26" fill="#FCE8D5" stroke="#2A3535" stroke-width="2.2"/>
+          <text x="205" y="56" text-anchor="middle" font-size="12" fill="#6D5C4D" font-weight="700">膀胱</text>
+          <!-- 陰莖外形 -->
+          <path d="M180,82 C160,115 152,155 158,185 C163,200 185,200 192,184 C196,162 200,130 212,102" fill="#F9DFC7" stroke="#2A3535" stroke-width="2.4"/>
+          <!-- 包皮虛線提示 -->
+          <path d="M156,174 C166,184 182,184 192,174" fill="none" stroke="#C84B4B" stroke-width="2" stroke-dasharray="4,3"/>
+          <!-- 尿道 -->
+          <path d="M198,78 C184,115 174,155 175,193" fill="none" stroke="#2B8A84" stroke-width="3.5"/>
+          <!-- 陰囊 -->
+          <path d="M210,126 C248,128 265,162 252,194 C240,214 205,212 198,188" fill="#F4D3B8" stroke="#2A3535" stroke-width="2.2"/>
+          <!-- 睪丸 -->
+          <ellipse cx="228" cy="172" rx="18" ry="23" fill="#E8A98C" stroke="#2A3535" stroke-width="2"/>
+          <!-- 輸精管 -->
+          <path d="M236,150 C258,120 264,76 235,58 C222,52 212,72 202,92" fill="none" stroke="#D96B27" stroke-width="3"/>
+          <!-- 標註線 A~E -->
+          <line x1="244" y1="172" x2="328" y2="172" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="342" cy="172" r="14" fill="#2B8A84"/><text x="342" y="177" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">A</text>
+          <line x1="168" y1="145" x2="86" y2="145" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="72" cy="145" r="14" fill="#2B8A84"/><text x="72" y="150" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">B</text>
+          <line x1="176" y1="118" x2="86" y2="104" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="72" cy="102" r="14" fill="#2B8A84"/><text x="72" y="107" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">C</text>
+          <line x1="254" y1="88" x2="328" y2="88" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="342" cy="88" r="14" fill="#2B8A84"/><text x="342" y="93" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">D</text>
+          <line x1="230" y1="205" x2="328" y2="210" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="342" cy="210" r="14" fill="#2B8A84"/><text x="342" y="215" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">E</text>
+        </svg>`,
+
+      female_system: `
+        <svg viewBox="0 0 420 225" width="400" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="0" width="420" height="225" rx="12" fill="#FFFDF8"/>
+          <!-- 輸卵管左右 -->
+          <path d="M168,72 C132,52 102,60 94,88 C90,100 100,108 110,104" fill="none" stroke="#D97878" stroke-width="12" stroke-linecap="round"/>
+          <path d="M252,72 C288,52 318,60 326,88 C330,100 320,108 310,104" fill="none" stroke="#D97878" stroke-width="12" stroke-linecap="round"/>
+          <!-- 子宮 -->
+          <path d="M162,64 C180,46 240,46 258,64 C264,96 244,132 232,146 L232,205 L188,205 L188,146 C176,132 156,96 162,64 Z" fill="#F2B6B6" stroke="#2A3535" stroke-width="2.4"/>
+          <!-- 子宮腔 -->
+          <path d="M180,76 C195,66 225,66 240,76 C236,104 224,126 210,136 C196,126 184,104 180,76 Z" fill="#FFF3F3" stroke="#C84B4B" stroke-width="1.8"/>
+          <!-- 陰道通道線 -->
+          <line x1="200" y1="146" x2="200" y2="204" stroke="#C84B4B" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <line x1="220" y1="146" x2="220" y2="204" stroke="#C84B4B" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <!-- 卵巢 -->
+          <ellipse cx="122" cy="112" rx="22" ry="14" fill="#F7CE76" stroke="#2A3535" stroke-width="2"/>
+          <ellipse cx="298" cy="112" rx="22" ry="14" fill="#F7CE76" stroke="#2A3535" stroke-width="2"/>
+          <!-- 標註 A~D -->
+          <line x1="115" y1="62" x2="62" y2="48" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="48" cy="48" r="14" fill="#2B8A84"/><text x="48" y="53" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">A</text>
+          <line x1="242" y1="86" x2="352" y2="66" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="368" cy="66" r="14" fill="#2B8A84"/><text x="368" y="71" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">B</text>
+          <line x1="100" y1="116" x2="62" y2="128" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="48" cy="128" r="14" fill="#2B8A84"/><text x="48" y="133" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">C</text>
+          <line x1="226" y1="178" x2="352" y2="178" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="368" cy="178" r="14" fill="#2B8A84"/><text x="368" y="183" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">D</text>
+        </svg>`,
+
+      landforms: `
+        <svg viewBox="0 0 500 130" width="490" xmlns="http://www.w3.org/2000/svg">
+          <g transform="translate(5,10)">
+            <rect width="90" height="82" rx="10" fill="#F2F8F5" stroke="#DDD4C3" stroke-width="2"/>
+            <path d="M6,62 Q22,22 36,62 Q48,72 60,62 Q74,22 84,62 L84,78 L6,78 Z" fill="#A6C89B" stroke="#2A3535" stroke-width="1.8"/>
+            <text x="45" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#2A3535">A. 盆地</text>
+          </g>
+          <g transform="translate(105,10)">
+            <rect width="90" height="82" rx="10" fill="#F2F8F5" stroke="#DDD4C3" stroke-width="2"/>
+            <path d="M6,74 L26,20 L44,54 L62,16 L84,74 Z" fill="#8FB886" stroke="#2A3535" stroke-width="1.8"/>
+            <text x="45" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#2A3535">B. 山地</text>
+          </g>
+          <g transform="translate(205,10)">
+            <rect width="90" height="82" rx="10" fill="#F2F8F5" stroke="#DDD4C3" stroke-width="2"/>
+            <path d="M6,56 L84,56 L84,78 L6,78 Z" fill="#C7DF9B" stroke="#2A3535" stroke-width="1.8"/>
+            <line x1="20" y1="64" x2="72" y2="64" stroke="#5F8D4E" stroke-width="1.5"/>
+            <line x1="14" y1="71" x2="78" y2="71" stroke="#5F8D4E" stroke-width="1.5"/>
+            <text x="45" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#2A3535">C. 平原</text>
+          </g>
+          <g transform="translate(305,10)">
+            <rect width="90" height="82" rx="10" fill="#F2F8F5" stroke="#DDD4C3" stroke-width="2"/>
+            <path d="M6,74 L20,30 L72,30 L84,74 Z" fill="#D4BA88" stroke="#2A3535" stroke-width="1.8"/>
+            <text x="45" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#2A3535">D. 高原</text>
+          </g>
+          <g transform="translate(405,10)">
+            <rect width="90" height="82" rx="10" fill="#FFF9EC" stroke="#DDD4C3" stroke-width="2"/>
+            <circle cx="68" cy="22" r="9" fill="#F2A93B"/>
+            <path d="M6,64 Q28,44 50,60 Q68,70 84,54 L84,78 L6,78 Z" fill="#ECC97E" stroke="#2A3535" stroke-width="1.8"/>
+            <text x="45" y="104" text-anchor="middle" font-size="13" font-weight="800" fill="#2A3535">E. 沙漠</text>
+          </g>
+        </svg>`,
+
+      earth_layers: `
+        <svg viewBox="0 0 420 220" width="390" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="220" rx="12" fill="#FFFDF8"/>
+          <circle cx="170" cy="110" r="92" fill="#5D4037" stroke="#2A3535" stroke-width="2.5"/>
+          <circle cx="170" cy="110" r="82" fill="#E07A3F"/>
+          <circle cx="170" cy="110" r="46" fill="#F4B942"/>
+          <circle cx="170" cy="110" r="24" fill="#FFF1A8" stroke="#D96B27" stroke-width="1.5"/>
+          <!-- 標註 A, B, C, D -->
+          <line x1="230" y1="42" x2="310" y2="42" stroke="#2A3535" stroke-width="1.8"/>
+          <circle cx="326" cy="42" r="14" fill="#2B8A84"/><text x="326" y="47" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">A</text>
+          <text x="348" y="47" font-size="12" fill="#5F6F6E" font-weight="700">最外薄層</text>
+
+          <line x1="234" y1="88" x2="310" y2="88" stroke="#2A3535" stroke-width="1.8"/>
+          <circle cx="326" cy="88" r="14" fill="#2B8A84"/><text x="326" y="93" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">B</text>
+          <text x="348" y="93" font-size="12" fill="#5F6F6E" font-weight="700">中間厚層</text>
+
+          <line x1="205" y1="130" x2="310" y2="136" stroke="#2A3535" stroke-width="1.8"/>
+          <circle cx="326" cy="136" r="14" fill="#2B8A84"/><text x="326" y="141" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">C</text>
+          <text x="348" y="141" font-size="12" fill="#5F6F6E" font-weight="700">液態外層</text>
+
+          <line x1="184" y1="115" x2="310" y2="182" stroke="#2A3535" stroke-width="1.8"/>
+          <circle cx="326" cy="182" r="14" fill="#2B8A84"/><text x="326" y="187" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">D</text>
+          <text x="348" y="187" font-size="12" fill="#5F6F6E" font-weight="700">固態中心</text>
+        </svg>`,
+
+      volcano: `
+        <svg viewBox="0 0 430 220" width="400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="430" height="220" rx="12" fill="#FFFDF8"/>
+          <!-- 火山雲 -->
+          <path d="M175,40 C165,24 190,14 205,22 C222,12 248,24 238,42 C250,52 232,64 212,56 C192,64 166,54 175,40 Z" fill="#D5D8DC" stroke="#7F8C8D" stroke-width="1.5"/>
+          <!-- 主體山錐 -->
+          <path d="M60,196 L186,62 L226,62 L352,196 Z" fill="#A67C52" stroke="#2A3535" stroke-width="2.2"/>
+          <!-- 寄生錐 -->
+          <path d="M276,142 L302,118 L314,118 L342,162 Z" fill="#8E6743" stroke="#2A3535" stroke-width="1.8"/>
+          <!-- 岩漿庫與火山通道 -->
+          <ellipse cx="206" cy="196" rx="68" ry="18" fill="#E74C3C"/>
+          <path d="M196,192 L198,62 L214,62 L216,192 Z" fill="#E74C3C"/>
+          <path d="M214,142 L304,118 L310,122 L214,152 Z" fill="#E74C3C"/>
+          <!-- 標註 A~D -->
+          <line x1="206" y1="62" x2="96" y2="52" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="80" cy="52" r="14" fill="#2B8A84"/><text x="80" y="57" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">A</text>
+          <line x1="198" y1="126" x2="96" y2="126" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="80" cy="126" r="14" fill="#2B8A84"/><text x="80" y="131" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">B</text>
+          <line x1="145" y1="158" x2="96" y2="174" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="80" cy="174" r="14" fill="#2B8A84"/><text x="80" y="179" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">C</text>
+          <line x1="308" y1="118" x2="368" y2="96" stroke="#2A3535" stroke-width="1.6"/>
+          <circle cx="384" cy="96" r="14" fill="#2B8A84"/><text x="384" y="101" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">D</text>
+        </svg>`,
+
+      china_stairs: `
+        <svg viewBox="0 0 440 165" width="420" xmlns="http://www.w3.org/2000/svg">
+          <rect width="440" height="165" rx="12" fill="#FFFDF8"/>
+          <path d="M22,140 L22,36 L142,36 L154,78 L272,78 L286,114 L372,114 L384,140 Z" fill="#D4BA88" stroke="#2A3535" stroke-width="2.2"/>
+          <rect x="372" y="122" width="52" height="18" fill="#7CC4E0"/>
+          <text x="82" y="28" text-anchor="middle" font-size="13" font-weight="900" fill="#1F6B66">第一級階梯</text>
+          <text x="82" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="#2A3535">青藏高原 (4000m+)</text>
+          <text x="214" y="70" text-anchor="middle" font-size="13" font-weight="900" fill="#1F6B66">第二級階梯</text>
+          <text x="214" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#2A3535">黃土高原等</text>
+          <text x="330" y="106" text-anchor="middle" font-size="13" font-weight="900" fill="#1F6B66">第三級階梯</text>
+          <text x="330" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#2A3535">華北平原</text>
+          <text x="398" y="135" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">太平洋</text>
+          <text x="36" y="156" font-size="12" font-weight="800" fill="#5F6F6E">← 西（高）</text>
+          <text x="348" y="156" font-size="12" font-weight="800" fill="#5F6F6E">東（低）→</text>
+        </svg>`,
+
+      city_landmarks: `
+        <svg viewBox="0 0 480 126" width="470" xmlns="http://www.w3.org/2000/svg">
+          <!-- A. 北京天壇 -->
+          <g transform="translate(6,8)">
+            <rect width="108" height="86" rx="10" fill="#F6FBF9" stroke="#DDD4C3" stroke-width="2"/>
+            <path d="M22,74 L86,74 M28,66 L80,66 M34,54 L74,54" stroke="#2A3535" stroke-width="2"/>
+            <path d="M32,54 L54,36 L76,54 Z" fill="#4E8FA8" stroke="#2A3535" stroke-width="1.8"/>
+            <path d="M38,40 L54,24 L70,40 Z" fill="#4E8FA8" stroke="#2A3535" stroke-width="1.8"/>
+            <path d="M44,28 L54,14 L64,28 Z" fill="#4E8FA8" stroke="#2A3535" stroke-width="1.8"/>
+            <rect x="42" y="54" width="24" height="12" fill="#D96B52" stroke="#2A3535" stroke-width="1.6"/>
+            <text x="54" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#2A3535">A. 北京（天壇）</text>
+          </g>
+          <!-- B. 香港金紫荊 -->
+          <g transform="translate(126,8)">
+            <rect width="108" height="86" rx="10" fill="#F6FBF9" stroke="#DDD4C3" stroke-width="2"/>
+            <rect x="34" y="62" width="40" height="14" rx="3" fill="#8C7B6B" stroke="#2A3535" stroke-width="1.8"/>
+            <path d="M54,62 C40,50 32,36 44,26 C50,36 54,40 54,20 C58,40 62,36 68,26 C76,38 68,50 54,62 Z" fill="#F2B84B" stroke="#2A3535" stroke-width="1.8"/>
+            <text x="54" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#2A3535">B. 香港（紫荊）</text>
+          </g>
+          <!-- C. 上海東方明珠 -->
+          <g transform="translate(246,8)">
+            <rect width="108" height="86" rx="10" fill="#F6FBF9" stroke="#DDD4C3" stroke-width="2"/>
+            <line x1="54" y1="12" x2="54" y2="74" stroke="#2A3535" stroke-width="3"/>
+            <line x1="54" y1="54" x2="36" y2="76" stroke="#2A3535" stroke-width="2.2"/>
+            <line x1="54" y1="54" x2="72" y2="76" stroke="#2A3535" stroke-width="2.2"/>
+            <circle cx="54" cy="28" r="7" fill="#E67E8A" stroke="#2A3535" stroke-width="1.8"/>
+            <circle cx="54" cy="52" r="10" fill="#E67E8A" stroke="#2A3535" stroke-width="1.8"/>
+            <text x="54" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#2A3535">C. 上海（明珠）</text>
+          </g>
+          <!-- D. 澳門大三巴 -->
+          <g transform="translate(366,8)">
+            <rect width="108" height="86" rx="10" fill="#F6FBF9" stroke="#DDD4C3" stroke-width="2"/>
+            <path d="M26,76 L26,38 L38,38 L38,26 L54,14 L70,26 L70,38 L82,38 L82,76 Z" fill="#E6D7BE" stroke="#2A3535" stroke-width="2"/>
+            <path d="M47,76 L47,58 A7,7 0 0 1 61,58 L61,76" fill="#7D6B5D" stroke="#2A3535" stroke-width="1.5"/>
+            <rect x="33" y="46" width="8" height="10" fill="#fff" stroke="#2A3535" stroke-width="1.4"/>
+            <rect x="67" y="46" width="8" height="10" fill="#fff" stroke="#2A3535" stroke-width="1.4"/>
+            <text x="54" y="108" text-anchor="middle" font-size="13" font-weight="800" fill="#2A3535">D. 澳門（大三巴）</text>
+          </g>
+        </svg>`,
+
+      china_seas: `
+        <svg viewBox="0 0 420 235" width="400" xmlns="http://www.w3.org/2000/svg">
+          <rect width="420" height="235" rx="12" fill="#E3F2FA"/>
+          <!-- 中國東部海岸簡圖 -->
+          <path d="M18,16 L245,16 L236,42 L200,52 L212,68 L244,72 L226,102 L252,126 L230,164 L182,190 L132,192 L116,220 L18,220 Z" fill="#F3E5C0" stroke="#2A3535" stroke-width="2.2"/>
+          <!-- 台灣島與海南島 -->
+          <ellipse cx="262" cy="166" rx="8" ry="20" transform="rotate(14 262 166)" fill="#F3E5C0" stroke="#2A3535" stroke-width="1.8"/>
+          <text x="278" y="170" font-size="11" font-weight="800" fill="#5F6F6E">台灣島</text>
+          <ellipse cx="164" cy="212" rx="12" ry="8" fill="#F3E5C0" stroke="#2A3535" stroke-width="1.8"/>
+          <text x="128" y="216" font-size="11" font-weight="800" fill="#5F6F6E">海南島</text>
+          <!-- 澳門紅點 -->
+          <circle cx="192" cy="186" r="4.5" fill="#C84B4B"/>
+          <text x="148" y="182" font-size="11" font-weight="900" fill="#C84B4B">澳門★</text>
+          <text x="86" y="110" font-size="16" font-weight="900" fill="#8C7355">中國大陸</text>
+          <!-- 四大海域標註 A~D -->
+          <circle cx="222" cy="52" r="14" fill="#2B8A84"/><text x="222" y="57" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">A</text>
+          <circle cx="272" cy="88" r="14" fill="#2B8A84"/><text x="272" y="93" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">B</text>
+          <circle cx="294" cy="136" r="14" fill="#2B8A84"/><text x="294" y="141" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">C</text>
+          <circle cx="236" cy="208" r="14" fill="#2B8A84"/><text x="236" y="213" text-anchor="middle" fill="#fff" font-weight="900" font-size="14">D</text>
+          <text x="352" y="118" font-size="13" font-weight="800" fill="#2B6B8A">太平洋</text>
+          <text x="380" y="34" font-size="12" font-weight="900" fill="#2A3535">北 ↑</text>
+        </svg>`
+    };
+
+    // =========================================================================
+    // 2. 五上全冊速查重點筆記資料
+    // =========================================================================
+    const NOTES_DATA = {
+      u1: `
+        <h4>課題 1：青春期的生理變化</h4>
+        <ul>
+          <li>約 10 歲開始（女生一般較早）。<strong>男第二性徵</strong>：喉結、鬍子、變聲低沉、陰莖陰囊變大、肌肉結實；<strong>女第二性徵</strong>：胸部發育、臀部渾圓；<strong>共同</strong>：身高體重急增、長腋毛陰毛。</li>
+          <li><strong>女性</strong>：卵巢（排卵，每月約 1 顆）、輸卵管（受精處）、子宮（子宮內膜<strong>增厚</strong>迎接受精卵；未受精則剝落成月經，約 3–7 日）、陰道。</li>
+          <li><strong>男性</strong>：睪丸（製造精子）、陰囊（調節溫度）、輸精管、陰莖（含包皮需清潔）、尿道；睡覺時排出過多精子稱<strong>夢遺</strong>。</li>
+          <li><strong>受孕與分娩</strong>：輸卵管受精 → 子宮內膜<strong>著床</strong> → 經<strong>臍帶</strong>吸收營養，孕期約 <strong>40 周</strong>，性別由爸爸精子決定。</li>
+        </ul>
+        <h4>課題 2：青春期的身心健康</h4>
+        <ul>
+          <li>影響發育：先天不可控＝<strong>遺傳</strong>；後天可控＝飲食、運動、休息。</li>
+          <li>少吃<strong>刺激性</strong>食物、保持清潔可防<strong>暗瘡</strong>與<strong>體臭</strong>；欣賞獨一無二的自己。</li>
+          <li>運動標準：每週最少 <strong>3 次</strong>，每次最少 <strong>20 分鐘</strong>。</li>
+        </ul>
+        <h4>課題 3：兩性相處</h4>
+        <ul>
+          <li>破除性別刻板印象；<code>性經驗 ≠ 成熟</code>、<code>相愛 ≠ 性行為</code>。</li>
+          <li>澳門《刑法典》保護未成年人（未滿 14 歲 1–8 年徒刑；14–16 歲最高 4 年）。</li>
+          <li>遠離危險：不單獨約見陌生網友、不與異性獨處一室、不飲酒、不深夜獨行。</li>
+        </ul>`,
+      u2: `
+        <h4>課題 4：地球上的中國</h4>
+        <ul>
+          <li>位置：<strong>亞洲東部、東臨太平洋</strong>，形似雄雞；澳門位於中國東南部、<strong>珠江口西岸</strong>（2020 年面積 <strong>30.5 平方公里</strong>）。</li>
+          <li>陸地面積：<strong>960 萬平方公里</strong>（世界第三，僅次俄羅斯、加拿大）；<strong>56 個民族</strong>以<strong>漢族</strong>為主體。</li>
+          <li><strong style="color:#C84B4B;">⚠️ 時事更新</strong>：課本 2018 舊數據寫中國人口世界第一，但<strong>截至 2026 年，中國為世界第二大人口國</strong>（印度第一），考試請按最新事實作答！</li>
+          <li><strong>14 個陸上鄰國</strong>（東有朝鮮、西有阿富汗等、北有俄羅斯、南有越南緬甸等）＋<strong>6 個隔海相望國家</strong>（韓、日、菲、汶、馬、印尼）。</li>
+          <li>四至點：最北<strong>黑龍江省</strong>（漠河以北）、最南<strong>海南省</strong>（南沙群島）、最東黑瞎子島、最西帕米爾高原。</li>
+        </ul>
+        <h4>課題 5：中國的地理面貌</h4>
+        <ul>
+          <li>地勢：<strong>西高東低</strong>，呈三級階梯（第一級青藏高原 → 第二級黃土高原 → 第三級華北平原，平原適合耕作）。</li>
+          <li>五大地形：平原（200m 以下平坦）、山地（陡峭起伏大）、盆地（四周高中間低）、高原（高而平緩）、丘陵。</li>
+          <li>四大海域：<strong>渤海、黃海、東海、南海</strong>；主要河流：<strong>長江</strong>（6300km 第一長）、<strong>黃河</strong>（5500km 母親河）、<strong>珠江</strong>（澳門食水取自<strong>西江</strong>）；最大湖泊：<strong>青海湖</strong>。</li>
+        </ul>
+        <h4>課題 6：中國的行政區域</h4>
+        <ul>
+          <li><strong>34 個省級行政區</strong>：23 省、5 自治區（西藏、廣西、內蒙古、新疆、寧夏）、4 直轄市（北京、上海、天津、重慶）、2 特別行政區（香港、澳門）。</li>
+          <li>常見簡稱：黑龍江（黑／哈爾濱）、北京（京）、上海（滬／東方明珠）、廣東（粵／廣州）、澳門（澳）。</li>
+        </ul>`,
+      u3: `
+        <h4>課題 7：動物的分類</h4>
+        <ul>
+          <li><strong>脊椎動物</strong>（內骨骼）：魚類、哺乳類、鳥類、爬行類、兩棲類；<strong>無脊椎動物</strong>（外骨骼，如昆蟲、蜘蛛）。</li>
+          <li><strong>易混陷阱</strong>：<strong>蝙蝠</strong>（胎生哺乳）＝哺乳類；<strong>鯨鯊／海馬</strong>＝魚類；<strong>企鵝</strong>＝鳥類；<strong>海龜</strong>＝爬行類；<strong>蜘蛛</strong>（8 隻腳）<strong>不是昆蟲</strong>（昆蟲 3 對足＝6 隻腳）。</li>
+          <li><strong>兩棲類 vs 爬行類</strong>：兩棲類幼體用鰓、成體用肺與濕潤皮膚；爬行類體表有乾燥堅硬鱗片、完全用肺呼吸。</li>
+        </ul>
+        <h4>課題 8：動物的繁殖</h4>
+        <ul>
+          <li>求偶：獅子吼叫、蝴蝶跳舞、孔雀開屏、羚羊打鬥、雄蛙鳴囊發聲。</li>
+          <li><strong>胎生</strong>（產仔少、存活率高，如哺乳類）vs <strong>卵生</strong>（產卵多、存活率低，如魚、鳥、昆蟲、爬行、兩棲）。</li>
+          <li><strong>變態發育</strong>：蝴蝶（卵 → 幼蟲 → 蛹 → 成蟲）；青蛙（卵 → 蝌蚪 → <strong>先長後肢 → 再長前肢</strong> → 成蛙）。</li>
+          <li>市售雞蛋多為<strong>非受精卵</strong>，故孵不出小雞。</li>
+        </ul>`,
+      u4: `
+        <h4>課題 9：地表</h4>
+        <ul>
+          <li>海陸比例：<strong>海洋 71%、陸地 29%</strong>。</li>
+          <li>五大陸地代表：亞馬遜平原、青藏高原、珠穆朗瑪峰、柴達木盆地（「聚寶盆」）、哈薩克丘陵。</li>
+          <li>澳門地勢南高北低，山高<strong>不足 200 米</strong>，屬<strong>丘陵</strong>；路環南岸石景（龍爪角、駱駝石、竹灣等）應保護，反對塗鴉。</li>
+        </ul>
+        <h4>課題 10：地球內部的秘密</h4>
+        <ul>
+          <li>三圈層（類比溫泉蛋）：<strong>地殼</strong>（最薄固態）→ <strong>地幔</strong>（固態，上部軟流層為岩漿來源）→ <strong>地核</strong>（外核液態、內核固態）。</li>
+          <li><strong>岩石圈</strong>＝地殼＋地幔頂部；全球六大板塊，澳門位於<strong>歐亞板塊</strong>；火山與地震多分佈於板塊交界（環太平洋火山地震帶）。</li>
+        </ul>
+        <h4>課題 11：自然災害</h4>
+        <ul>
+          <li>板塊運動：張裂（東非大裂谷）、碰撞（喜馬拉雅山、日本群島）、錯動（聖安德烈斯斷層）。</li>
+          <li>火山三類：死火山（阿空加瓜山）、休眠火山（富士山）、活火山（維蘇威火山）；構造含火山口、火山通道、主錐、寄生錐。</li>
+          <li>防震：躲堅固桌下、走樓梯（勿用升降機）、室外到空曠處；海嘯四大成因：海底地震、海底火山、山崩滑坡、隕石撞擊。</li>
+        </ul>`
+    };
+
+    // =========================================================================
+    // 3. 五上全冊精選題庫（共 60 題，涵蓋 4 單元 11 課題與 7 大真實題型）
+    // =========================================================================
+    const QUESTIONS = [
+      // -------------------- 單元 1：人之初（15 題） --------------------
+      {
+        id: 'u1_01', unit: 'u1', chapter: '課題 1–3', type: 'wordbank',
+        prompt: '【供詞填充】請點選詞庫中的詞語填入空白處（共有 3 個干擾詞）：',
+        sentence: '1. [0] 是由兒童逐漸發育，變為成人的一個必經階段。\n2. 進入青春期後，男孩子的聲線會變得 [1]。\n3. 少吃 [2] 的食物有助防止暗瘡惡化。\n4. 青少年遇到困難時，要以 [3] 的態度去處理。\n5. 青春期男女心理未成熟，較缺乏 [4] 能力，應先以學業為重。',
+        answers: ['青春期', '低沉', '刺激性', '積極', '判斷'],
+        pool: ['積極', '性格', '刺激性', '生理', '消極', '判斷', '青春期', '低沉'],
+        explain: '完全對標學校小測一！青春期男生聲線低沉、少吃刺激性食物防暗瘡、遇困難採積極態度，且心理未成熟較缺判斷能力。'
+      },
+      {
+        id: 'u1_02', unit: 'u1', chapter: '課題 1', type: 'wordbank',
+        prompt: '【供詞填充】把正確的詞語填入受孕與胎兒發育的句子中：',
+        sentence: '精子進入陰道後，會在 [0] 與卵子結合形成受精卵，受精卵移向子宮，並在子宮內膜 [1]，胎兒在子宮內發育約 [2] 周後誕生；運動則能強健體魄、減少 [3]。',
+        answers: ['輸卵管', '著床', '四十', '壓力'],
+        pool: ['輸卵管', '子宮', '著床', '十', '四十', '壓力'],
+        explain: '受精位置在「輸卵管」（不是子宮），受精卵移至子宮內膜「著床」，孕期約「四十」周，適量運動能減少「壓力」。'
+      },
+      {
+        id: 'u1_03', unit: 'u1', chapter: '課題 1', type: 'fill',
+        prompt: '【不供詞填充】請填寫正確的精準詞語（注意不要用口語近義詞代替）：',
+        items: [
+          { before: '女生的卵巢約一個月會排出一顆卵子，同時子宮內膜會', after: '，準備迎接受精卵。', accept: ['增厚'], warnHint: '不要寫「變大」，課本標準字眼是「增厚」！' },
+          { before: '男生睪丸製造精子達飽和時，常在睡覺時排出體外，稱為', after: '。', accept: ['夢遺'] }
+        ],
+        explain: '排卵期子宮內膜會「增厚」（常誤寫成「變大」而失分）；男性睡夢中排精屬正常生理現象，稱為「夢遺」。'
+      },
+      {
+        id: 'u1_04', unit: 'u1', chapter: '課題 2', type: 'fill',
+        prompt: '【不供詞填充】填寫影響青春期發育與自我接納的關鍵詞：',
+        items: [
+          { before: '', after: '是先天不可控因素，飲食、運動及休息則是後天因素。', accept: ['遺傳'] },
+          { before: '每個人的外貌、身型都是獨一無二的，我們要懂得', after: '自己，不必與他人比較。', accept: ['欣賞'], warnHint: '注意字形，是「欣賞」而非「思想」！' }
+        ],
+        explain: '影響青春期發育的先天因素是「遺傳」；建立正面自我形象要懂得「欣賞」獨一無二的自己。'
+      },
+      {
+        id: 'u1_05', unit: 'u1', chapter: '課題 1', type: 'classify',
+        prompt: '【分類題】請分辨下列男／女性的生殖器官，點選器官後再點選對應分類籃：',
+        buckets: ['女性生殖器官', '男性生殖器官'],
+        items: [
+          { text: '輸卵管', bucket: 0 },
+          { text: '輸精管', bucket: 1 },
+          { text: '陰莖', bucket: 1 },
+          { text: '卵巢', bucket: 0 },
+          { text: '包皮', bucket: 1 },
+          { text: '子宮', bucket: 0 },
+          { text: '睪丸', bucket: 1 }
+        ],
+        explain: '女性生殖器官：輸卵管、卵巢、子宮（及陰道）；男性生殖器官：輸精管、陰莖、包皮、睪丸（及陰囊、尿道）。作答時切勿漏掉「子宮」！'
+      },
+      {
+        id: 'u1_06', unit: 'u1', chapter: '課題 1', type: 'classify',
+        prompt: '【分類題】把以下青春期第二性徵歸類到正確的組別：',
+        buckets: ['男生特有', '女生特有', '男女共同'],
+        items: [
+          { text: '長出喉結與鬍子', bucket: 0 },
+          { text: '胸部發育隆起', bucket: 1 },
+          { text: '身高體重急增', bucket: 2 },
+          { text: '臀部變得渾圓', bucket: 1 },
+          { text: '聲音變得低沉', bucket: 0 },
+          { text: '長出腋毛與陰毛', bucket: 2 }
+        ],
+        explain: '身高體重明顯增加及長出腋毛、陰毛是男女共同的青春期變化；喉結／鬍子／變聲低沉屬男生，胸部發育／臀部渾圓屬女生。'
+      },
+      {
+        id: 'u1_07', unit: 'u1', chapter: '課題 1', type: 'diagram',
+        svgKey: 'male_system',
+        prompt: '【填圖題】觀察男性生殖系統圖，為字母 A–E 選擇正確器官名稱：',
+        subhint: '提示：注意區分整個主體「陰莖」與前端皮膚「包皮」！',
+        options: ['睪丸', '陰莖', '尿道', '輸精管', '陰囊', '包皮'],
+        labels: [
+          { key: 'A', answer: '睪丸' },
+          { key: 'B', answer: '陰莖' },
+          { key: 'C', answer: '尿道' },
+          { key: 'D', answer: '輸精管' },
+          { key: 'E', answer: '陰囊' }
+        ],
+        explain: 'A 為製造精子的「睪丸」，B 指向整體器官為「陰莖」（非包皮），C 為內部管道「尿道」，D 為「輸精管」，E 為保護並調節溫度的「陰囊」。'
+      },
+      {
+        id: 'u1_08', unit: 'u1', chapter: '課題 1', type: 'diagram',
+        svgKey: 'female_system',
+        prompt: '【填圖題】觀察女性生殖系統圖，為字母 A–D 選擇正確器官名稱：',
+        subhint: '提示：注意區分整個器官「子宮」與內壁「子宮內膜」！',
+        options: ['輸卵管', '子宮', '卵巢', '陰道', '子宮內膜'],
+        labels: [
+          { key: 'A', answer: '輸卵管' },
+          { key: 'B', answer: '子宮' },
+          { key: 'C', answer: '卵巢' },
+          { key: 'D', answer: '陰道' }
+        ],
+        explain: 'A 為受精處「輸卵管」，B 指向梨形器官整體為「子宮」，C 為排卵處「卵巢」，D 為下方通道「陰道」。'
+      },
+      {
+        id: 'u1_09', unit: 'u1', chapter: '課題 3', type: 'match',
+        prompt: '【連線配對題】把兩性相處的情境與應採取的正確態度配對起來（右側有 1 個干擾項）：',
+        left: [
+          '當有異性朋友致電相約單獨約會時',
+          '需要與異性單獨傾談時',
+          '當男女雙方持有不同的意見時'
+        ],
+        right: [
+          '要彼此尊重，認真聆聽，互補不足',
+          '要保持適當的距離',
+          '報警求助',
+          '提議相約多些朋友一起活動，避免經常單獨相處'
+        ],
+        answerMap: [3, 1, 0],
+        explain: '異性朋友約單獨約會時，可禮貌提議相約多些朋友一起活動（不是立刻報警求助）；單獨傾談應保持適當距離；意見不同則彼此尊重聆聽。'
+      },
+      {
+        id: 'u1_10', unit: 'u1', chapter: '課題 1', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤，請選出錯處並改正：',
+        statement: '青春期男性的臀部會變得渾圓。',
+        isTrue: false,
+        wrongWord: '男性',
+        corrections: ['女性', '兒童', '嬰兒'],
+        correctFix: '女性',
+        explain: '錯誤！青春期「女性」的臀部會變得渾圓，男生則是肩膀變寬、肌肉結實。'
+      },
+      {
+        id: 'u1_11', unit: 'u1', chapter: '課題 3', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤，請選出錯處並改正：',
+        statement: '為了保護自己，我們不應該和陌生人搭訕。',
+        isTrue: true,
+        explain: '正確（✓）！不隨意與陌生人搭訕、不單獨見網友、不隨陌生人回家，都是保護自己的基本做法。'
+      },
+      {
+        id: 'u1_12', unit: 'u1', chapter: '課題 2', type: 'mcq',
+        prompt: '【看圖／情境判斷】以下哪一項「不是」青春期常見的心理特徵？',
+        choices: [
+          '容易對父母的叮嚀感到厭煩',
+          '情緒變化很大、注重自我形象',
+          '開始對異性產生興趣',
+          '總是容易自滿、看不起同學的構思'
+        ],
+        answer: 3,
+        explain: '青春期常見心理特徵包括情緒波動、重視外表、想獨立（對父母叮嚀感厭煩）、對異性有好感；「容易自滿」並不是青春期的必然心理特徵。'
+      },
+      {
+        id: 'u1_13', unit: 'u1', chapter: '課題 2', type: 'mcq',
+        prompt: '【單選題】要養成良好的運動習慣，課本建議每週最少運動多少次、每次最少多少分鐘？',
+        choices: [
+          '每週最少 1 次，每次最少 10 分鐘',
+          '每週最少 3 次，每次最少 20 分鐘',
+          '每週最少 5 次，每次最少 60 分鐘',
+          '每月最少 3 次，每次最少 30 分鐘'
+        ],
+        answer: 1,
+        explain: '課本明確指出良好運動習慣標準為「每週最少運動 3 次，每次最少 20 分鐘」。'
+      },
+      {
+        id: 'u1_14', unit: 'u1', chapter: '課題 3', type: 'mcq',
+        prompt: '【單選題】關於兩性相處與性觀念，以下哪項說法「正確」？',
+        choices: [
+          '有性經驗代表一個人已經長大成熟',
+          '男女相愛就必須發生性行為來證明',
+          '男生不應該喜歡手工或玩偶',
+          '在澳門，與未滿 14 歲未成年人發生性行為屬嚴重罪行'
+        ],
+        answer: 3,
+        explain: '性經驗≠成熟、相愛≠性行為、興趣不分性別；根據澳門《刑法典》第 166 條，侵犯未滿 14 歲未成年人可處 1 至 8 年徒刑。'
+      },
+      {
+        id: 'u1_15', unit: 'u1', chapter: '課題 2', type: 'short',
+        prompt: '【簡答題】青春期的男女生如果沒有保持良好衛生習慣，身體會容易出現哪兩種情況？',
+        keywords: ['體臭', '暗瘡'],
+        minMatch: 2,
+        modelAnswer: '1. 體臭（汗液、油脂與細菌混和產生異味）\n2. 暗瘡（油脂分泌過多阻塞毛孔發炎）',
+        explain: '這是大測簡答高頻必考題：沒注意個人清潔最容易出現「體臭」與「暗瘡」。'
+      },
+      {
+        id: 'u1_16', unit: 'u1', chapter: '課題 1–2（精選擴充）', type: 'wordbank',
+        prompt: '【供詞填充】選出合適的詞語填入空格（有 3 個干擾詞）：',
+        sentence: '1. 長了暗瘡時，切勿用手 [0]，以免傷口發炎惡化。\n2. 胎兒在母體內通過 [1] 獲得氧氣和營養素。\n3. 青春期女性來月經，表示她已具有 [2] 能力。\n4. 青少年渴望得到 [3] 的認同，可多參與健康的 [4] 活動。',
+        answers: ['擠壓', '臍帶', '生育', '朋輩', '群體'],
+        pool: ['擠壓', '臍帶', '生育', '朋輩', '群體', '外膜', '老師', '輸精管'],
+        explain: '切勿用手擠壓暗瘡；胎兒經「臍帶」吸收母體養分與氧氣；來月經代表具備生育能力；多參與健康群體活動有助建立良好朋輩關係。'
+      },
+      {
+        id: 'u1_17', unit: 'u1', chapter: '課題 2（精選擴充）', type: 'match',
+        prompt: '【情境配對題】以下青少年的說話分別反映了哪一種青春期心理變化？',
+        left: [
+          '小明：「這件衣服雖然穿得下，但已經不流行了。」',
+          '小美對媽媽說：「我已經長大了，你不要再管我了！」',
+          '小傑：「雖然我不喜歡打球，但還是跟他們一起去吧！」',
+          '小玲：「近來常常想起小志，不知道他正在做甚麼呢？」'
+        ],
+        right: [
+          '注重自我形象',
+          '對異性產生興趣',
+          '重視朋輩認同',
+          '渴求獨立自主'
+        ],
+        answerMap: [0, 3, 2, 1],
+        explain: '在意衣著流行＝注重自我形象；不想被父母管束＝渴求獨立自主；為了合群而遷就朋友＝重視朋輩認同；常想起異性同學＝對異性產生興趣。'
+      },
+      {
+        id: 'u1_18', unit: 'u1', chapter: '課題 1–2（精選擴充）', type: 'match',
+        prompt: '【連線配對題】把以下生理現象或器官功能與正確名稱配對（右側有 1 個干擾項）：',
+        left: [
+          '因汗液積聚在皮膚上，經細菌分解而產生異味',
+          '精子和卵子結合，成為受精卵的地方',
+          '胎兒在這裏發育，直到成熟後出生',
+          '女性子宮內膜周期性脫落的生理現象'
+        ],
+        right: [
+          '輸卵管',
+          '月經',
+          '輸精管',
+          '子宮',
+          '體臭'
+        ],
+        answerMap: [4, 0, 3, 1],
+        explain: '體臭由汗液經細菌分解所致；輸卵管是受精處；子宮是胎兒發育場所；月經是子宮內膜周期性剝落。'
+      },
+      {
+        id: 'u1_19', unit: 'u1', chapter: '課題 1（精選擴充）', type: 'fill',
+        prompt: '【不供詞填充】填寫青春期生理變化的準確名詞：',
+        items: [
+          { before: '男性在夢遺現象中排出的白色濃稠液體稱為', after: '。', accept: ['精液'] },
+          { before: '精子和卵子在母體內結合後，會成為', after: '。', accept: ['受精卵'] },
+          { before: '女孩子來月經時，應選用合適的', after: '（或衛生棉條）並定時更換。', accept: ['衛生巾', '衞生巾', '衛生棉'] }
+        ],
+        explain: '夢遺排出的是「精液」；精卵結合形成「受精卵」；經期需使用「衛生巾」並保持清潔。'
+      },
+      {
+        id: 'u1_20', unit: 'u1', chapter: '課題 1（精選擴充）', type: 'mcq',
+        prompt: '【單選題】男性哪一個生殖器官負責製造精子並分泌男性荷爾蒙？',
+        choices: ['尿道', '輸精管', '睪丸', '陰囊'],
+        answer: 2,
+        explain: '「睪丸」負責製造精子與分泌男性荷爾蒙；「陰囊」負責保護睪丸及調節溫度。'
+      },
+      {
+        id: 'u1_21', unit: 'u1', chapter: '課題 2（精選擴充）', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤請改正：',
+        statement: '臉上長了暗瘡時，應用手把暗瘡擠破，這樣傷口才會更快癒合。',
+        isTrue: false,
+        wrongWord: '用手把暗瘡擠破，這樣傷口才會更快癒合',
+        corrections: ['切勿用手擠壓，以免細菌感染令傷口惡化', '用熱水不斷燙洗暗瘡', '多吃辛辣油炸食物'],
+        correctFix: '切勿用手擠壓，以免細菌感染令傷口惡化',
+        explain: '錯誤！手上帶有細菌，擠壓暗瘡容易造成發炎感染甚至留下疤痕。'
+      },
+      {
+        id: 'u1_22', unit: 'u1', chapter: '課題 2–3（看圖判斷）', type: 'img_judge',
+        prompt: '【看圖判斷題】以下哪些屬於青春期健康生活與自我保護的正確做法？（每圖選 ✓ 或 ✗）',
+        cards: [
+          {
+            caption: '每週規律運動跑步',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 105" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="105" rx="10" fill="#EEF8F4"/><circle cx="88" cy="24" r="11" fill="#F9DFC7" stroke="#2A3535" stroke-width="2"/><path d="M88,35 L82,62 L62,84 M82,62 L106,80 M86,44 L66,54 M86,44 L108,38" stroke="#2B8A84" stroke-width="4" stroke-linecap="round" fill="none"/><line x1="20" y1="90" x2="160" y2="90" stroke="#8FB886" stroke-width="3"/></svg>`
+          },
+          {
+            caption: '深夜單獨約見陌生網友',
+            ok: false,
+            svg: `<svg viewBox="0 0 180 105" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="105" rx="10" fill="#2F3B4C"/><circle cx="148" cy="22" r="10" fill="#F4D03F"/><circle cx="58" cy="48" r="10" fill="#F9DFC7" stroke="#fff" stroke-width="1.5"/><path d="M46,88 C46,66 70,66 70,88" fill="#5DADE2"/><circle cx="118" cy="44" r="12" fill="#1C2833" stroke="#C84B4B" stroke-width="2"/><text x="118" y="49" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">?</text><path d="M100,88 C100,62 136,62 136,88" fill="#1C2833"/></svg>`
+          },
+          {
+            caption: '均衡飲食、多吃蔬果',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 105" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="105" rx="10" fill="#FFF9EC"/><ellipse cx="90" cy="64" rx="54" ry="26" fill="#fff" stroke="#2A3535" stroke-width="2.2"/><circle cx="70" cy="60" r="12" fill="#E74C3C"/><circle cx="96" cy="54" r="13" fill="#52BE80"/><ellipse cx="114" cy="68" rx="14" ry="8" fill="#F4B942"/></svg>`
+          },
+          {
+            caption: '用手大力擠壓暗瘡',
+            ok: false,
+            svg: `<svg viewBox="0 0 180 105" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="105" rx="10" fill="#FCECEB"/><circle cx="90" cy="54" r="30" fill="#F9DFC7" stroke="#2A3535" stroke-width="2.2"/><circle cx="80" cy="48" r="3" fill="#2A3535"/><circle cx="100" cy="48" r="3" fill="#2A3535"/><circle cx="106" cy="62" r="5" fill="#C84B4B"/><path d="M132,74 L112,64" stroke="#C84B4B" stroke-width="4" stroke-linecap="round"/><text x="138" y="60" font-size="14" font-weight="900" fill="#C84B4B">擠!</text></svg>`
+          }
+        ],
+        explain: '每週規律運動與均衡飲食有助青春期健康發育（✓）；深夜單獨見網友極度危險、用手擠暗瘡易感染留疤（✗）。'
+      },
+      {
+        id: 'u1_23', unit: 'u1', chapter: '課題 1（看圖排序）', type: 'img_order',
+        prompt: '【看圖排序題】按先後順序點擊以下 4 幅圖（1 → 4），排出「人類受孕與胎兒發育」的正確過程：',
+        cards: [
+          {
+            order: 1,
+            caption: '精子游至輸卵管包圍卵子',
+            svg: `<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#FFF7F0"/><circle cx="105" cy="48" r="22" fill="#F7CE76" stroke="#2A3535" stroke-width="2"/><circle cx="52" cy="34" r="4" fill="#2B8A84"/><path d="M48,34 Q36,30 28,36" stroke="#2B8A84" stroke-width="2" fill="none"/><circle cx="48" cy="50" r="4" fill="#2B8A84"/><path d="M44,50 Q32,48 24,52" stroke="#2B8A84" stroke-width="2" fill="none"/><circle cx="54" cy="66" r="4" fill="#2B8A84"/><path d="M50,66 Q38,68 30,64" stroke="#2B8A84" stroke-width="2" fill="none"/></svg>`
+          },
+          {
+            order: 2,
+            caption: '一條精子進入結合為受精卵',
+            svg: `<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#FFF7F0"/><circle cx="90" cy="48" r="24" fill="#F7CE76" stroke="#2A3535" stroke-width="2.2"/><circle cx="90" cy="48" r="10" fill="#E08E45"/><circle cx="72" cy="48" r="4.5" fill="#2B8A84"/><path d="M67,48 Q54,44 44,50" stroke="#2B8A84" stroke-width="2.2" fill="none"/></svg>`
+          },
+          {
+            order: 3,
+            caption: '受精卵移向子宮內膜著床',
+            svg: `<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#FFF3F3"/><path d="M24,78 Q90,56 156,78 L156,92 L24,92 Z" fill="#F2B6B6" stroke="#C84B4B" stroke-width="2"/><circle cx="90" cy="62" r="11" fill="#F7CE76" stroke="#2A3535" stroke-width="2"/><text x="90" y="28" text-anchor="middle" font-size="12" font-weight="800" fill="#C84B4B">↓ 子宮內膜著床</text></svg>`
+          },
+          {
+            order: 4,
+            caption: '胎兒經臍帶吸收營養發育',
+            svg: `<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#FFF3F3"/><ellipse cx="90" cy="48" rx="46" ry="36" fill="#FCE0E0" stroke="#C84B4B" stroke-width="2"/><circle cx="84" cy="36" r="12" fill="#F9DFC7" stroke="#2A3535" stroke-width="1.8"/><path d="M84,48 C72,56 78,72 96,68 C108,64 106,46 94,46" fill="#F9DFC7" stroke="#2A3535" stroke-width="1.8"/><path d="M100,56 Q120,56 130,44" stroke="#C84B4B" stroke-width="3" fill="none"/></svg>`
+          }
+        ],
+        explain: '受孕與發育順序：1. 精子游至輸卵管包圍卵子 → 2. 一條精子進入形成受精卵 → 3. 受精卵在子宮內膜著床 → 4. 胎兒經臍帶吸收母體營養發育約 40 周。'
+      },
+      {
+        id: 'u1_24', unit: 'u1', chapter: '課題 2（看圖判斷）', type: 'img_judge',
+        prompt: '【看圖判斷題（還原大測第四大題！）】以下哪些是青春期常見的心理特徵？（每圖選 ✓ 或 ✗）',
+        cards: [
+          {
+            caption: '情緒變化很大',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#F3F7FB"/><circle cx="56" cy="52" r="22" fill="#FCE8B2" stroke="#2A3535" stroke-width="2"/><path d="M46,58 Q56,68 66,58" stroke="#2A3535" stroke-width="2.2" fill="none"/><circle cx="124" cy="52" r="22" fill="#D6EAF8" stroke="#2A3535" stroke-width="2"/><path d="M114,62 Q124,52 134,62" stroke="#2A3535" stroke-width="2.2" fill="none"/><text x="90" y="56" text-anchor="middle" font-size="16" font-weight="900" fill="#E08E45">⇄</text></svg>`
+          },
+          {
+            caption: '注重自我形象（愛照鏡）',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FDF6EC"/><ellipse cx="116" cy="48" rx="22" ry="30" fill="#D4EEF7" stroke="#2B8A84" stroke-width="3"/><circle cx="62" cy="46" r="16" fill="#F9DFC7" stroke="#2A3535" stroke-width="2"/><circle cx="116" cy="46" r="12" fill="#F9DFC7" stroke="#2A3535" stroke-width="1.5"/></svg>`
+          },
+          {
+            caption: '容易自滿（「我的構思最好」）',
+            ok: false,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FCECEB"/><circle cx="56" cy="60" r="18" fill="#F9DFC7" stroke="#2A3535" stroke-width="2"/><rect x="82" y="16" width="88" height="36" rx="8" fill="#fff" stroke="#C84B4B" stroke-width="2"/><text x="126" y="39" text-anchor="middle" font-size="11" font-weight="800" fill="#C84B4B">我的構思最好!</text></svg>`
+          },
+          {
+            caption: '對異性產生好感與興趣',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FFF3F5"/><circle cx="54" cy="54" r="17" fill="#F9DFC7" stroke="#2A3535" stroke-width="2"/><circle cx="126" cy="54" r="17" fill="#F9DFC7" stroke="#2A3535" stroke-width="2"/><path d="M90,34 C84,24 72,30 78,40 L90,50 L102,40 C108,30 96,24 90,34 Z" fill="#E74C3C"/></svg>`
+          }
+        ],
+        explain: '還原聖瑪大肋納第一段大測第四大題！情緒變化大、注重自我形象、對異性產生興趣均為青春期心理特徵（✓）；「容易自滿」並不是（✗）。'
+      },
+
+      // -------------------- 單元 2：祖國面面觀（17 題） --------------------
+      {
+        id: 'u2_01', unit: 'u2', chapter: '課題 4–6', type: 'wordbank',
+        prompt: '【供詞填充】選取合適的答案填入橫線上（共有 2 個干擾詞）：',
+        sentence: '1. 中國陸上鄰國共 14 個，東面有 [0]；西面有 [1] 等。\n2. 中國的地勢特點為 [2]。\n3. 成都大熊貓繁育研究基地位於中國的 [3] 省。',
+        answers: ['朝鮮', '阿富汗', '西高東低', '四川'],
+        pool: ['阿富汗', '老撾', '南高北低', '西高東低', '四川', '朝鮮'],
+        explain: '還原小測二第一大題！注意「西高東低」要填完整四字，切勿只寫「西高」；成都大熊貓基地在「四川」省。'
+      },
+      {
+        id: 'u2_02', unit: 'u2', chapter: '課題 4–6', type: 'wordbank',
+        prompt: '【供詞填充】完成關於中國位置、海域、民族與地標的句子：',
+        sentence: '1. 中國位於 [0] 東部，東臨 [1]。\n2. 中國沿海海域有 [2]、[3]、東海和南海。\n3. [4] 多聚居於新疆；[5] 多聚居於寧夏。\n4. 日月潭位於 [6]；東方明珠塔位於 [7]。',
+        answers: ['亞洲', '太平洋', '渤海', '黃海', '維吾爾族', '回族', '台灣省', '上海市'],
+        pool: ['台灣省', '黃海', '亞洲', '歐洲', '維吾爾族', '渤海', '上海市', '回族', '太平洋', '大西洋'],
+        explain: '還原大測第六大題！注意四大海域由北至南為渤海、黃海、東海、南海；新疆為維吾爾族、寧夏為回族。'
+      },
+      {
+        id: 'u2_03', unit: 'u2', chapter: '課題 4–5', type: 'fill',
+        prompt: '【不供詞填充】填寫中國版圖與河流核心資料（⚠️ 特別留意數字單位！）：',
+        items: [
+          { before: '中國有', after: '平方公里的陸地面積，是全球第三大國家。', accept: ['960萬', '960万', '九百六十萬'], warnHint: '千萬別漏寫「萬」字！是「960萬」平方公里。' },
+          { before: '中華民族是以', after: '族為主體的 56 個民族的統稱。', accept: ['漢', '汉'] },
+          { before: '澳門位於珠江口', after: '岸，日常食水主要取自珠江支流「西江」。', accept: ['西'] }
+        ],
+        explain: '960 萬平方公里（漏「萬」必扣分！）、以「漢」族為主體、澳門位於珠江口「西」岸（香港在東岸）。'
+      },
+      {
+        id: 'u2_04', unit: 'u2', chapter: '課題 6', type: 'classify',
+        prompt: '【看圖／省區分類題】分辨以下 12 個地方屬於中國行政區域的哪個類別（還原大測第一大題！）：',
+        buckets: ['省', '直轄市', '自治區', '特別行政區'],
+        items: [
+          { text: 'A. 廣東', bucket: 0 },
+          { text: 'B. 西藏', bucket: 2 },
+          { text: 'C. 陝西', bucket: 0 },
+          { text: 'D. 澳門', bucket: 3 },
+          { text: 'E. 上海', bucket: 1 },
+          { text: 'F. 黑龍江', bucket: 0 },
+          { text: 'G. 廣西', bucket: 2 },
+          { text: 'H. 北京', bucket: 1 },
+          { text: 'I. 香港', bucket: 3 },
+          { text: 'J. 四川', bucket: 0 },
+          { text: 'K. 內蒙古', bucket: 2 },
+          { text: 'L. 福建', bucket: 0 }
+        ],
+        explain: '23 省（廣東、陝西、黑龍江、四川、福建等）、4 直轄市（北京、上海、天津、重慶）、5 自治區（西藏、廣西、內蒙古、新疆、寧夏）、2 特別行政區（香港、澳門）。'
+      },
+      {
+        id: 'u2_05', unit: 'u2', chapter: '課題 5', type: 'match',
+        svgKey: 'landforms',
+        prompt: '【看圖配對分類】觀察上方五種自然環境，把描述與正確地形配對起來（還原小測二第四大題！）：',
+        left: [
+          '高度多在 200 米以下，土地平坦，適合耕種、居住',
+          '地勢超過 3500 米高，山坡很陡，高低起伏很大',
+          '被群山包圍、四周高而中間低的地形',
+          '雨水很少，植物非常稀少，氣候非常乾燥'
+        ],
+        right: [
+          'A. 盆地',
+          'B. 山地',
+          'C. 平原',
+          'D. 高原',
+          'E. 沙漠'
+        ],
+        answerMap: [2, 1, 0, 4],
+        explain: '平坦低地＝平原（C）；山坡陡峭起伏大＝山地（B）；四周高中間低＝盆地（A）；乾燥少雨＝沙漠（E）。高原的特徵則是海拔高但頂部較平緩。'
+      },
+      {
+        id: 'u2_06', unit: 'u2', chapter: '課題 4–5', type: 'match',
+        prompt: '【連線配對題】把下列地理之最與對應的河流或省份配對起來：',
+        left: [
+          '中國最長的河流（約 6300 km）',
+          '又稱為中華民族的「母親河」',
+          '中國最北端（漠河以北）',
+          '中國最南端（南沙群島）'
+        ],
+        right: [
+          '黃河',
+          '長江',
+          '海南省',
+          '黑龍江省'
+        ],
+        answerMap: [1, 0, 3, 2],
+        explain: '長江是中國第一長河（世界第三）；黃河被譽為「母親河」；最北端在黑龍江省、最南端在海南省。'
+      },
+      {
+        id: 'u2_07', unit: 'u2', chapter: '課題 6', type: 'match',
+        prompt: '【連線配對題】把紙幣面額與背面印有的著名景點配對起來：',
+        left: [
+          '人民幣 1 元',
+          '人民幣 5 元',
+          '人民幣 50 元',
+          '澳門幣 10 元'
+        ],
+        right: [
+          '山東泰山',
+          '西藏布達拉宮',
+          '杭州西湖（三潭印月）',
+          '澳門媽閣廟'
+        ],
+        answerMap: [2, 0, 1, 3],
+        explain: '人民幣 1 元＝杭州西湖、5 元＝山東泰山、50 元＝西藏布達拉宮；澳門幣 10 元＝媽閣廟、20 元＝澳門國際機場。'
+      },
+      {
+        id: 'u2_08', unit: 'u2', chapter: '課題 4', type: 'tf_correct',
+        prompt: '【是非改錯題（⚠️ 時事重點）】判斷句子是否正確；若錯誤，請選出錯處並改正：',
+        statement: '截至 2026 年，中國為世界第二大人口國。',
+        isTrue: true,
+        explain: '正確（✓）！雖然舊版課本引 2018 年數據寫中國第一，但近年印度人口已超越中國，故 2026 年中國為「世界第二大人口國」（大測實考真題！）。'
+      },
+      {
+        id: 'u2_09', unit: 'u2', chapter: '課題 5', type: 'tf_correct',
+        svgKey: 'china_stairs',
+        prompt: '【是非改錯題】對照上方三級階梯圖，判斷句子是否正確；若錯誤請改正：',
+        statement: '中國的第一級階梯中，有著廣闊的平原，適合耕作。',
+        isTrue: false,
+        wrongWord: '第一',
+        corrections: ['第三', '第二', '第四'],
+        correctFix: '第三',
+        explain: '錯誤！第一級階梯是海拔 4000 米以上的青藏高原；廣闊平原（如華北平原、長江中下游平原）位於「第三」級階梯。'
+      },
+      {
+        id: 'u2_10', unit: 'u2', chapter: '課題 6', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤，請選出錯處並改正：',
+        statement: '黑龍江省的省會在哈爾濱市，簡稱為「哈」。',
+        isTrue: false,
+        wrongWord: '哈',
+        corrections: ['黑', '龍', '江'],
+        correctFix: '黑',
+        explain: '錯誤！黑龍江省的省會是哈爾濱市，但省的簡稱是「黑」（不是「哈」）。'
+      },
+      {
+        id: 'u2_11', unit: 'u2', chapter: '課題 5', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤，請選出錯處並改正：',
+        statement: '中國面積最大的湖泊是鄱陽湖。',
+        isTrue: false,
+        wrongWord: '鄱陽湖',
+        corrections: ['青海湖', '洞庭湖', '太湖'],
+        correctFix: '青海湖',
+        explain: '錯誤！中國最大的湖泊是「青海湖」（鹹水湖）；鄱陽湖則是中國最大的淡水湖。'
+      },
+      {
+        id: 'u2_12', unit: 'u2', chapter: '課題 4', type: 'mcq',
+        prompt: '【單選題（大測加分題同款）】以下哪個中國少數民族的人數最多？',
+        choices: ['漢族', '回族', '壯族', '藏族'],
+        answer: 2,
+        explain: '漢族是主體民族而非少數民族；55 個少數民族中以「壯族」人數最多！'
+      },
+      {
+        id: 'u2_13', unit: 'u2', chapter: '課題 4', type: 'mcq',
+        prompt: '【單選題（大測加分題同款）】以下哪個行政區域內有著「最多不同種類」的少數民族？',
+        choices: ['廣西', '雲南', '寧夏', '西藏'],
+        answer: 1,
+        explain: '「雲南省」有 25 個世居少數民族，是中國少數民族種類最多的省份（廣西則是壯族人口最多的自治區）。'
+      },
+      {
+        id: 'u2_14', unit: 'u2', chapter: '課題 6', type: 'mcq',
+        prompt: '【單選題（動手冊重點）】北回歸線自東向西穿過中國哪四個省區？',
+        choices: [
+          '台灣、福建、廣東、雲南',
+          '台灣、廣東、廣西、雲南',
+          '海南、廣東、廣西、貴州',
+          '浙江、福建、廣東、廣西'
+        ],
+        answer: 1,
+        explain: '北回歸線穿過中國的四個省區是：台灣、廣東、廣西、雲南（記法：台、粵、桂、雲）。'
+      },
+      {
+        id: 'u2_15', unit: 'u2', chapter: '課題 4', type: 'mcq',
+        prompt: '【單選題（動手冊重點）】中國陸上鄰國最多的是哪一個省級行政區？',
+        choices: ['內蒙古自治區', '西藏自治區', '新疆維吾爾自治區', '雲南省'],
+        answer: 2,
+        explain: '新疆維吾爾自治區與 8 個國家接壤，是中國陸上鄰國最多的省級行政區。'
+      },
+      {
+        id: 'u2_16', unit: 'u2', chapter: '課題 4', type: 'short',
+        prompt: '【簡答題】請寫出「兩個」與中國隔海相望的國家：',
+        keywords: ['日本', '韓國', '南韓', '菲律賓', '汶萊', '馬來西亞', '印尼', '印度尼西亞'],
+        minMatch: 2,
+        modelAnswer: '任選兩個：日本、韓國（南韓）、菲律賓、汶萊、馬來西亞、印度尼西亞（印尼）。',
+        explain: '中國有 6 個隔海相望國家：韓、日、菲、汶、馬、印尼（注意不要寫成陸上鄰國如朝鮮、越南）。'
+      },
+      {
+        id: 'u2_17', unit: 'u2', chapter: '課題 6', type: 'short',
+        prompt: '【簡答題】請寫出「北京」或「廣東省」的簡稱、首府／省會，以及一個著名景點：',
+        keywords: ['京', '粵', '廣州', '長城', '故宮', '天壇', '天安門', '鳥巢', '廣州塔', '白雲山'],
+        minMatch: 2,
+        modelAnswer: '例 1：北京市｜簡稱：京｜首都：北京｜景點：長城／故宮／天壇／鳥巢。\n例 2：廣東省｜簡稱：粵｜省會：廣州｜景點：廣州塔／丹霞山。',
+        explain: '大測常考「自選一個行政區寫出全稱、簡稱、省會（首府）及一個景點」，建議熟記北京、廣東、澳門等代表例子！'
+      },
+      {
+        id: 'u2_18', unit: 'u2', chapter: '課題 5（精選擴充）', type: 'wordbank',
+        prompt: '【供詞填充】完成關於中國地勢與地形分佈的句子（有 2 個干擾詞）：',
+        sentence: '中國的地勢分為 [0] 級階梯，整體 [1] 面高、[2] 面低；[3] 和山地主要集中在西部和中部，[4] 和丘陵則主要集中在東部。',
+        answers: ['三', '西', '東', '高原', '平原'],
+        pool: ['三', '四', '西', '東', '南', '高原', '平原'],
+        explain: '中國地勢西高東低呈三級階梯：西部多高原山地，東部多平原丘陵，大江大河因而多向東流入太平洋。'
+      },
+      {
+        id: 'u2_19', unit: 'u2', chapter: '課題 4（精選擴充）', type: 'match',
+        prompt: '【連線配對題】把以下中國少數民族與其獨特的傳統文化特色配對起來：',
+        left: [
+          '蒙古族',
+          '藏族',
+          '傣族',
+          '苗族'
+        ],
+        right: [
+          '住吊腳樓、梯田農耕、蘆笙舞',
+          '住蒙古包、那達慕大會（賽馬）、烤羊肉',
+          '住竹樓、孔雀舞、潑水節',
+          '住碉房、喝酥油茶、藏曆新年'
+        ],
+        answerMap: [1, 3, 2, 0],
+        explain: '認識中華 56 個民族的多元文化：蒙古包（蒙古族）、酥油茶與碉房（藏族）、潑水節與孔雀舞（傣族）、吊腳樓與蘆笙舞（苗族）。'
+      },
+      {
+        id: 'u2_20', unit: 'u2', chapter: '課題 5（精選擴充）', type: 'mcq',
+        prompt: '【單選題】中國南部和東南部地勢平坦、氣候溫暖多雨，最適宜種植哪種主要糧食作物？',
+        choices: ['水稻（南方人以米飯為主食）', '仙人掌', '耐寒旱的小麥（北方主食）', '只適宜畜牧業'],
+        answer: 0,
+        explain: '中國「南稻北麥」：南方溫暖多雨宜種水稻（主食米飯）；北方較乾燥寒冷宜種小麥（主食麵條、餃子）；西北高原宜畜牧業。'
+      },
+      {
+        id: 'u2_21', unit: 'u2', chapter: '課題 5（精選擴充）', type: 'mcq',
+        prompt: '【單選題】在中國高山與高原地區，海拔高度每上升 1000 米，氣溫大約會有甚麼變化？',
+        choices: ['上升約 6 度', '下降約 6 度', '完全沒有變化', '下降約 30 度'],
+        answer: 1,
+        explain: '地勢高度會影響氣候：海拔每上升 1000 米，氣溫約下降 6℃，因此青藏高原終年氣溫較低。'
+      },
+      {
+        id: 'u2_22', unit: 'u2', chapter: '課題 5（精選擴充）', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤請改正：',
+        statement: '中國沿海地區受海洋潮濕氣流影響，因此降雨量比內陸地區少。',
+        isTrue: false,
+        wrongWord: '少',
+        corrections: ['多', '相同', '完全沒有降雨'],
+        correctFix: '多',
+        explain: '錯誤！潮濕氣流由海洋吹向內陸時水分逐漸減少，因此沿海地區降雨量較「多」，內陸較乾燥少雨。'
+      },
+      {
+        id: 'u2_23', unit: 'u2', chapter: '課題 4（精選擴充）', type: 'short',
+        prompt: '【簡答題】隨著城市化發展，我們可以用甚麼方法保育中國少數民族的傳統文化？',
+        keywords: ['尊重', '博物館', '旅遊', '宣傳', '教育', '學習', '保護'],
+        minMatch: 2,
+        modelAnswer: '1. 推廣民族文化旅遊，讓旅客體驗少數民族生活方式；\n2. 設立少數民族博物館保存珍貴藏品；\n3. 尊重、欣賞並學習各民族的傳統文化。',
+        explain: '面對不同民族文化應抱持尊重與欣賞態度，並可透過文化旅遊、博物館及教育加以傳承保育。'
+      },
+      {
+        id: 'u2_24', unit: 'u2', chapter: '課題 6（看圖分類）', type: 'classify',
+        svgKey: 'city_landmarks',
+        prompt: '【看圖分類題（還原小測二第二大題！）】觀察上方 4 幅地標圖，分辨哪些是「直轄市」、哪些是「特別行政區」：',
+        buckets: ['直轄市', '特別行政區'],
+        items: [
+          { text: 'A. 北京', bucket: 0 },
+          { text: 'B. 香港', bucket: 1 },
+          { text: 'C. 上海', bucket: 0 },
+          { text: 'D. 澳門', bucket: 1 }
+        ],
+        explain: '還原小測二原題！北京（天壇）與上海（東方明珠）是直轄市；香港（金紫荊）與澳門（大三巴）是特別行政區。'
+      },
+      {
+        id: 'u2_25', unit: 'u2', chapter: '課題 5（看圖判斷）', type: 'img_judge',
+        prompt: '【看圖判斷題（還原大測第四大題！）】以下哪些是「中國常見的自然環境」？（每圖選 ✓ 或 ✗）',
+        cards: [
+          {
+            caption: '極地（冰原企鵝）',
+            ok: false,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#E3F2FA"/><path d="M12,72 L46,32 L82,72 Z" fill="#fff" stroke="#5DADE2" stroke-width="2"/><ellipse cx="122" cy="64" rx="12" ry="18" fill="#2A3535"/><ellipse cx="122" cy="66" rx="7" ry="12" fill="#fff"/><rect x="0" y="78" width="180" height="22" fill="#AED6F1"/></svg>`
+          },
+          {
+            caption: '盆地（群山環抱）',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#F2F8F5"/><path d="M8,82 Q38,20 72,72 Q90,82 108,72 Q142,20 172,82 L172,94 L8,94 Z" fill="#A6C89B" stroke="#2A3535" stroke-width="2"/></svg>`
+          },
+          {
+            caption: '山地（山峰陡峭）',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#F2F8F5"/><path d="M10,88 L52,20 L86,62 L124,16 L170,88 Z" fill="#8FB886" stroke="#2A3535" stroke-width="2"/></svg>`
+          },
+          {
+            caption: '平原（平坦開闊）',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#F2F8F5"/><rect x="10" y="58" width="160" height="32" fill="#C7DF9B" stroke="#2A3535" stroke-width="2"/><line x1="26" y1="68" x2="154" y2="68" stroke="#5F8D4E" stroke-width="1.8"/><line x1="20" y1="79" x2="160" y2="79" stroke="#5F8D4E" stroke-width="1.8"/></svg>`
+          }
+        ],
+        explain: '還原聖瑪大肋納第一段大測第四大題第 2 題！中國國土沒有極地（✗），但擁有盆地、山地、平原與高原（✓）。'
+      },
+      {
+        id: 'u2_26', unit: 'u2', chapter: '課題 5（地圖填圖）', type: 'diagram',
+        svgKey: 'china_seas',
+        prompt: '【地圖填圖題】觀察中國東部沿海四大海域示意圖（由北至南），為 A–D 選擇正確海域名稱：',
+        options: ['渤海', '黃海', '東海', '南海', '紅海'],
+        labels: [
+          { key: 'A', answer: '渤海' },
+          { key: 'B', answer: '黃海' },
+          { key: 'C', answer: '東海' },
+          { key: 'D', answer: '南海' }
+        ],
+        explain: '記住口訣由北向南：「渤、黃、東、南」！澳門與海南島均瀕臨最南面的「南海」（D）。'
+      },
+
+      // -------------------- 單元 3：生物的繁殖（二）（14 題） --------------------
+      {
+        id: 'u3_01', unit: 'u3', chapter: '課題 7–8', type: 'wordbank',
+        prompt: '【供詞填充】完成關於動物骨骼與繁殖方式的句子（有 2 個干擾詞）：',
+        sentence: '1. 脊椎動物體內有 [0]，無脊椎動物多靠 [1] 支撐身體。\n2. 胎生動物產仔數量較少，但幼體 [2] 較高；卵生動物則相反。\n3. 蝴蝶和青蛙在成長過程中形態會劇烈改變，稱為 [3] 發育。',
+        answers: ['內骨骼', '外骨骼', '存活率', '變態'],
+        pool: ['內骨骼', '外骨骼', '存活率', '生長速度', '變態', '直接'],
+        explain: '脊椎動物具內骨骼、無脊椎動物（如節肢動物）具外骨骼；胎生幼體在母體內受保護故存活率高；蝴蝶與青蛙屬變態發育。'
+      },
+      {
+        id: 'u3_02', unit: 'u3', chapter: '課題 7–8', type: 'fill',
+        prompt: '【不供詞填充】填寫動物分類與兩棲類呼吸的關鍵詞：',
+        items: [
+          { before: '昆蟲身體分頭、胸、腹三部分，有 1 對觸角和', after: '對足（共 6 隻腳）。', accept: ['3', '三'] },
+          { before: '兩棲類幼體生活在水中用', after: '呼吸，成體用肺和濕潤的皮膚呼吸。', accept: ['鰓', '鳃'] },
+          { before: '蝴蝶的完全變態四階段：卵 → 幼蟲 →', after: '→ 成蟲。', accept: ['蛹'] }
+        ],
+        explain: '昆蟲有 3 對足（6 隻腳）；兩棲類幼體用「鰓」呼吸；蝴蝶發育為卵 → 幼蟲 →「蛹」→ 成蟲。'
+      },
+      {
+        id: 'u3_03', unit: 'u3', chapter: '課題 7', type: 'classify',
+        prompt: '【分類題（高頻陷阱！）】把下列動物歸入正確類別，特別留心蝙蝠、企鵝與海馬！',
+        buckets: ['魚類', '哺乳類', '鳥類', '爬行類'],
+        items: [
+          { text: '蝙蝠', bucket: 1 },
+          { text: '企鵝', bucket: 2 },
+          { text: '海馬', bucket: 0 },
+          { text: '鱷魚', bucket: 3 },
+          { text: '鯨鯊', bucket: 0 },
+          { text: '海龜', bucket: 3 },
+          { text: '乳牛', bucket: 1 },
+          { text: '金剛鸚鵡', bucket: 2 }
+        ],
+        explain: '動手冊必考陷阱！蝙蝠會飛但屬「哺乳類」（胎生哺乳）；企鵝不會飛但有羽毛屬「鳥類」；海馬與鯨鯊用鰓呼吸屬「魚類」；海龜與鱷魚屬「爬行類」。'
+      },
+      {
+        id: 'u3_04', unit: 'u3', chapter: '課題 8', type: 'classify',
+        prompt: '【分類題】分辨以下動物屬於「胎生」還是「卵生」：',
+        buckets: ['胎生動物', '卵生動物'],
+        items: [
+          { text: '海豚', bucket: 0 },
+          { text: '青蛙', bucket: 1 },
+          { text: '蝙蝠', bucket: 0 },
+          { text: '鴨子', bucket: 1 },
+          { text: '蝴蝶', bucket: 1 },
+          { text: '獅子', bucket: 0 }
+        ],
+        explain: '哺乳類（海豚、蝙蝠、獅子）為胎生；兩棲類（青蛙）、鳥類（鴨子）、昆蟲（蝴蝶）為卵生。'
+      },
+      {
+        id: 'u3_05', unit: 'u3', chapter: '課題 8', type: 'match',
+        prompt: '【連線配對題】把各種動物與牠們代表性的「求偶行為」配對起來：',
+        left: [
+          '雄孔雀',
+          '雄青蛙',
+          '蝴蝶',
+          '羚羊',
+          '獅子'
+        ],
+        right: [
+          '發出低沉吼叫吸引異性',
+          '鼓動鳴囊發出叫聲',
+          '展開亮麗尾羽展示體色',
+          '在空中翩翩起舞',
+          '互相打鬥爭奪配偶'
+        ],
+        answerMap: [2, 1, 3, 4, 0],
+        explain: '孔雀展示體色、雄蛙鳴囊發聲、蝴蝶跳舞、羚羊打鬥、獅子吼叫，都是課本課題 8 的經典求偶例子。'
+      },
+      {
+        id: 'u3_06', unit: 'u3', chapter: '課題 7', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤請改正：',
+        statement: '蜘蛛有 3 對足，因此屬於昆蟲類。',
+        isTrue: false,
+        wrongWord: '3 對足，因此屬於昆蟲類',
+        corrections: ['4 對足（8 隻腳），不屬於昆蟲類', '2 對足，屬於兩棲類', '5 對足，屬於魚類'],
+        correctFix: '4 對足（8 隻腳），不屬於昆蟲類',
+        explain: '動手冊必考題！昆蟲只有 3 對足（6 隻腳）且分頭胸腹；蜘蛛有 4 對足（8 隻腳），不屬於昆蟲！'
+      },
+      {
+        id: 'u3_07', unit: 'u3', chapter: '課題 8', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤請改正：',
+        statement: '青蛙變態發育時，蝌蚪會先長出前肢，再長出後肢，最後尾巴消失。',
+        isTrue: false,
+        wrongWord: '先長出前肢，再長出後肢',
+        corrections: ['先長出後肢，再長出前肢', '同時長出四肢', '不會長出四肢'],
+        correctFix: '先長出後肢，再長出前肢',
+        explain: '錯誤！青蛙的成長順序是：卵 → 蝌蚪 → 先長出「後肢」→ 再長出「前肢」→ 尾巴萎縮成蛙。'
+      },
+      {
+        id: 'u3_08', unit: 'u3', chapter: '課題 8', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤請改正：',
+        statement: '在超級市場買回來的雞蛋，只要保溫就一定能孵出小雞。',
+        isTrue: false,
+        wrongWord: '一定能孵出小雞',
+        corrections: ['多為非受精卵，無法孵出小雞', '必須放在雪櫃才能孵出', '會孵出鴨子'],
+        correctFix: '多為非受精卵，無法孵出小雞',
+        explain: '錯誤！動手冊課題 8 重點：市場買的雞蛋大多是未經公雞交配的「非受精卵」，無法孵出小雞（可用照燈法觀察是否受精）。'
+      },
+      {
+        id: 'u3_09', unit: 'u3', chapter: '課題 7', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤請改正：',
+        statement: '爬行類和兩棲類都屬於變溫動物，體溫會隨環境變化。',
+        isTrue: true,
+        explain: '正確（✓）！爬行類（如蜥蜴、海龜）和兩棲類（如青蛙、蠑螈）都是變溫動物。'
+      },
+      {
+        id: 'u3_10', unit: 'u3', chapter: '課題 7', type: 'mcq',
+        prompt: '【單選題】以下哪一項特徵能正確區分「爬行類」與「兩棲類」？',
+        choices: [
+          '爬行類用鰓呼吸，兩棲類用肺呼吸',
+          '爬行類體表有乾燥堅硬的鱗片，兩棲類皮膚濕潤無鱗片',
+          '爬行類都是胎生，兩棲類都是卵生',
+          '爬行類有內骨骼，兩棲類沒有骨骼'
+        ],
+        answer: 1,
+        explain: '爬行類體表覆蓋乾燥堅硬的鱗片（或甲）、完全用肺呼吸；兩棲類皮膚濕潤裸露無鱗片，幼體用鰓、成體用肺及皮膚輔助呼吸。'
+      },
+      {
+        id: 'u3_11', unit: 'u3', chapter: '課題 7', type: 'mcq',
+        prompt: '【單選題】以下哪一組動物「全部」屬於無脊椎動物？',
+        choices: [
+          '蜜蜂、螳螂、蚊子',
+          '青蛙、蠑螈、蜥蜴',
+          '海馬、小丑魚、鯨鯊',
+          '蝙蝠、老鼠、企鵝'
+        ],
+        answer: 0,
+        explain: '蜜蜂、螳螂、蚊子皆屬昆蟲（節肢動物），沒有脊椎；其餘選項分別為兩棲／爬行、魚類、哺乳／鳥類，均為脊椎動物。'
+      },
+      {
+        id: 'u3_12', unit: 'u3', chapter: '課題 8', type: 'mcq',
+        prompt: '【單選題（動手冊延伸）】以下哪種動物屬於「卵胎生」（受精卵留在母體內孵化後才產出）？',
+        choices: ['大白鯊／腹蛇', '青蛙／蠑螈', '金剛鸚鵡／鴨子', '乳牛／大熊貓'],
+        answer: 0,
+        explain: '動手冊課題 8 延伸知識：部分鯊魚與腹蛇屬「卵胎生」；大西洋扁貝與藤壺則屬「雌雄同體」。'
+      },
+      {
+        id: 'u3_13', unit: 'u3', chapter: '課題 8', type: 'mcq',
+        prompt: '【單選題】人類胎兒在母體內正常發育約需多久才會出生？',
+        choices: ['約 3 個月', '約 6 個月', '約 10 個月（40 周）', '約 18 個月'],
+        answer: 2,
+        explain: '俗稱「十月懷胎」，胎兒在母體子宮內發育約 40 周（約 10 個月）後分娩出生。'
+      },
+      {
+        id: 'u3_14', unit: 'u3', chapter: '課題 8', type: 'short',
+        prompt: '【簡答題（動手冊原題）】如果動物不能繁殖，會帶來甚麼嚴重後果？',
+        keywords: ['絕種', '滅絕', '食物鏈', '生態'],
+        minMatch: 2,
+        modelAnswer: '該種動物會逐漸絕種（滅絕），並進一步破壞食物鏈與整個生態系統的平衡。',
+        explain: '作答要包含兩層影響：① 該物種「絕種／滅絕」；② 破壞「食物鏈」與「生態系統」平衡。'
+      },
+      {
+        id: 'u3_15', unit: 'u3', chapter: '課題 8（精選擴充）', type: 'wordbank',
+        prompt: '【供詞填充】完成關於動物生命週期與繁殖的句子（有 2 個干擾詞）：',
+        sentence: '1. 所有動物都會經歷 [0]、成長、年老和 [1] 的階段。\n2. 動物通過 [2] 後代，讓物種得以延續。\n3. 卵生動物的胚胎吸收 [3] 內的營養，經 [4] 後破殼而出。',
+        answers: ['出生', '死亡', '繁殖', '卵', '孵化'],
+        pool: ['出生', '發芽', '死亡', '繁殖', '卵', '孵化', '母乳'],
+        explain: '「發芽」是植物階段而非動物階段；卵生動物胚胎吸收「卵」內營養，經「孵化」破卵而出。'
+      },
+      {
+        id: 'u3_16', unit: 'u3', chapter: '課題 8（精選擴充）', type: 'classify',
+        prompt: '【分類題（進階變態發育！）】分辨以下昆蟲在成長過程中「會結蛹」還是「不會結蛹」：',
+        buckets: ['會結蛹（完全變態）', '不會結蛹（不完全變態）'],
+        items: [
+          { text: '蝴蝶', bucket: 0 },
+          { text: '甲蟲', bucket: 0 },
+          { text: '蒼蠅', bucket: 0 },
+          { text: '蛾', bucket: 0 },
+          { text: '蜻蜓', bucket: 1 },
+          { text: '蟑螂', bucket: 1 }
+        ],
+        explain: '蝴蝶、蛾、甲蟲、蒼蠅（幼蟲叫蛆）屬於完全變態，都會結蛹；蜻蜓和蟑螂不會結蛹，幼蟲蛻皮直接長成成蟲！'
+      },
+      {
+        id: 'u3_17', unit: 'u3', chapter: '課題 8（精選擴充）', type: 'classify',
+        prompt: '【分類題】以下哪些動物在成長時身體「形態會有明顯改變」，哪些「沒有明顯改變」？',
+        buckets: ['形態有明顯改變', '形態沒有明顯改變'],
+        items: [
+          { text: '蝴蝶', bucket: 0 },
+          { text: '斑馬', bucket: 1 },
+          { text: '蜜蜂', bucket: 0 },
+          { text: '鹿', bucket: 1 },
+          { text: '青蛙', bucket: 0 },
+          { text: '蚊子', bucket: 0 },
+          { text: '大熊貓', bucket: 1 }
+        ],
+        explain: '蝴蝶、蜜蜂、蚊子（昆蟲）及青蛙（兩棲類）成長時形態巨變；斑馬、鹿、大熊貓（哺乳類）主要是體型變大，形態變化不大。'
+      },
+      {
+        id: 'u3_18', unit: 'u3', chapter: '課題 8（精選擴充）', type: 'match',
+        prompt: '【連線配對題】把以下動物與牠們的繁殖特色配對起來：',
+        left: [
+          '大象',
+          '青蛙',
+          '海馬',
+          '蛾'
+        ],
+        right: [
+          '由雄性育兒囊負責生育',
+          '胎兒在母體內發育，吃母乳長大',
+          '受精卵孵出蝌蚪，先長後腳再長前腳',
+          '幼蟲在變成成蟲前會先結成蛹'
+        ],
+        answerMap: [1, 2, 0, 3],
+        explain: '海馬是自然界少見由「雄性」負責生育的卵生魚類；大象為胎生哺乳類；青蛙孵出蝌蚪；蛾會先結蛹。'
+      },
+      {
+        id: 'u3_19', unit: 'u3', chapter: '課題 8（精選擴充）', type: 'mcq',
+        prompt: '【單選題】觀察雞的受精卵內部構造，「蛋殼」和「蛋黃」分別有甚麼主要功用？',
+        choices: [
+          '蛋殼提供營養、蛋黃保護受精卵',
+          '蛋殼保護受精卵、蛋黃提供營養給胚胎成長',
+          '兩者都只用來提供熱力',
+          '蛋黃是用來呼吸空氣的'
+        ],
+        answer: 1,
+        explain: '堅硬的「蛋殼」負責保護內部的受精卵；「蛋黃」儲存豐富養分供胚胎成長所需。'
+      },
+      {
+        id: 'u3_20', unit: 'u3', chapter: '課題 8（精選擴充）', type: 'mcq',
+        prompt: '【單選題（拓展閱讀）】關於袋鼠（有袋目動物）的繁殖方式，以下哪項描述「正確」？',
+        choices: [
+          '袋鼠是卵生動物，把蛋放在育兒袋內孵化',
+          '袋鼠是胎生動物，但沒有完整胎盤，幼兒出生後需爬進育兒袋吸食乳汁成長',
+          '剛出生的小袋鼠眼睛已張開且四肢有力',
+          '袋鼠由雄性負責育兒袋哺乳'
+        ],
+        answer: 1,
+        explain: '袋鼠屬原始胎生哺乳類，因無完整胎盤故懷孕期很短（約 30 天），弱小早產幼兒會爬進媽媽育兒袋內吸食乳汁長大！'
+      },
+      {
+        id: 'u3_21', unit: 'u3', chapter: '課題 8（看圖排序）', type: 'img_order',
+        prompt: '【看圖排序題】按成長順序點擊以下 4 幅圖（1 → 4），排出「青蛙變態發育」的正確過程：',
+        cards: [
+          {
+            order: 1,
+            caption: '水中的受精卵團',
+            svg: `<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#E8F6F8"/><circle cx="74" cy="42" r="12" fill="#fff" stroke="#5DADE2" stroke-width="1.8"/><circle cx="74" cy="42" r="4" fill="#2A3535"/><circle cx="98" cy="38" r="12" fill="#fff" stroke="#5DADE2" stroke-width="1.8"/><circle cx="98" cy="38" r="4" fill="#2A3535"/><circle cx="86" cy="58" r="12" fill="#fff" stroke="#5DADE2" stroke-width="1.8"/><circle cx="86" cy="58" r="4" fill="#2A3535"/><circle cx="110" cy="56" r="12" fill="#fff" stroke="#5DADE2" stroke-width="1.8"/><circle cx="110" cy="56" r="4" fill="#2A3535"/></svg>`
+          },
+          {
+            order: 2,
+            caption: '剛孵化的無腳蝌蚪',
+            svg: `<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#E8F6F8"/><ellipse cx="68" cy="48" rx="20" ry="13" fill="#4E6E58" stroke="#2A3535" stroke-width="2"/><path d="M88,48 Q116,38 144,48 Q116,58 88,48 Z" fill="#6F9A7B" stroke="#2A3535" stroke-width="1.8"/><circle cx="58" cy="44" r="3" fill="#fff"/></svg>`
+          },
+          {
+            order: 3,
+            caption: '先長出後腳的蝌蚪',
+            svg: `<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#E8F6F8"/><ellipse cx="70" cy="46" rx="22" ry="14" fill="#52946B" stroke="#2A3535" stroke-width="2"/><path d="M92,46 Q120,40 146,46 Q120,54 92,46 Z" fill="#73B58B" stroke="#2A3535" stroke-width="1.8"/><path d="M84,58 L94,74 L104,74" stroke="#2A3535" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="58" cy="42" r="3" fill="#fff"/></svg>`
+          },
+          {
+            order: 4,
+            caption: '尾巴消失變成成蛙',
+            svg: `<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#EEF8F0"/><ellipse cx="90" cy="54" rx="28" ry="20" fill="#58B368" stroke="#2A3535" stroke-width="2"/><circle cx="76" cy="34" r="7" fill="#58B368" stroke="#2A3535" stroke-width="1.8"/><circle cx="104" cy="34" r="7" fill="#58B368" stroke="#2A3535" stroke-width="1.8"/><circle cx="76" cy="34" r="3" fill="#2A3535"/><circle cx="104" cy="34" r="3" fill="#2A3535"/><path d="M64,62 L48,76 L62,78 M116,62 L132,76 L118,78" stroke="#2A3535" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`
+          }
+        ],
+        explain: '青蛙變態發育順序：1. 卵 → 2. 無腳蝌蚪 → 3. 先長出後腳（再長前腳）→ 4. 尾巴消失變成成蛙。'
+      },
+      {
+        id: 'u3_22', unit: 'u3', chapter: '課題 8（看圖排序）', type: 'img_order',
+        prompt: '【看圖排序題】按成長順序點擊以下 4 幅圖（1 → 4），排出「蝴蝶完全變態」的正確過程：',
+        cards: [
+          {
+            order: 1,
+            caption: '葉片上的蝴蝶卵',
+            svg: `<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#F2F8EE"/><path d="M26,64 Q90,14 154,54 Q96,88 26,64 Z" fill="#82C07A" stroke="#2A3535" stroke-width="2"/><circle cx="76" cy="48" r="5" fill="#FFF1A8" stroke="#B87314" stroke-width="1.6"/><circle cx="94" cy="52" r="5" fill="#FFF1A8" stroke="#B87314" stroke-width="1.6"/><circle cx="110" cy="46" r="5" fill="#FFF1A8" stroke="#B87314" stroke-width="1.6"/></svg>`
+          },
+          {
+            order: 2,
+            caption: '吃葉子長大的幼蟲',
+            svg: `<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#F2F8EE"/><circle cx="52" cy="52" r="11" fill="#77B962" stroke="#2A3535" stroke-width="2"/><circle cx="70" cy="50" r="11" fill="#8CD175" stroke="#2A3535" stroke-width="2"/><circle cx="88" cy="52" r="11" fill="#77B962" stroke="#2A3535" stroke-width="2"/><circle cx="106" cy="50" r="11" fill="#8CD175" stroke="#2A3535" stroke-width="2"/><circle cx="124" cy="52" r="12" fill="#5E9E4A" stroke="#2A3535" stroke-width="2"/><circle cx="129" cy="49" r="2.5" fill="#2A3535"/></svg>`
+          },
+          {
+            order: 3,
+            caption: '掛在樹枝上的蛹',
+            svg: `<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#FAF5EA"/><line x1="20" y1="22" x2="160" y2="30" stroke="#7E5B3A" stroke-width="5" stroke-linecap="round"/><path d="M90,26 C74,40 74,72 90,82 C106,72 106,40 90,26 Z" fill="#C9A26B" stroke="#2A3535" stroke-width="2"/><line x1="80" y1="48" x2="100" y2="48" stroke="#7E5B3A" stroke-width="1.6"/><line x1="80" y1="60" x2="100" y2="60" stroke="#7E5B3A" stroke-width="1.6"/></svg>`
+          },
+          {
+            order: 4,
+            caption: '羽化展翅的成蟲蝴蝶',
+            svg: `<svg viewBox="0 0 180 96" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="96" rx="10" fill="#FFF9F0"/><ellipse cx="64" cy="40" rx="26" ry="18" fill="#F2A93B" stroke="#2A3535" stroke-width="2"/><ellipse cx="116" cy="40" rx="26" ry="18" fill="#F2A93B" stroke="#2A3535" stroke-width="2"/><ellipse cx="70" cy="64" rx="18" ry="14" fill="#E08E45" stroke="#2A3535" stroke-width="2"/><ellipse cx="110" cy="64" rx="18" ry="14" fill="#E08E45" stroke="#2A3535" stroke-width="2"/><rect x="86" y="28" width="8" height="44" rx="4" fill="#2A3535"/></svg>`
+          }
+        ],
+        explain: '蝴蝶完全變態四階段：1. 卵 → 2. 幼蟲（毛毛蟲）→ 3. 蛹 → 4. 成蟲（蝴蝶）。'
+      },
+
+      // -------------------- 單元 4：地球秘密（14 題） --------------------
+      {
+        id: 'u4_01', unit: 'u4', chapter: '課題 9–10', type: 'wordbank',
+        prompt: '【供詞填充】填入關於地球表面與板塊構造的正確詞語（有 2 個干擾詞）：',
+        sentence: '1. 地球表面約 [0] 是海洋，[1] 是陸地。\n2. 地殼加上地幔頂部合稱為 [2]。\n3. 全球劃分為六大板塊，澳門位於 [3] 板塊。',
+        answers: ['71%', '29%', '岩石圈', '歐亞'],
+        pool: ['71%', '29%', '50%', '岩石圈', '軟流層', '歐亞'],
+        explain: '海洋 71%、陸地 29%（俗稱七分海洋三分陸地）；地殼＋地幔頂部＝岩石圈；澳門位於歐亞板塊。'
+      },
+      {
+        id: 'u4_02', unit: 'u4', chapter: '課題 9–11', type: 'fill',
+        prompt: '【不供詞填充】填寫澳門地形與世界自然奇觀的關鍵資料：',
+        items: [
+          { before: '澳門地勢南高北低，山高不足', after: '米，在地形上屬於「丘陵」。', accept: ['200', '二百'] },
+          { before: '中國的柴達木盆地礦產資源極為豐富，被譽為', after: '。', accept: ['聚寶盆', '聚宝盆'] }
+        ],
+        explain: '動手冊課題 9 重點：澳門的山最高也不足 200 米（疊石塘山約 170.6 米），故嚴格來說屬丘陵；柴達木盆地有「聚寶盆」之稱。'
+      },
+      {
+        id: 'u4_03', unit: 'u4', chapter: '課題 10', type: 'diagram',
+        svgKey: 'earth_layers',
+        prompt: '【填圖題】地球內部可類比為一顆溫泉蛋，請為 A–D 選擇正確的圈層名稱：',
+        options: ['地殼', '地幔', '外核（地核）', '內核（地核）', '大氣層'],
+        labels: [
+          { key: 'A', answer: '地殼' },
+          { key: 'B', answer: '地幔' },
+          { key: 'C', answer: '外核（地核）' },
+          { key: 'D', answer: '內核（地核）' }
+        ],
+        explain: '由外到內：A 地殼（最薄固態，像蛋殼）→ B 地幔（固態，上部軟流層為岩漿來源，像蛋白）→ C 外核（液態）→ D 內核（固態中心，合稱地核，像蛋黃）。'
+      },
+      {
+        id: 'u4_04', unit: 'u4', chapter: '課題 11', type: 'diagram',
+        svgKey: 'volcano',
+        prompt: '【填圖題】觀察火山剖面構造圖，為字母 A–D 選擇正確的構造名稱：',
+        options: ['火山口', '火山通道', '主錐', '寄生錐', '斷層'],
+        labels: [
+          { key: 'A', answer: '火山口' },
+          { key: 'B', answer: '火山通道' },
+          { key: 'C', answer: '主錐' },
+          { key: 'D', answer: '寄生錐' }
+        ],
+        explain: '火山由頂部的「火山口」（A）、中間輸送岩漿的「火山通道」（B）、主要山體「主錐」（C）及側面小分支「寄生錐」（D）組成。'
+      },
+      {
+        id: 'u4_05', unit: 'u4', chapter: '課題 11', type: 'classify',
+        prompt: '【分類題】把以下著名火山與板塊運動地貌分門別類：',
+        buckets: ['死火山', '休眠火山', '活火山'],
+        items: [
+          { text: '阿空加瓜山（南美洲）', bucket: 0 },
+          { text: '富士山（日本）', bucket: 1 },
+          { text: '維蘇威火山（義大利）', bucket: 2 }
+        ],
+        explain: '課本課題 11 三大代表：死火山＝阿空加瓜山（6959m）；休眠火山＝日本富士山；活火山＝曾掩埋龐貝古城的維蘇威火山。'
+      },
+      {
+        id: 'u4_06', unit: 'u4', chapter: '課題 11', type: 'classify',
+        prompt: '【分類題】把以下著名地貌歸類至對應的「板塊運動方式」：',
+        buckets: ['板塊張裂', '板塊碰撞', '板塊錯動'],
+        items: [
+          { text: '東非大裂谷', bucket: 0 },
+          { text: '喜馬拉雅山脈', bucket: 1 },
+          { text: '日本群島', bucket: 1 },
+          { text: '聖安德烈斯斷層', bucket: 2 }
+        ],
+        explain: '東非大裂谷由板塊張裂形成；喜馬拉雅山脈與日本群島由板塊碰撞擠壓形成；聖安德烈斯斷層由板塊水平錯動形成。'
+      },
+      {
+        id: 'u4_07', unit: 'u4', chapter: '課題 9', type: 'match',
+        prompt: '【連線配對題】把世界著名地標與其所屬的陸地地形配對起來：',
+        left: [
+          '亞馬遜平原',
+          '青藏高原',
+          '珠穆朗瑪峰',
+          '哈薩克丘陵'
+        ],
+        right: [
+          '世界最高峰（山地）',
+          '世界最大平原',
+          '世界最大丘陵',
+          '世界最高高原（「世界屋脊」）'
+        ],
+        answerMap: [1, 3, 0, 2],
+        explain: '亞馬遜平原（最大平原）、青藏高原（最高高原）、珠穆朗瑪峰（最高峰／山地）、哈薩克丘陵（最大丘陵）。'
+      },
+      {
+        id: 'u4_08', unit: 'u4', chapter: '課題 10', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤請改正：',
+        statement: '地核位於地球最中心，外核和內核全部都是固態的。',
+        isTrue: false,
+        wrongWord: '外核和內核全部都是固態的',
+        corrections: ['外核是液態，內核是固態', '外核是固態，內核是液態', '全部都是氣態'],
+        correctFix: '外核是液態，內核是固態',
+        explain: '錯誤！地核分為「液態外核」與「固態內核」，並不是全部都為固態。'
+      },
+      {
+        id: 'u4_09', unit: 'u4', chapter: '課題 11', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤請改正：',
+        statement: '室內發生地震時，應立刻乘搭升降機迅速逃到地面。',
+        isTrue: false,
+        wrongWord: '乘搭升降機迅速逃到地面',
+        corrections: ['先躲在堅固桌子下護頭，震動後走樓梯撤離', '站在玻璃窗旁觀望', '跳窗逃生'],
+        correctFix: '先躲在堅固桌子下護頭，震動後走樓梯撤離',
+        explain: '錯誤！地震可能造成停電或電梯故障受困，絕不可乘搭升降機！應先躲在堅固桌子下保護頭部，震動停止後使用樓梯撤離至空曠處。'
+      },
+      {
+        id: 'u4_10', unit: 'u4', chapter: '課題 10', type: 'tf_correct',
+        prompt: '【是非改錯題】判斷句子是否正確；若錯誤請改正：',
+        statement: '全球的地震帶和火山大多分佈在板塊與板塊的交界地帶。',
+        isTrue: true,
+        explain: '正確（✓）！板塊交界處地殼運動活躍（例如環太平洋火山地震帶），因此火山和地震特別集中。'
+      },
+      {
+        id: 'u4_11', unit: 'u4', chapter: '課題 11', type: 'mcq',
+        prompt: '【單選題】以下哪一項「不是」引發海嘯的四大主要成因之一？',
+        choices: ['海底地震', '海底火山爆發', '海底山崩／滑坡或隕石撞擊', '普通季節性微風'],
+        answer: 3,
+        explain: '海嘯四大成因為：海底地震（最常見，如 2004 年印度洋海嘯）、海底火山爆發、山崩／滑坡、隕石撞擊海洋。'
+      },
+      {
+        id: 'u4_12', unit: 'u4', chapter: '課題 11', type: 'mcq',
+        prompt: '【單選題】課本中模擬「火山爆發」的趣味實驗，使用了哪組安全家庭材料產生氣體泡沫？',
+        choices: [
+          '小蘇打粉 ＋ 白醋 ＋ 洗潔精',
+          '食鹽 ＋ 清水 ＋ 沙子',
+          '麵粉 ＋ 冰塊 ＋ 牛奶',
+          '砂糖 ＋ 食用油 ＋ 醬油'
+        ],
+        answer: 0,
+        explain: '小蘇打粉（碳酸氫鈉）遇白醋（酸）會產生大量二氧化碳氣體，加上洗潔精便形成逼真的火山泡沫噴發！'
+      },
+      {
+        id: 'u4_13', unit: 'u4', chapter: '課題 9', type: 'mcq',
+        prompt: '【單選題】澳門著名自然奇石景觀「龍爪角、黃金海岸駱駝石、竹灣」位於哪個區域？',
+        choices: ['澳門半島北區', '氹仔中心區', '路環南岸', '港珠澳大橋人工島'],
+        answer: 2,
+        explain: '路環南岸石景路線包括：龍爪角 → 黃金海岸（駱駝石）→ 竹灣 → 蘆兜灣 → 鄉村馬路 → 譚公廟前地。'
+      },
+      {
+        id: 'u4_14', unit: 'u4', chapter: '課題 9', type: 'short',
+        prompt: '【簡答題（動手冊原題）】面對有人在路環石景塗鴉的行為，我們可以用哪些方式保育自然地質景觀？',
+        keywords: ['反對', '塗鴉', '立法', '規管', '教育', '宣傳', '愛護'],
+        minMatch: 2,
+        modelAnswer: '1. 堅決反對在自然景點塗鴉或破壞岩石；\n2. 透過政府立法規管與巡查；\n3. 加強公眾與學校的環保保育教育宣傳。',
+        explain: '動手冊課題 9 參考答案重點：反對景點塗鴉、政府「立法規管」、加強「教育」宣傳。'
+      },
+      {
+        id: 'u4_15', unit: 'u4', chapter: '課題 10–11（精選擴充）', type: 'wordbank',
+        prompt: '【供詞填充】填入關於地球構造與海嘯應變的正確詞語（有 2 個干擾詞）：',
+        sentence: '1. 我們生活在地球最外層由岩石組成的 [0] 上。\n2. 地幔內溫度極高且會流動的 [1]，帶動大大小小的 [2] 移動。\n3. 當政府發出 [3] 警告時，我們應遠離岸邊，儘快往 [4] 暫避。',
+        answers: ['地殼', '岩漿', '板塊', '海嘯', '高地'],
+        pool: ['地殼', '地核', '岩漿', '板塊', '海嘯', '高地', '地下室'],
+        explain: '我們在「地殼」生活；地幔「岩漿」流動帶動「板塊」移動；遇「海嘯」絕不可留在海邊或地下室，應立刻往「高地」撤離！'
+      },
+      {
+        id: 'u4_16', unit: 'u4', chapter: '課題 11（精選擴充）', type: 'classify',
+        prompt: '【分類題】分辨以下措施分別屬於「地震前」、「地震時」還是「地震後」的適當做法：',
+        buckets: ['地震前（防災準備）', '地震時（緊急避險）', '地震後（災後救助）'],
+        items: [
+          { text: '利用地震儀監測地殼震動', bucket: 0 },
+          { text: '躲在堅固的桌子底下護頭', bucket: 1 },
+          { text: '呼籲人們捐款或捐助食水糧食', bucket: 2 },
+          { text: '定期進行防震演習', bucket: 0 },
+          { text: '遠離建築物跑到室外空曠處', bucket: 1 },
+          { text: '加強建築物的抗震能力', bucket: 0 },
+          { text: '替傷者治療並搭建臨時房屋', bucket: 2 }
+        ],
+        explain: '地震前重「監測、演習、抗震建築」；地震時重「躲堅固桌下、到空曠處、勿用電梯」；地震後重「醫療救助、糧水物資、臨時安置」。'
+      },
+      {
+        id: 'u4_17', unit: 'u4', chapter: '課題 11（精選擴充）', type: 'classify',
+        prompt: '【分類題】把以下自然災害對環境與人類造成的影響正確歸類：',
+        buckets: ['地震造成的影響', '火山爆發造成的影響'],
+        items: [
+          { text: '房屋倒塌與道路斷裂', bucket: 0 },
+          { text: '火山灰覆蓋房屋和農田', bucket: 1 },
+          { text: '噴出的有毒氣體危害呼吸', bucket: 1 },
+          { text: '地面出現裂痕與地陷', bucket: 0 },
+          { text: '熾熱熔岩威脅周邊民居', bucket: 1 }
+        ],
+        explain: '地震主要造成地裂、地陷、建築倒塌與道路斷裂；火山爆發則帶來熔岩、火山灰覆蓋農田房屋及有害氣體。'
+      },
+      {
+        id: 'u4_18', unit: 'u4', chapter: '課題 11（精選擴充）', type: 'match',
+        prompt: '【連線配對題】把各項防災措施與它們所起的作用配對起來（右側有 1 個干擾項）：',
+        left: [
+          '使用先進儀器監測與預報災害',
+          '定期進行防震與避難演習',
+          '加強建築物的抗震穩固度',
+          '定時檢查求生錦囊物品'
+        ],
+        right: [
+          '提醒人們在災難發生前及早撤離',
+          '確保在災難發生時懂得冷靜應對',
+          '減低房屋倒塌與被瓦礫壓住的危險',
+          '徹底阻止天災再次發生',
+          '確保災時有食水、電筒、哨子等合用工具'
+        ],
+        answerMap: [0, 1, 2, 4],
+        explain: '人類無法阻止天災發生（干擾項），但能透過「監測預報、防災演習、抗震建築、求生錦囊」大幅減少傷亡！'
+      },
+      {
+        id: 'u4_19', unit: 'u4', chapter: '課題 11（精選擴充）', type: 'mcq',
+        prompt: '【單選題】海底地震引發海嘯的正確先後過程是怎樣的？',
+        choices: [
+          '海上湧現巨浪 → 板塊移動 → 地幔岩漿流動 → 地殼震動',
+          '地幔岩漿流動 → 板塊移動 → 海底地殼猛烈震動 → 海上湧現強大巨浪',
+          '板塊移動 → 海上湧現巨浪 → 地幔岩漿流動 → 地殼震動',
+          '天空暴雨 → 海水結冰 → 板塊移動 → 湧現巨浪'
+        ],
+        answer: 1,
+        explain: '因果順序：地幔內熾熱岩漿流動 → 帶動板塊移動碰撞 → 海底地殼猛烈震動（海底地震）→ 海水劇烈升降湧現海嘯巨浪。'
+      },
+      {
+        id: 'u4_20', unit: 'u4', chapter: '課題 11（精選擴充）', type: 'mcq',
+        prompt: '【單選題】活躍的火山區有爆發風險，為甚麼仍有不少農民選擇定居在火山附近？',
+        choices: [
+          '因為火山附近終年結冰、氣候涼爽',
+          '因為火山灰含有豐富的礦物養分，使土壤更肥沃，有助農作物生長',
+          '因為火山爆發能阻止地震發生',
+          '因為火山口可以直接取用淡水'
+        ],
+        answer: 1,
+        explain: '火山灰富含礦物質，令周邊土壤非常肥沃有利耕作（另外也有地熱溫泉旅遊資源），因此仍有居民在火山附近定居。'
+      },
+      {
+        id: 'u4_21', unit: 'u4', chapter: '課題 11（看圖判斷）', type: 'img_judge',
+        prompt: '【看圖判斷題】發生地震時，以下哪些是正確的避險應對？（每圖選 ✓ 或 ✗）',
+        cards: [
+          {
+            caption: '躲在堅固桌子下護頭',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#EEF8F4"/><rect x="34" y="34" width="112" height="10" rx="3" fill="#B8834F" stroke="#2A3535" stroke-width="2"/><rect x="42" y="44" width="8" height="44" fill="#B8834F" stroke="#2A3535" stroke-width="2"/><rect x="130" y="44" width="8" height="44" fill="#B8834F" stroke="#2A3535" stroke-width="2"/><circle cx="90" cy="60" r="11" fill="#F9DFC7" stroke="#2A3535" stroke-width="2"/><path d="M74,84 C74,68 106,68 106,84" fill="#2B8A84"/></svg>`
+          },
+          {
+            caption: '乘搭升降機迅速下樓',
+            ok: false,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FCECEB"/><rect x="50" y="16" width="80" height="72" rx="4" fill="#E5E7E9" stroke="#2A3535" stroke-width="2.2"/><line x1="90" y1="16" x2="90" y2="88" stroke="#2A3535" stroke-width="2"/><polygon points="146,38 154,50 138,50" fill="#C84B4B"/><polygon points="146,68 154,56 138,56" fill="#C84B4B"/><text x="90" y="58" text-anchor="middle" font-size="13" font-weight="900" fill="#C84B4B">電梯</text></svg>`
+          },
+          {
+            caption: '震動後到室外空曠處',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#E8F6F8"/><rect x="0" y="68" width="180" height="32" fill="#A6C89B"/><circle cx="78" cy="48" r="8" fill="#F9DFC7" stroke="#2A3535" stroke-width="1.8"/><line x1="78" y1="56" x2="78" y2="74" stroke="#2B8A84" stroke-width="4"/><circle cx="106" cy="48" r="8" fill="#F9DFC7" stroke="#2A3535" stroke-width="1.8"/><line x1="106" y1="56" x2="106" y2="74" stroke="#E08E45" stroke-width="4"/><text x="90" y="24" text-anchor="middle" font-size="12" font-weight="900" fill="#2E8B57">室外空曠操場</text></svg>`
+          },
+          {
+            caption: '忙著拍片發佈上網',
+            ok: false,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FCECEB"/><circle cx="64" cy="48" r="14" fill="#F9DFC7" stroke="#2A3535" stroke-width="2"/><rect x="98" y="34" width="24" height="40" rx="4" fill="#2A3535"/><rect x="102" y="40" width="16" height="26" fill="#85C1E9"/><text x="148" y="48" text-anchor="middle" font-size="11" font-weight="900" fill="#C84B4B">發帖!</text></svg>`
+          }
+        ],
+        explain: '地震時應立即躲在堅固桌子下護頭，震動後走樓梯往室外空曠處（✓）；切勿搭升降機，更不應顧著玩手機拍片耽誤逃生（✗）。'
+      },
+      {
+        id: 'u4_22', unit: 'u4', chapter: '課題 11（看圖判斷）', type: 'img_judge',
+        prompt: '【看圖判斷題】以下哪些自然災害是由「地殼板塊移動」引發的？（每圖選 ✓ 或 ✗）',
+        cards: [
+          {
+            caption: '地震與地面斷裂',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FAF5EA"/><path d="M10,56 L78,56 L72,72 L86,90 L10,90 Z" fill="#C8B08A" stroke="#2A3535" stroke-width="2"/><path d="M170,56 L98,56 L92,72 L106,90 L170,90 Z" fill="#C8B08A" stroke="#2A3535" stroke-width="2"/><path d="M84,52 L80,72 L94,92" stroke="#C84B4B" stroke-width="3" fill="none"/></svg>`
+          },
+          {
+            caption: '火山爆發',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FFF3EE"/><path d="M30,88 L76,34 L104,34 L150,88 Z" fill="#A67C52" stroke="#2A3535" stroke-width="2"/><path d="M84,34 Q90,14 96,34" fill="#E74C3C"/><circle cx="78" cy="18" r="8" fill="#D5D8DC"/><circle cx="102" cy="18" r="9" fill="#D5D8DC"/></svg>`
+          },
+          {
+            caption: '海底地震引發海嘯',
+            ok: true,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#E3F2FA"/><path d="M12,84 C34,20 96,12 108,42 C82,36 74,62 110,72 L168,72 L168,90 L12,90 Z" fill="#3498DB" stroke="#2A3535" stroke-width="2"/><rect x="132" y="54" width="22" height="18" fill="#F3E5C0" stroke="#2A3535" stroke-width="1.6"/></svg>`
+          },
+          {
+            caption: '酷熱少雨導致旱災',
+            ok: false,
+            svg: `<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#FFF8E1"/><circle cx="136" cy="26" r="14" fill="#F39C12"/><rect x="0" y="64" width="180" height="36" fill="#D7B377"/><path d="M30,68 L50,82 L72,72 M100,70 L124,84 L148,74" stroke="#7E5B3A" stroke-width="2" fill="none"/></svg>`
+          }
+        ],
+        explain: '地震、火山爆發與海嘯（海底地震引發）都與地殼板塊移動有關（✓）；旱災屬於氣象氣候災害，與板塊移動無關（✗）。'
+      }
+    ];
+
+    const UNIT_LABELS = {
+      u1: '單元 1：人之初',
+      u2: '單元 2：祖國面面觀',
+      u3: '單元 3：生物的繁殖（二）',
+      u4: '單元 4：地球秘密',
+      stage1: '第一段大測模擬（單元 1–2）',
+      stage2: '第二段大測模擬（單元 3–4）',
+      all: '五上全冊綜合測驗',
+      wrong: '🔥 錯題本專項攻克'
+    };
+
+    const TYPE_LABELS = {
+      wordbank: '供詞填充',
+      fill: '不供詞填充',
+      classify: '分類題',
+      diagram: 'SVG 填圖題',
+      match: '連線配對題',
+      tf_correct: '是非改錯題',
+      mcq: '選擇題',
+      short: '簡答題',
+      img_judge: '看圖判斷題',
+      img_order: '看圖排序題'
+    };
+
+    const MATCH_COLORS = ['#2B8A84', '#E08E45', '#6C5CE7', '#D63031', '#0984E3'];
+
+    // =========================================================================
+    // 4. 狀態管理與 localStorage 持久化
+    // =========================================================================
+    const STORE_KEY = 'p5_gs_5a_workbook_v1';
+
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { totalQ: 0, correctQ: 0, sessions: 0, wrongIds: [], conqueredCount: 0 };
+    }
+
+    function saveStats(st) {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(st)); } catch (e) {}
+    }
+
+    let stats = loadStats();
+    let voiceLang = 'zh-HK';
+    let selectedUnit = 'u1';
+    let selectedCount = 12;
+    let selectedMode = 'practice'; // 'practice' | 'exam'
+
+    // 測驗執行期狀態
+    let session = {
+      unitKey: 'u1',
+      mode: 'practice',
+      questions: [],
+      index: 0,
+      results: [], // { q, ok, userSummary, correctSummary }
+      checkedCurrent: false
+    };
+
+    // 互動題型暫存狀態
+    let curState = {};
+
+    // =========================================================================
+    // 5. 語音朗讀
+    // =========================================================================
+    let isSpeechPaused = false;
+
+    function syncPauseBtn() {
+      const btn = document.getElementById('pauseSpeechBtn');
+      if (!btn || !('speechSynthesis' in window)) return;
+      const active = window.speechSynthesis.speaking || window.speechSynthesis.pending || isSpeechPaused;
+      btn.classList.toggle('show', active);
+      btn.textContent = isSpeechPaused ? '▶ 繼續' : '⏸ 暫停';
+    }
+
+    function togglePauseSpeech() {
+      if (!('speechSynthesis' in window)) return;
+      if (!isSpeechPaused && window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+        isSpeechPaused = true;
+      } else if (isSpeechPaused) {
+        window.speechSynthesis.resume();
+        isSpeechPaused = false;
+      }
+      syncPauseBtn();
+    }
+
+    function speakText(text) {
+      if (voiceLang === 'off' || !('speechSynthesis' in window)) return;
+      try {
+        isSpeechPaused = false;
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance(text.replace(/\[\d+\]/g, '甚麼').replace(/[【】]/g, ' '));
+        utt.lang = voiceLang;
+        utt.rate = 0.96;
+        utt.onstart = syncPauseBtn;
+        utt.onend = () => { isSpeechPaused = false; syncPauseBtn(); };
+        utt.onerror = () => { isSpeechPaused = false; syncPauseBtn(); };
+        window.speechSynthesis.speak(utt);
+        syncPauseBtn();
+      } catch (e) {}
+    }
+
+    document.getElementById('pauseSpeechBtn').addEventListener('click', togglePauseSpeech);
+
+    // =========================================================================
+    // 6. 首頁與儀表板渲染
+    // =========================================================================
+    function renderDashboard() {
+      document.getElementById('dashTotalQ').textContent = stats.totalQ;
+      document.getElementById('dashAccuracy').textContent = stats.totalQ > 0
+        ? Math.round((stats.correctQ / stats.totalQ) * 100) + '%' : '—';
+      document.getElementById('dashSessions').textContent = stats.sessions;
+      const wCount = stats.wrongIds.length;
+      document.getElementById('dashWrongCount').textContent = wCount;
+      document.getElementById('dashConqueredSub').textContent = `已攻克 ${stats.conqueredCount} 題`;
+
+      const tile = document.getElementById('dashWrongTile');
+      const btn = document.getElementById('wrongBankBtn');
+      if (wCount > 0) {
+        tile.classList.add('has-wrong');
+        btn.classList.add('active-wrong');
+        btn.disabled = false;
+        btn.textContent = `🔥 進入錯題本攻克（剩餘 ${wCount} 題）`;
+      } else {
+        tile.classList.remove('has-wrong');
+        btn.classList.remove('active-wrong');
+        btn.disabled = true;
+        btn.textContent = '🎉 目前沒有待攻克的錯題！';
+      }
+    }
+
+    function syncImmersiveLayout() {
+      const inQuiz = document.getElementById('quizScreen').classList.contains('active');
+      document.body.classList.toggle('in-quiz-mode', inQuiz);
+      const q = inQuiz && session.questions ? session.questions[session.index] : null;
+      const hasSvg = Boolean(q && q.svgKey && SVGS[q.svgKey]);
+      const appEl = document.querySelector('.app');
+      const bodyEl = document.getElementById('qBodyLayout');
+      if (appEl) appEl.classList.toggle('svg-wide', hasSvg);
+      if (bodyEl) bodyEl.classList.toggle('has-svg-split', hasSvg);
+    }
+
+    function showScreen(id) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      syncImmersiveLayout();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function pickQuestions(unitKey, count) {
+      let pool = [];
+      if (unitKey === 'wrong') {
+        pool = QUESTIONS.filter(q => stats.wrongIds.includes(q.id));
+      } else if (unitKey === 'stage1') {
+        pool = QUESTIONS.filter(q => q.unit === 'u1' || q.unit === 'u2');
+      } else if (unitKey === 'stage2') {
+        pool = QUESTIONS.filter(q => q.unit === 'u3' || q.unit === 'u4');
+      } else if (unitKey === 'all') {
+        pool = QUESTIONS.slice();
+      } else {
+        pool = QUESTIONS.filter(q => q.unit === unitKey);
+      }
+      const shuffled = shuffle(pool);
+      return count >= shuffled.length ? shuffled : shuffled.slice(0, count);
+    }
+
+    function startQuiz(unitKey, customQuestions) {
+      const qs = customQuestions || pickQuestions(unitKey, unitKey === 'wrong' ? 999 : selectedCount);
+      if (!qs.length) return;
+      session = {
+        unitKey,
+        mode: unitKey === 'wrong' ? 'practice' : selectedMode,
+        questions: qs,
+        index: 0,
+        results: [],
+        checkedCurrent: false
+      };
+      showScreen('quizScreen');
+      renderQuestion();
+    }
+
+    // =========================================================================
+    // 7. 題目渲染引擎（7 種題型）
+    // =========================================================================
+    function renderQuestion() {
+      const q = session.questions[session.index];
+      session.checkedCurrent = false;
+      curState = {};
+
+      const total = session.questions.length;
+      document.getElementById('progressText').textContent = `第 ${session.index + 1} / ${total} 題`;
+      document.getElementById('progressFill').style.width = `${((session.index) / total) * 100}%`;
+      document.getElementById('qUnitTag').textContent = `${UNIT_LABELS[q.unit]}・${q.chapter}`;
+      document.getElementById('qTypeTag').textContent = TYPE_LABELS[q.type];
+      document.getElementById('qPrompt').textContent = q.prompt;
+      document.getElementById('qSubhint').textContent = q.subhint || '';
+      document.getElementById('qSubhint').style.display = q.subhint ? 'block' : 'none';
+
+      const svgBox = document.getElementById('svgBox');
+      if (q.svgKey && SVGS[q.svgKey]) {
+        svgBox.innerHTML = SVGS[q.svgKey];
+        svgBox.style.display = 'flex';
+      } else {
+        svgBox.innerHTML = '';
+        svgBox.style.display = 'none';
+      }
+      syncImmersiveLayout();
+
+      const fb = document.getElementById('feedbackBox');
+      fb.className = 'feedback-box';
+      fb.innerHTML = '';
+
+      const submitBtn = document.getElementById('submitBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      submitBtn.style.display = 'block';
+      submitBtn.textContent = session.mode === 'exam'
+        ? (session.index === total - 1 ? '📤 提交考卷並評分' : '記錄答案並下一題 →')
+        : '✅ 檢查答案';
+      nextBtn.className = 'btn-next';
+      nextBtn.textContent = session.index === total - 1 ? '查看成績結算 🏆' : '下一題 →';
+
+      const area = document.getElementById('interactiveArea');
+      area.innerHTML = '';
+
+      if (q.type === 'wordbank') renderWordbank(q, area);
+      else if (q.type === 'fill') renderFill(q, area);
+      else if (q.type === 'classify') renderClassify(q, area);
+      else if (q.type === 'diagram') renderDiagram(q, area);
+      else if (q.type === 'match') renderMatch(q, area);
+      else if (q.type === 'tf_correct') renderTfCorrect(q, area);
+      else if (q.type === 'mcq') renderMcq(q, area);
+      else if (q.type === 'short') renderShort(q, area);
+      else if (q.type === 'img_judge') renderImgJudge(q, area);
+      else if (q.type === 'img_order') renderImgOrder(q, area);
+    }
+
+    // --- 7.1 供詞填充 ---
+    function renderWordbank(q, area) {
+      curState = {
+        slots: new Array(q.answers.length).fill(null), // chip index
+        activeSlot: 0,
+        pool: shuffle(q.pool)
+      };
+
+      const sentDiv = document.createElement('div');
+      sentDiv.className = 'wb-sentence';
+      const html = q.sentence.replace(/\n/g, '<br>').replace(/\[(\d+)\]/g, (_, idx) => {
+        return `<span class="wb-blank" data-slot="${idx}">（ ${Number(idx) + 1} ）</span>`;
+      });
+      sentDiv.innerHTML = html;
+      area.appendChild(sentDiv);
+
+      const poolDiv = document.createElement('div');
+      poolDiv.className = 'wb-pool';
+      curState.pool.forEach((word, cIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wb-chip';
+        btn.dataset.chip = cIdx;
+        btn.textContent = word;
+        btn.onclick = () => {
+          if (session.checkedCurrent) return;
+          let target = curState.activeSlot;
+          if (target === -1 || curState.slots[target] !== null) {
+            target = curState.slots.findIndex(v => v === null);
+          }
+          if (target === -1) return;
+          curState.slots[target] = cIdx;
+          const nextEmpty = curState.slots.findIndex(v => v === null);
+          curState.activeSlot = nextEmpty;
+          syncWordbankUI(area);
+        };
+        poolDiv.appendChild(btn);
+      });
+      area.appendChild(poolDiv);
+
+      sentDiv.querySelectorAll('.wb-blank').forEach(el => {
+        el.onclick = () => {
+          if (session.checkedCurrent) return;
+          const idx = Number(el.dataset.slot);
+          if (curState.slots[idx] !== null) {
+            curState.slots[idx] = null;
+          }
+          curState.activeSlot = idx;
+          syncWordbankUI(area);
+        };
+      });
+      syncWordbankUI(area);
+    }
+
+    function syncWordbankUI(area) {
+      area.querySelectorAll('.wb-blank').forEach(el => {
+        const idx = Number(el.dataset.slot);
+        const cIdx = curState.slots[idx];
+        el.textContent = cIdx !== null ? curState.pool[cIdx] : `（ ${idx + 1} ）`;
+        el.classList.toggle('active-slot', curState.activeSlot === idx);
+      });
+      area.querySelectorAll('.wb-chip').forEach(btn => {
+        const cIdx = Number(btn.dataset.chip);
+        btn.classList.toggle('used', curState.slots.includes(cIdx));
+      });
+    }
+
+    // --- 7.2 不供詞填充 ---
+    function renderFill(q, area) {
+      const list = document.createElement('div');
+      list.className = 'fill-list';
+      q.items.forEach((item, i) => {
+        const row = document.createElement('div');
+        row.className = 'fill-row';
+        row.innerHTML = `<span>${i + 1}. ${item.before}</span><input type="text" class="text-input" data-fill="${i}" placeholder="請輸入答案..." autocomplete="off" /><span>${item.after}</span>`;
+        list.appendChild(row);
+      });
+      area.appendChild(list);
+    }
+
+    // --- 7.3 分類題 ---
+    function renderClassify(q, area) {
+      curState = {
+        selectedItem: null,
+        placement: new Array(q.items.length).fill(-1),
+        items: shuffle(q.items.map((it, i) => ({ ...it, origIdx: i })))
+      };
+
+      const bucketsDiv = document.createElement('div');
+      bucketsDiv.className = 'classify-buckets';
+      q.buckets.forEach((bName, bIdx) => {
+        const b = document.createElement('div');
+        b.className = 'bucket';
+        b.dataset.bucket = bIdx;
+        b.innerHTML = `<div class="bucket-title">${bName}</div><div class="bucket-items" data-bitems="${bIdx}"></div>`;
+        b.onclick = () => {
+          if (session.checkedCurrent || curState.selectedItem === null) return;
+          curState.placement[curState.selectedItem] = bIdx;
+          curState.selectedItem = null;
+          syncClassifyUI(q, area);
+        };
+        bucketsDiv.appendChild(b);
+      });
+      area.appendChild(bucketsDiv);
+
+      const poolDiv = document.createElement('div');
+      poolDiv.className = 'classify-pool';
+      poolDiv.id = 'classifyPool';
+      area.appendChild(poolDiv);
+
+      const tip = document.createElement('div');
+      tip.className = 'q-subhint';
+      tip.style.marginTop = '10px';
+      tip.textContent = '💡 操作方法：先點選下方選項卡，再點選上方對應分類籃；點擊已放入籃內的選項可退回。';
+      area.appendChild(tip);
+
+      syncClassifyUI(q, area);
+    }
+
+    function syncClassifyUI(q, area) {
+      area.querySelectorAll('.bucket').forEach(b => {
+        b.classList.toggle('ready-drop', curState.selectedItem !== null);
+        b.querySelector('.bucket-items').innerHTML = '';
+      });
+      const pool = area.querySelector('#classifyPool');
+      pool.innerHTML = '';
+
+      curState.items.forEach((it, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'c-item';
+        btn.dataset.cidx = idx;
+        btn.textContent = it.text;
+        const bIdx = curState.placement[idx];
+        if (bIdx === -1) {
+          btn.classList.toggle('selected', curState.selectedItem === idx);
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            if (session.checkedCurrent) return;
+            curState.selectedItem = curState.selectedItem === idx ? null : idx;
+            syncClassifyUI(q, area);
+          };
+          pool.appendChild(btn);
+        } else {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            if (session.checkedCurrent) return;
+            curState.placement[idx] = -1;
+            curState.selectedItem = idx;
+            syncClassifyUI(q, area);
+          };
+          area.querySelector(`[data-bitems="${bIdx}"]`).appendChild(btn);
+        }
+      });
+      if (!pool.children.length) {
+        pool.innerHTML = '<span style="color:#5F6F6E;font-weight:700;font-size:0.9rem;">✅ 全部項目已分類完成！</span>';
+      }
+    }
+
+    // --- 7.4 SVG 填圖題 ---
+    function renderDiagram(q, area) {
+      const grid = document.createElement('div');
+      grid.className = 'diagram-grid';
+      const opts = shuffle(q.options);
+      q.labels.forEach((lb, i) => {
+        const row = document.createElement('div');
+        row.className = 'diag-row';
+        const optionsHtml = ['<option value="">— 請選擇名稱 —</option>']
+          .concat(opts.map(o => `<option value="${o}">${o}</option>`)).join('');
+        row.innerHTML = `<div class="diag-letter">${lb.key}</div><select class="diag-select" data-diag="${i}">${optionsHtml}</select>`;
+        grid.appendChild(row);
+      });
+      area.appendChild(grid);
+    }
+
+    // --- 7.5 連線配對題 ---
+    function renderMatch(q, area) {
+      curState = {
+        activeLeft: 0,
+        pairs: new Array(q.left.length).fill(-1)
+      };
+      const wrap = document.createElement('div');
+      wrap.className = 'match-wrap';
+
+      const colL = document.createElement('div');
+      colL.className = 'match-col';
+      colL.innerHTML = '<div class="match-col-title">① 點選左邊題目</div>';
+      q.left.forEach((txt, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'match-btn';
+        b.dataset.mleft = i;
+        b.innerHTML = `<span>${i + 1}. ${txt}</span><span class="match-tag" data-ltag="${i}" style="display:none;"></span>`;
+        b.onclick = () => {
+          if (session.checkedCurrent) return;
+          curState.activeLeft = i;
+          syncMatchUI(q, area);
+        };
+        colL.appendChild(b);
+      });
+
+      const colR = document.createElement('div');
+      colR.className = 'match-col';
+      colR.innerHTML = '<div class="match-col-title">② 點選右邊對應答案</div>';
+      q.right.forEach((txt, j) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'match-btn';
+        b.dataset.mright = j;
+        b.innerHTML = `<span>${txt}</span><span class="match-tag" data-rtag="${j}" style="display:none;"></span>`;
+        b.onclick = () => {
+          if (session.checkedCurrent) return;
+          const li = curState.activeLeft;
+          if (li === -1) return;
+          // 清除其他佔用同右項的配對
+          curState.pairs = curState.pairs.map(v => v === j ? -1 : v);
+          curState.pairs[li] = j;
+          const nextUn = curState.pairs.findIndex(v => v === -1);
+          curState.activeLeft = nextUn !== -1 ? nextUn : li;
+          syncMatchUI(q, area);
+        };
+        colR.appendChild(b);
+      });
+
+      wrap.appendChild(colL);
+      wrap.appendChild(colR);
+      area.appendChild(wrap);
+      syncMatchUI(q, area);
+    }
+
+    function syncMatchUI(q, area) {
+      q.left.forEach((_, i) => {
+        const btn = area.querySelector(`[data-mleft="${i}"]`);
+        const tag = area.querySelector(`[data-ltag="${i}"]`);
+        btn.classList.toggle('active-left', curState.activeLeft === i);
+        if (curState.pairs[i] !== -1) {
+          tag.style.display = 'inline-block';
+          tag.style.background = MATCH_COLORS[i % MATCH_COLORS.length];
+          tag.textContent = `已配對`;
+        } else {
+          tag.style.display = 'none';
+        }
+      });
+      q.right.forEach((_, j) => {
+        const tag = area.querySelector(`[data-rtag="${j}"]`);
+        const owner = curState.pairs.indexOf(j);
+        if (owner !== -1) {
+          tag.style.display = 'inline-block';
+          tag.style.background = MATCH_COLORS[owner % MATCH_COLORS.length];
+          tag.textContent = `配 ${owner + 1}`;
+        } else {
+          tag.style.display = 'none';
+        }
+      });
+    }
+
+    // --- 7.6 是非改錯題 ---
+    function renderTfCorrect(q, area) {
+      curState = { choice: null, fix: null, fixes: q.corrections ? shuffle(q.corrections) : [] };
+
+      const stmt = document.createElement('div');
+      stmt.className = 'wb-sentence';
+      stmt.textContent = `「${q.statement}」`;
+      area.appendChild(stmt);
+
+      const row = document.createElement('div');
+      row.className = 'tf-row';
+      row.innerHTML = `
+        <button type="button" class="tf-btn" data-tf="true">✓ 描述正確</button>
+        <button type="button" class="tf-btn" data-tf="false">✗ 描述錯誤（需改正）</button>
+      `;
+      area.appendChild(row);
+
+      const fixBox = document.createElement('div');
+      fixBox.className = 'tf-correct-box';
+      fixBox.id = 'tfFixBox';
+      if (!q.isTrue) {
+        fixBox.innerHTML = `<div style="font-weight:800;color:#9A5512;">✏️ 錯處是「<u>${q.wrongWord}</u>」，請選擇正確改正：</div>`;
+        const cList = document.createElement('div');
+        cList.className = 'choice-list';
+        curState.fixes.forEach(fx => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'choice-btn';
+          b.textContent = fx;
+          b.onclick = () => {
+            if (session.checkedCurrent) return;
+            curState.fix = fx;
+            cList.querySelectorAll('.choice-btn').forEach(x => x.classList.toggle('selected', x === b));
+          };
+          cList.appendChild(b);
+        });
+        fixBox.appendChild(cList);
+      } else {
+        fixBox.innerHTML = `<div style="font-weight:800;color:#9A5512;">💡 再仔細想想，這句話其實沒有錯處哦！你確定要選錯誤嗎？</div>`;
+      }
+      area.appendChild(fixBox);
+
+      row.querySelectorAll('.tf-btn').forEach(btn => {
+        btn.onclick = () => {
+          if (session.checkedCurrent) return;
+          curState.choice = btn.dataset.tf === 'true';
+          row.querySelectorAll('.tf-btn').forEach(x => x.classList.toggle('selected', x === btn));
+          fixBox.classList.toggle('show', curState.choice === false);
+        };
+      });
+    }
+
+    // --- 7.7 單選題 ---
+    function renderMcq(q, area) {
+      curState = { selected: null };
+      const list = document.createElement('div');
+      list.className = 'choice-list';
+      const keys = ['A', 'B', 'C', 'D'];
+      q.choices.forEach((ch, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'choice-btn';
+        b.dataset.mcq = idx;
+        b.innerHTML = `<span class="choice-key">${keys[idx]}</span><span>${ch}</span>`;
+        b.onclick = () => {
+          if (session.checkedCurrent) return;
+          curState.selected = idx;
+          list.querySelectorAll('.choice-btn').forEach(x => x.classList.toggle('selected', x === b));
+        };
+        list.appendChild(b);
+      });
+      area.appendChild(list);
+    }
+
+    // --- 7.8 簡答題 ---
+    function renderShort(q, area) {
+      const ta = document.createElement('textarea');
+      ta.className = 'short-textarea';
+      ta.id = 'shortInput';
+      ta.placeholder = '請在此輸入你的答案（系統會自動比對核心關鍵詞）...';
+      area.appendChild(ta);
+    }
+
+    // --- 7.9 看圖判斷題（✓ / ✗） ---
+    function renderImgJudge(q, area) {
+      curState = { choices: new Array(q.cards.length).fill(null) };
+      const grid = document.createElement('div');
+      grid.className = 'img-grid';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+      q.cards.forEach((card, i) => {
+        const el = document.createElement('div');
+        el.className = 'img-card';
+        el.dataset.jcard = i;
+        el.innerHTML = `
+          <div class="img-card-head"><span>圖 ${letters[i]}</span></div>
+          ${card.svg}
+          <div class="img-caption">${card.caption}</div>
+          <div class="judge-btns">
+            <button type="button" class="judge-btn" data-jidx="${i}" data-jval="true">✓ 正確</button>
+            <button type="button" class="judge-btn" data-jidx="${i}" data-jval="false">✗ 錯誤</button>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+      area.appendChild(grid);
+
+      grid.querySelectorAll('.judge-btn').forEach(btn => {
+        btn.onclick = () => {
+          if (session.checkedCurrent) return;
+          const idx = Number(btn.dataset.jidx);
+          const val = btn.dataset.jval === 'true';
+          curState.choices[idx] = val;
+          const parent = btn.parentElement;
+          parent.querySelectorAll('.judge-btn').forEach(b => {
+            b.classList.remove('sel-yes', 'sel-no');
+          });
+          btn.classList.add(val ? 'sel-yes' : 'sel-no');
+        };
+      });
+    }
+
+    // --- 7.10 看圖排序題（1–4） ---
+    function renderImgOrder(q, area) {
+      curState = {
+        cards: shuffle(q.cards.map((c, i) => ({ ...c, origIdx: i }))),
+        seq: [] // 依點擊順序存 index
+      };
+      const grid = document.createElement('div');
+      grid.className = 'img-grid';
+      const letters = ['A', 'B', 'C', 'D'];
+      curState.cards.forEach((card, i) => {
+        const el = document.createElement('div');
+        el.className = 'img-card order-card';
+        el.dataset.ocard = i;
+        el.innerHTML = `
+          <div class="img-card-head">
+            <span>圖 ${letters[i]}</span>
+            <span class="order-badge" data-obadge="${i}">—</span>
+          </div>
+          ${card.svg}
+          <div class="img-caption">${card.caption}</div>
+        `;
+        el.onclick = () => {
+          if (session.checkedCurrent) return;
+          const pos = curState.seq.indexOf(i);
+          if (pos !== -1) curState.seq.splice(pos, 1);
+          else curState.seq.push(i);
+          syncOrderUI(area);
+        };
+        grid.appendChild(el);
+      });
+      area.appendChild(grid);
+      const tip = document.createElement('div');
+      tip.className = 'q-subhint';
+      tip.style.marginTop = '10px';
+      tip.textContent = '💡 操作方法：按先後順序依次點擊 4 張圖（1 → 2 → 3 → 4）；再點一次已編號的圖可取消重排。';
+      area.appendChild(tip);
+    }
+
+    function syncOrderUI(area) {
+      curState.cards.forEach((_, i) => {
+        const cardEl = area.querySelector(`[data-ocard="${i}"]`);
+        const badge = area.querySelector(`[data-obadge="${i}"]`);
+        const pos = curState.seq.indexOf(i);
+        if (pos !== -1) {
+          cardEl.classList.add('order-selected');
+          badge.classList.add('filled');
+          badge.textContent = String(pos + 1);
+        } else {
+          cardEl.classList.remove('order-selected');
+          badge.classList.remove('filled');
+          badge.textContent = '—';
+        }
+      });
+    }
+
+    // =========================================================================
+    // 8. 判分邏輯
+    // =========================================================================
+    function normStr(s) {
+      return (s || '').trim().replace(/\s+/g, '').replace(/[，、。,.;；]/g, '');
+    }
+
+    function evaluateCurrent() {
+      const q = session.questions[session.index];
+      const area = document.getElementById('interactiveArea');
+      let ok = false;
+      let userSummary = '';
+      let correctSummary = '';
+      let extraWarn = '';
+
+      if (q.type === 'wordbank') {
+        const userWords = curState.slots.map(ci => ci !== null ? curState.pool[ci] : '（未填）');
+        ok = q.answers.every((ans, i) => userWords[i] === ans);
+        userSummary = userWords.join('、');
+        correctSummary = q.answers.join('、');
+        area.querySelectorAll('.wb-blank').forEach((el, i) => {
+          el.classList.add(userWords[i] === q.answers[i] ? 'correct' : 'wrong');
+        });
+      }
+      else if (q.type === 'fill') {
+        const inputs = Array.from(area.querySelectorAll('[data-fill]'));
+        const userVals = inputs.map(inp => inp.value.trim());
+        ok = true;
+        q.items.forEach((item, i) => {
+          const val = normStr(userVals[i]);
+          const matched = item.accept.some(a => normStr(a) === val);
+          inputs[i].classList.add(matched ? 'correct' : 'wrong');
+          inputs[i].disabled = true;
+          if (!matched) {
+            ok = false;
+            if (item.warnHint) extraWarn = item.warnHint;
+          }
+        });
+        userSummary = userVals.map(v => v || '（空白）').join(' ／ ');
+        correctSummary = q.items.map(it => it.accept[0]).join(' ／ ');
+      }
+      else if (q.type === 'classify') {
+        ok = curState.items.every((it, idx) => curState.placement[idx] === it.bucket);
+        area.querySelectorAll('.c-item').forEach(el => {
+          const idx = Number(el.dataset.cidx);
+          const isRight = curState.placement[idx] === curState.items[idx].bucket;
+          el.classList.add(isRight ? 'correct' : 'wrong');
+        });
+        const wrongOnes = curState.items.filter((it, idx) => curState.placement[idx] !== it.bucket);
+        userSummary = wrongOnes.length ? `有 ${wrongOnes.length} 項分類錯誤或未分類` : '全部分類正確';
+        correctSummary = q.buckets.map((b, bi) => `${b}：${q.items.filter(x => x.bucket === bi).map(x => x.text).join('、')}`).join(' ｜ ');
+      }
+      else if (q.type === 'diagram') {
+        const sels = Array.from(area.querySelectorAll('[data-diag]'));
+        ok = true;
+        const uList = [];
+        sels.forEach((sel, i) => {
+          const v = sel.value;
+          uList.push(`${q.labels[i].key}:${v || '未選'}`);
+          const right = v === q.labels[i].answer;
+          sel.classList.add(right ? 'correct' : 'wrong');
+          sel.disabled = true;
+          if (!right) ok = false;
+        });
+        userSummary = uList.join('、');
+        correctSummary = q.labels.map(l => `${l.key}:${l.answer}`).join('、');
+      }
+      else if (q.type === 'match') {
+        ok = q.answerMap.every((rIdx, lIdx) => curState.pairs[lIdx] === rIdx);
+        userSummary = q.left.map((_, i) => `${i + 1}→${curState.pairs[i] !== -1 ? q.right[curState.pairs[i]] : '未配對'}`).join('；');
+        correctSummary = q.left.map((_, i) => `${i + 1}→${q.right[q.answerMap[i]]}`).join('；');
+      }
+      else if (q.type === 'tf_correct') {
+        if (q.isTrue) {
+          ok = curState.choice === true;
+          userSummary = curState.choice === true ? '✓ 正確' : (curState.choice === false ? '✗ 錯誤' : '未選擇');
+          correctSummary = '✓ 描述正確';
+        } else {
+          ok = curState.choice === false && curState.fix === q.correctFix;
+          userSummary = curState.choice === false ? `✗ 錯誤（改為：${curState.fix || '未選改正'}）` : (curState.choice === true ? '✓ 正確' : '未選擇');
+          correctSummary = `✗ 錯誤（將「${q.wrongWord}」改為「${q.correctFix}」）`;
+        }
+      }
+      else if (q.type === 'mcq') {
+        ok = curState.selected === q.answer;
+        area.querySelectorAll('[data-mcq]').forEach((btn, idx) => {
+          if (idx === q.answer) btn.classList.add('correct');
+          else if (idx === curState.selected) btn.classList.add('wrong');
+        });
+        userSummary = curState.selected !== null ? q.choices[curState.selected] : '未選擇';
+        correctSummary = q.choices[q.answer];
+      }
+      else if (q.type === 'short') {
+        const val = document.getElementById('shortInput').value.trim();
+        document.getElementById('shortInput').disabled = true;
+        const hits = q.keywords.filter(kw => val.includes(kw));
+        ok = hits.length >= q.minMatch;
+        userSummary = val || '（空白）';
+        correctSummary = q.modelAnswer;
+      }
+      else if (q.type === 'img_judge') {
+        const letters = ['A', 'B', 'C', 'D', 'E'];
+        ok = q.cards.every((c, i) => curState.choices[i] === c.ok);
+        q.cards.forEach((c, i) => {
+          const cardEl = area.querySelector(`[data-jcard="${i}"]`);
+          cardEl.classList.add(curState.choices[i] === c.ok ? 'correct' : 'wrong');
+        });
+        userSummary = q.cards.map((_, i) => `${letters[i]}:${curState.choices[i] === true ? '✓' : (curState.choices[i] === false ? '✗' : '未選')}`).join('、');
+        correctSummary = q.cards.map((c, i) => `${letters[i]}:${c.ok ? '✓' : '✗'}`).join('、');
+      }
+      else if (q.type === 'img_order') {
+        const letters = ['A', 'B', 'C', 'D'];
+        ok = curState.seq.length === curState.cards.length &&
+          curState.seq.every((cardIdx, pos) => curState.cards[cardIdx].order === pos + 1);
+        curState.cards.forEach((c, i) => {
+          const pos = curState.seq.indexOf(i);
+          const cardEl = area.querySelector(`[data-ocard="${i}"]`);
+          cardEl.classList.add(pos !== -1 && c.order === pos + 1 ? 'correct' : 'wrong');
+        });
+        userSummary = curState.seq.length
+          ? curState.seq.map(idx => `圖${letters[idx]}`).join(' → ')
+          : '（未排序）';
+        const sortedCards = curState.cards.map((c, i) => ({ letter: letters[i], order: c.order, caption: c.caption }))
+          .sort((a, b) => a.order - b.order);
+        correctSummary = sortedCards.map(x => `圖${x.letter}（${x.caption}）`).join(' → ');
+      }
+
+      // 更新統計與錯題本
+      stats.totalQ += 1;
+      if (ok) {
+        stats.correctQ += 1;
+        const wIdx = stats.wrongIds.indexOf(q.id);
+        if (wIdx !== -1) {
+          stats.wrongIds.splice(wIdx, 1);
+          stats.conqueredCount += 1;
+        }
+      } else {
+        if (!stats.wrongIds.includes(q.id)) stats.wrongIds.push(q.id);
+      }
+      saveStats(stats);
+
+      session.results.push({ q, ok, userSummary, correctSummary });
+      session.checkedCurrent = true;
+
+      if (session.mode === 'exam') {
+        goNext();
+        return;
+      }
+
+      const fb = document.getElementById('feedbackBox');
+      fb.className = `feedback-box show ${ok ? 'ok' : 'no'}`;
+      fb.innerHTML = `
+        <div class="feedback-title">${ok ? '🎉 答對了！太棒了！' : '💡 差一點點，一起看看正確答案：'}</div>
+        ${!ok ? `<div><strong>正確答案：</strong>${correctSummary.replace(/\n/g, '<br>')}</div>` : ''}
+        <div style="margin-top:6px;"><strong>解析：</strong>${q.explain}</div>
+        ${extraWarn ? `<div class="warn-callout">⚠️ 易錯提醒：${extraWarn}</div>` : ''}
+      `;
+      document.getElementById('submitBtn').style.display = 'none';
+      document.getElementById('nextBtn').classList.add('show');
+    }
+
+    function goNext() {
+      if (session.index < session.questions.length - 1) {
+        session.index += 1;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      stats.sessions += 1;
+      saveStats(stats);
+      renderDashboard();
+
+      const total = session.results.length;
+      const right = session.results.filter(r => r.ok).length;
+      const score = Math.round((right / total) * 100);
+
+      document.getElementById('resultUnitLabel').textContent = UNIT_LABELS[session.unitKey] || '練習完成';
+      document.getElementById('resultScore').textContent = `${score} 分`;
+      document.getElementById('resultSummary').textContent = `答對 ${right} / ${total} 題（正確率 ${score}%）`;
+
+      let stamp = '💪 繼續努力會更好！';
+      if (score === 100) stamp = '🏆 滿分通關！常識小博士！';
+      else if (score >= 85) stamp = '🌟 表現非常出色！繼續保持！';
+      else if (score >= 70) stamp = '👍 基礎不錯，攻克錯題就能衝高分！';
+      document.getElementById('resultStamp').textContent = stamp;
+
+      const list = document.getElementById('reviewList');
+      list.innerHTML = '';
+      session.results.forEach((r, i) => {
+        const div = document.createElement('div');
+        div.className = `review-item ${r.ok ? 'is-ok' : 'is-wrong'}`;
+        div.innerHTML = `
+          <div style="font-weight:900;margin-bottom:4px;">
+            ${r.ok ? '✅' : '❌'} 第 ${i + 1} 題【${TYPE_LABELS[r.q.type]}｜${r.q.chapter}】
+          </div>
+          <div style="font-weight:700;margin-bottom:6px;">${r.q.prompt}</div>
+          <div style="font-size:0.92rem;"><strong>你的作答：</strong>${r.userSummary}</div>
+          ${!r.ok ? `<div style="font-size:0.92rem;color:#2E8B57;"><strong>標準答案：</strong>${r.correctSummary.replace(/\n/g, ' ')}</div>` : ''}
+          <div style="font-size:0.88rem;color:#5F6F6E;margin-top:4px;">📖 ${r.q.explain}</div>
+        `;
+        list.appendChild(div);
+      });
+
+      const wrongQs = session.results.filter(r => !r.ok).map(r => r.q);
+      const retryBtn = document.getElementById('retryWrongBtn');
+      if (wrongQs.length > 0) {
+        retryBtn.style.display = 'block';
+        retryBtn.onclick = () => startQuiz('wrong', wrongQs);
+      } else {
+        retryBtn.style.display = 'none';
+      }
+
+      showScreen('resultScreen');
+    }
+
+    // =========================================================================
+    // 9. 事件綁定
+    // =========================================================================
+    document.querySelectorAll('#voiceSwitch .voice-lang-btn').forEach(btn => {
+      btn.onclick = () => {
+        voiceLang = btn.dataset.voice;
+        document.querySelectorAll('#voiceSwitch .voice-lang-btn').forEach(b => b.classList.toggle('active', b === btn));
+      };
+    });
+
+    document.querySelectorAll('.unit-btn').forEach(btn => {
+      btn.onclick = () => {
+        selectedUnit = btn.dataset.unit;
+        document.querySelectorAll('.unit-btn').forEach(b => b.classList.toggle('selected', b === btn));
+      };
+    });
+
+    document.querySelectorAll('#countPills .pill-btn').forEach(btn => {
+      btn.onclick = () => {
+        selectedCount = Number(btn.dataset.count);
+        document.querySelectorAll('#countPills .pill-btn').forEach(b => b.classList.toggle('selected', b === btn));
+      };
+    });
+
+    document.querySelectorAll('#modePills .pill-btn').forEach(btn => {
+      btn.onclick = () => {
+        selectedMode = btn.dataset.mode;
+        document.querySelectorAll('#modePills .pill-btn').forEach(b => b.classList.toggle('selected', b === btn));
+      };
+    });
+
+    document.getElementById('startBtn').onclick = () => startQuiz(selectedUnit);
+    document.getElementById('homePrintBtn').onclick = () => {
+      const qs = pickQuestions(selectedUnit, selectedCount);
+      printWorksheet(selectedUnit, qs);
+    };
+    document.getElementById('resultPrintBtn').onclick = () => {
+      printWorksheet(session.unitKey, session.questions);
+    };
+    document.getElementById('wrongBankBtn').onclick = () => startQuiz('wrong');
+    document.getElementById('backHomeBtn').onclick = () => { renderDashboard(); showScreen('homeScreen'); };
+    document.getElementById('resultHomeBtn').onclick = () => { renderDashboard(); showScreen('homeScreen'); };
+    document.getElementById('submitBtn').onclick = evaluateCurrent;
+    document.getElementById('nextBtn').onclick = goNext;
+
+    document.getElementById('speakBtn').onclick = () => {
+      const q = session.questions[session.index];
+      let text = q.prompt;
+      if (q.sentence) text += '。' + q.sentence;
+      if (q.statement) text += '。' + q.statement;
+      speakText(text);
+    };
+
+    document.getElementById('clearRecordsBtn').onclick = () => {
+      if (confirm('確定要清除所有學習統計與錯題紀錄嗎？')) {
+        stats = { totalQ: 0, correctQ: 0, sessions: 0, wrongIds: [], conqueredCount: 0 };
+        saveStats(stats);
+        renderDashboard();
+      }
+    };
+
+    // 速查重點筆記彈窗
+    function showNoteTab(key) {
+      document.querySelectorAll('.note-tab').forEach(t => t.classList.toggle('active', t.dataset.ntab === key));
+      document.getElementById('noteContent').innerHTML = NOTES_DATA[key];
+    }
+    document.getElementById('openNotesBtn').onclick = () => {
+      document.getElementById('notesModal').classList.add('open');
+      showNoteTab('u1');
+    };
+    document.getElementById('closeNotesBtn').onclick = () => document.getElementById('notesModal').classList.remove('open');
+    document.getElementById('notesModal').onclick = (e) => {
+      if (e.target.id === 'notesModal') document.getElementById('notesModal').classList.remove('open');
+    };
+    document.querySelectorAll('.note-tab').forEach(t => {
+      t.onclick = () => showNoteTab(t.dataset.ntab);
+    });
+
+    // =========================================================================
+    // 10. 一鍵列印 A4 紙本練習卷生成器（含獨立參考答案頁）
+    // =========================================================================
+    function printWorksheet(unitKey, qs) {
+      if (!qs || !qs.length) return;
+      const sheet = document.getElementById('printSheet');
+      const unitName = UNIT_LABELS[unitKey] || '五上常識練習';
+      const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L'];
+
+      let html = `
+        <div class="ps-header">
+          <div class="ps-title">小學五年級常識科（五上）紙本練習卷</div>
+          <div class="ps-sub">範圍：${unitName}　｜　共 ${qs.length} 題（澳門小五常識科）</div>
+          <div class="ps-meta">
+            <span>姓名：__________________</span>
+            <span>班別：小五（　）</span>
+            <span>日期：_____月_____日</span>
+            <span>成績：_______ / 100</span>
+          </div>
+        </div>
+      `;
+
+      const ansRows = [];
+
+      qs.forEach((q, idx) => {
+        const num = idx + 1;
+        let body = '';
+        let ansText = '';
+
+        if (q.svgKey && SVGS[q.svgKey]) {
+          body += `<div class="ps-svg-wrap">${SVGS[q.svgKey]}</div>`;
+        }
+
+        if (q.type === 'wordbank') {
+          const poolShuffled = shuffle(q.pool);
+          body += `<div class="ps-wordbank">${poolShuffled.map(w => `<span>${w}</span>`).join('')}</div>`;
+          const sentHtml = q.sentence.replace(/\n/g, '<br>').replace(/\[(\d+)\]/g, () => `<span class="ps-line"></span>`);
+          body += `<div>${sentHtml}</div>`;
+          ansText = q.answers.map((a, i) => `(${i + 1}) ${a}`).join('　');
+        }
+        else if (q.type === 'fill') {
+          body += q.items.map((it, i) => `<div>${i + 1}. ${it.before}<span class="ps-line" style="min-width:96px;"></span>${it.after}</div>`).join('');
+          ansText = q.items.map((it, i) => `(${i + 1}) ${it.accept[0]}`).join('　');
+        }
+        else if (q.type === 'classify') {
+          const itemsShuffled = shuffle(q.items);
+          body += `<div class="ps-wordbank">${itemsShuffled.map((it, i) => `<span>${letters[i]}. ${it.text.replace(/^[A-L]\.\s*/, '')}</span>`).join('')}</div>`;
+          body += `<table class="ps-table"><tr>${q.buckets.map(b => `<th>${b}</th>`).join('')}</tr><tr>${q.buckets.map(() => `<td style="height:34px;"></td>`).join('')}</tr></table>`;
+          ansText = q.buckets.map((b, bi) => {
+            const matched = itemsShuffled.map((it, i) => it.bucket === bi ? `${letters[i]}(${it.text.replace(/^[A-L]\.\s*/, '')})` : null).filter(Boolean);
+            return `${b}：${matched.join('、')}`;
+          }).join(' ｜ ');
+        }
+        else if (q.type === 'diagram') {
+          const optsShuffled = shuffle(q.options);
+          body += `<div class="ps-wordbank">詞庫提示：${optsShuffled.map(o => `<span>${o}</span>`).join('')}</div>`;
+          body += `<div style="display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px;">${q.labels.map(lb => `<span><strong>${lb.key}.</strong> <span class="ps-line" style="min-width:86px;"></span></span>`).join('')}</div>`;
+          ansText = q.labels.map(lb => `${lb.key}. ${lb.answer}`).join('　');
+        }
+        else if (q.type === 'match') {
+          body += `<div class="ps-match-grid">
+            <div>${q.left.map((l, i) => `<div style="margin-bottom:4px;">${i + 1}. ${l}　（　）</div>`).join('')}</div>
+            <div>${q.right.map((r, j) => `<div style="margin-bottom:4px;">${letters[j]}. ${r}</div>`).join('')}</div>
+          </div>`;
+          ansText = q.left.map((_, i) => `${i + 1}→${letters[q.answerMap[i]]}（${q.right[q.answerMap[i]]}）`).join('；');
+        }
+        else if (q.type === 'tf_correct') {
+          body += `<div style="margin:4px 0 6px;">「${q.statement}」</div>`;
+          body += `<div>判斷（填 ✓ 或 ✗）：（　　）　　若錯誤，把錯處改正為：<span class="ps-line" style="min-width:160px;"></span></div>`;
+          ansText = q.isTrue ? '✓ 正確' : `✗ 錯誤（將「${q.wrongWord}」改為「${q.correctFix}」）`;
+        }
+        else if (q.type === 'mcq') {
+          body += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;">${q.choices.map((c, i) => `<div>${letters[i]}. ${c}</div>`).join('')}</div>`;
+          body += `<div style="text-align:right;font-weight:700;">答案：（　　）</div>`;
+          ansText = `${letters[q.answer]}. ${q.choices[q.answer]}`;
+        }
+        else if (q.type === 'short') {
+          body += `<div class="ps-short-line"></div><div class="ps-short-line"></div>`;
+          ansText = q.modelAnswer.replace(/\n/g, ' ');
+        }
+        else if (q.type === 'img_judge') {
+          body += `<div class="ps-img-grid">${q.cards.map((c, i) => `
+            <div class="ps-img-cell">
+              <div style="font-weight:800;font-size:8.5pt;">圖 ${letters[i]}</div>
+              ${c.svg}
+              <div class="ps-img-cap">${c.caption}</div>
+              <div style="font-weight:800;">（　　）</div>
+            </div>`).join('')}</div>`;
+          ansText = q.cards.map((c, i) => `圖${letters[i]}:${c.ok ? '✓' : '✗'}`).join('　');
+        }
+        else if (q.type === 'img_order') {
+          const cardsShuffled = shuffle(q.cards);
+          body += `<div class="ps-img-grid">${cardsShuffled.map((c, i) => `
+            <div class="ps-img-cell">
+              <div style="font-weight:800;font-size:8.5pt;">圖 ${letters[i]}</div>
+              ${c.svg}
+              <div class="ps-img-cap">${c.caption}</div>
+              <div style="font-size:12pt;font-weight:800;">○</div>
+            </div>`).join('')}</div>`;
+          body += `<div style="font-size:8.8pt;margin-top:4px;color:#333;">* 請在各圖下方 ○ 內填上順序 1 – ${cardsShuffled.length}（1 代表最先）。</div>`;
+          ansText = cardsShuffled.map((c, i) => `圖${letters[i]}＝${c.order}`).join('　');
+        }
+
+        html += `
+          <div class="ps-q">
+            <div class="ps-q-title"><span class="ps-q-tag">${TYPE_LABELS[q.type]}</span>第 ${num} 題　${q.prompt.replace(/^【[^】]+】/, '')}</div>
+            ${body}
+          </div>
+        `;
+        ansRows.push(`<div class="ps-ans-item"><strong>第 ${num} 題（${q.chapter}）：</strong>${ansText}<br><span style="color:#444;">解析：${q.explain}</span></div>`);
+      });
+
+      html += `
+        <div class="ps-ans-page">
+          <div class="ps-header">
+            <div class="ps-title">參考答案與解析（家長／教師對卷專用）</div>
+            <div class="ps-sub">範圍：${unitName}　｜　共 ${qs.length} 題</div>
+          </div>
+          ${ansRows.join('')}
+        </div>
+      `;
+
+      sheet.innerHTML = html;
+      setTimeout(() => window.print(), 80);
+    }
+
+    // =========================================================================
+    // v2 新增：首頁 3 等分橫向分頁標籤（Tabs）
+    // =========================================================================
+    const stageTabBtns = document.querySelectorAll('.stage-tab-btn');
+    const stageGroups = document.querySelectorAll('#unitOptions .stage-group');
+
+    function activateStageTab(stageKey) {
+      stageTabBtns.forEach(btn => {
+        const isAct = btn.dataset.stage === stageKey;
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+      });
+      stageGroups.forEach(grp => {
+        grp.classList.toggle('active', grp.dataset.stage === stageKey);
+      });
+    }
+
+    function syncSelectedStageDot() {
+      const selectedBtn = document.querySelector('#unitOptions .unit-btn.selected');
+      const ownerGroup = selectedBtn ? selectedBtn.closest('.stage-group') : null;
+      const ownerStage = ownerGroup ? ownerGroup.dataset.stage : '';
+      stageTabBtns.forEach(btn => {
+        btn.classList.toggle('has-selected', btn.dataset.stage === ownerStage);
+      });
+    }
+
+    stageTabBtns.forEach(btn => {
+      btn.addEventListener('click', () => activateStageTab(btn.dataset.stage));
+    });
+
+    document.getElementById('unitOptions').addEventListener('click', e => {
+      if (e.target.closest('.unit-btn')) syncSelectedStageDot();
+    });
+
+    // =========================================================================
+    // v4 新增：沉浸作答模式快捷語音／筆記按鈕同步
+    // =========================================================================
+    function syncQuizVoiceQuickBtn() {
+      const btn = document.getElementById('quizVoiceQuickBtn');
+      if (!btn) return;
+      const isOff = voiceLang === 'off';
+      btn.textContent = isOff ? '🔇 靜音' : '🔊 廣東話';
+      btn.classList.toggle('muted', isOff);
+    }
+
+    document.getElementById('quizVoiceQuickBtn').addEventListener('click', () => {
+      const targetVoice = voiceLang === 'off' ? 'zh-HK' : 'off';
+      const targetBtn = document.querySelector(`#voiceSwitch .voice-lang-btn[data-voice="${targetVoice}"]`);
+      if (targetBtn) targetBtn.click();
+    });
+
+    document.getElementById('voiceSwitch').addEventListener('click', e => {
+      if (e.target.closest('.voice-lang-btn')) syncQuizVoiceQuickBtn();
+    });
+
+    document.getElementById('quizNotesQuickBtn').addEventListener('click', () => {
+      document.getElementById('openNotesBtn').click();
+    });
+
+    // 初始化
+    renderDashboard();
+    syncSelectedStageDot();
+    syncQuizVoiceQuickBtn();
+    syncImmersiveLayout();
+  </script>
+</body>
+</html>
