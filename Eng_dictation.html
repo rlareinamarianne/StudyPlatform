@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>P5 English Dictation — 1st Term (Ch 4–6)</title>
+  <style>
+    :root {
+      --bg-page: #F6F1E6;
+      --bg-card: #FFFDF8;
+      --bg-soft: #EFE8D8;
+      --primary: #2B8A84;
+      --primary-dark: #1F6B66;
+      --primary-light: #E2F2F0;
+      --accent: #E08E45;
+      --accent-light: #FDF1E3;
+      --text-main: #2A3535;
+      --text-muted: #5F6F6E;
+      --border: #DDD4C3;
+      --success: #2E8B57;
+      --success-bg: #E7F6EC;
+      --error: #C84B4B;
+      --error-bg: #FCECEB;
+      --shadow: 0 6px 20px rgba(42, 53, 53, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      min-height: 100dvh;
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(42, 53, 53, 0.05);
+    }
+
+    .hub-link {
+      text-decoration: none;
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .accent-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .accent-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .accent-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2B8A84 0%, #3EA39C 100%);
+      color: #FFFDF8;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3.4vw, 1.85rem);
+      font-weight: 900;
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      opacity: 0.94;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .unit-label {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .unit-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .unit-tab {
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border-radius: 13px;
+      padding: 9px 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .unit-tab small {
+      font-size: 0.74rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .unit-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .sub-panel {
+      background: var(--primary-light);
+      border: 2px solid #B7DDD9;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .sub-tabs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .sub-tab {
+      border: 2px solid #9ECDC8;
+      background: #fff;
+      color: var(--primary-dark);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      text-align: left;
+    }
+
+    .sub-tab.active {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+
+    .sub-tab.is-empty {
+      opacity: 0.5;
+    }
+
+    .count-badge {
+      font-size: 0.76rem;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .sub-tab.active .count-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ctrl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: #FAF6EC;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 9px 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--bg-soft); color: var(--text-main); border: 2px solid var(--border); }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); }
+    .btn-danger { background: var(--error-bg); color: var(--error); border: 2px solid #E7A8A8; }
+
+    .dict-stage {
+      background: #FAF6EC;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .prompt-box {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .prompt-sub {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .prompt-main {
+      font-size: clamp(1.25rem, 3.2vw, 1.7rem);
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1.5;
+    }
+
+    .prompt-hint {
+      margin-top: 4px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .input-grid-verb {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      text-align: left;
+    }
+
+    .field-lbl {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .txt-inp {
+      width: 100%;
+      border: 2.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .txt-inp:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .txt-inp.ok { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .txt-inp.bad { border-color: var(--error); background: var(--error-bg); color: var(--error); }
+
+    .feedback {
+      display: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--success-bg); border: 2px solid #9AD5B2; color: #1D5E3A; }
+    .feedback.bad { background: var(--error-bg); border: 2px solid #E7A8A8; color: #8B2929; }
+
+    textarea.custom-ta {
+      width: 100%;
+      min-height: 95px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    /* ===== Paper Dictation & Self-Check Mode ===== */
+    .practice-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      background: var(--accent-light);
+      border: 2px solid #ECC79E;
+      border-radius: 15px;
+    }
+
+    .practice-mode-label {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #8C4E14;
+    }
+
+    .mode-switch-group {
+      display: inline-flex;
+      background: #fff;
+      border: 2px solid #E2B88B;
+      border-radius: 13px;
+      padding: 4px;
+      gap: 6px;
+    }
+
+    .mode-switch-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      font-weight: 900;
+      padding: 9px 16px;
+      min-height: 44px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mode-switch-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .paper-stage {
+      background: #FAF6EC;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .paper-prompt-card {
+      background: #fff;
+      border: 2.5px solid #B7DDD9;
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .paper-num-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 2px solid #9ECDC8;
+      border-radius: 999px;
+      padding: 5px 18px;
+      font-size: 1.05rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+    }
+
+    .paper-clue-main {
+      font-size: clamp(1.35rem, 3.6vw, 1.9rem);
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .paper-clue-sub {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .paper-clue-hint {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #B45D13;
+      background: var(--accent-light);
+      padding: 6px 14px;
+      border-radius: 10px;
+    }
+
+    .paper-audio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .paper-quick-settings {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 18px;
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 14px;
+      background: #FAF6EC;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .paper-setting-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .paper-select {
+      border: 2px solid #9ECDC8;
+      border-radius: 11px;
+      padding: 8px 12px;
+      min-height: 44px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .paper-auto-status {
+      display: none;
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 16px;
+      border-radius: 13px;
+      font-size: 0.98rem;
+      font-weight: 900;
+      line-height: 1.5;
+      background: var(--primary-light);
+      border: 2px solid #9ECDC8;
+      color: var(--primary-dark);
+    }
+
+    .paper-auto-status.show {
+      display: block;
+    }
+
+    .paper-auto-status.is-done {
+      background: var(--success-bg);
+      border-color: #7EC89B;
+      color: #1B5E38;
+    }
+
+    .btn-touch-lg {
+      min-height: 52px;
+      padding: 12px 22px;
+      font-size: 1.02rem;
+      border-radius: 14px;
+      justify-content: center;
+    }
+
+    .paper-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .paper-nav-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .review-tip {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      border: 1.5px solid #B7DDD9;
+      border-radius: 12px;
+      padding: 10px 14px;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .review-row {
+      background: #fff;
+      border: 2.5px solid #C8DDD9;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .review-row.is-wrong {
+      background: #FFF6F5;
+      border-color: #E39B9B;
+    }
+
+    .review-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .review-idx {
+      flex-shrink: 0;
+      min-width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .review-row.is-wrong .review-idx {
+      background: var(--error);
+    }
+
+    .review-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .review-answer {
+      font-size: clamp(1.18rem, 2.8vw, 1.45rem);
+      font-weight: 900;
+      color: #162424;
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .review-meta {
+      margin-top: 4px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .review-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .spk-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      font-size: 1.25rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .spk-btn:active { transform: scale(0.95); }
+
+    .judge-btn {
+      min-width: 118px;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 13px;
+      border: 2.5px solid #8CCBA6;
+      background: var(--success-bg);
+      color: #1B5E38;
+      font-size: 1rem;
+      font-weight: 900;
+      cursor: pointer;
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .judge-btn.is-wrong {
+      border-color: #E29595;
+      background: var(--error-bg);
+      color: #9C2B2B;
+    }
+
+    .judge-btn:active { transform: scale(0.97); }
+
+    .summary-card {
+      background: #fff;
+      border: 2.5px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary-card.show {
+      display: flex;
+    }
+
+    .summary-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-box.ok {
+      background: var(--success-bg);
+      border-color: #9AD5B2;
+      color: #1D5E3A;
+    }
+
+    .stat-box.bad {
+      background: var(--error-bg);
+      border-color: #E7A8A8;
+      color: #8B2929;
+    }
+
+    .stat-val {
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .stat-lbl {
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-top: 3px;
+      opacity: 0.9;
+    }
+
+    .summary-note {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    @media (max-width: 720px) {
+      .unit-tabs { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .unit-tabs, .sub-tabs, .input-grid-verb { grid-template-columns: 1fr; }
+      .review-row { flex-direction: column; align-items: stretch; }
+      .review-controls { justify-content: flex-end; }
+      .summary-stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a class="hub-link" href="index.html">Hub</a>
+        <strong style="color:var(--primary-dark);font-size:0.95rem;">English Dictation (1st Term · Ch 4–6)</strong>
+      </div>
+      <div class="accent-switch" id="accentSwitch">
+        <button type="button" class="accent-btn active" data-accent="en-GB">British (en-GB)</button>
+        <button type="button" class="accent-btn" data-accent="en-US">American (en-US)</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div>
+        <h1>P5 English Dictation</h1>
+        <div class="hero-sub">Escola de Santa Madalena · 1st Term Ch 4–6 · Vocabulary, Sentences, Verb Table, Pronouns &amp; Bonus</div>
+      </div>
+      <div class="hero-sub" id="wrongBadge">Wrong Bank: 0</div>
+    </header>
+
+    <section class="card">
+      <span class="unit-label">1. Choose Chapter</span>
+      <div class="unit-tabs" id="unitTabs">
+        <button type="button" class="unit-tab active" data-unit="ch4">
+          <span>Ch 4</span>
+          <small>Lost and found</small>
+        </button>
+        <button type="button" class="unit-tab" data-unit="ch5">
+          <span>Ch 5</span>
+          <small>Going on a tour</small>
+        </button>
+        <button type="button" class="unit-tab" data-unit="ch6">
+          <span>Ch 6</span>
+          <small>Travel fun</small>
+        </button>
+        <button type="button" class="unit-tab" data-unit="all">
+          <span>All Units</span>
+          <small>Ch 4–6</small>
+        </button>
+      </div>
+
+      <div class="sub-panel">
+        <span class="unit-label" id="subPanelLabel">2. Choose Section in Ch 4 · Lost and found</span>
+        <div class="sub-tabs" id="modeTabs">
+          <button type="button" class="sub-tab active" data-mode="vocab">
+            <span>A. Vocabulary</span>
+            <span class="count-badge" id="cntVocab">0</span>
+          </button>
+          <button type="button" class="sub-tab" data-mode="sentences">
+            <span>B. Sentences</span>
+            <span class="count-badge" id="cntSentences">0</span>
+          </button>
+          <button type="button" class="sub-tab" data-mode="verbs">
+            <span>C. Verb Table</span>
+            <span class="count-badge" id="cntVerbs">0</span>
+          </button>
+          <button type="button" class="sub-tab" data-mode="pronouns">
+            <span>D. Pronouns</span>
+            <span class="count-badge" id="cntPronouns">0</span>
+          </button>
+          <button type="button" class="sub-tab" data-mode="bonus">
+            <span id="bonusTabText">Bonus</span>
+            <span class="count-badge" id="cntBonus">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div id="scopeStatus" style="font-size:0.88rem;font-weight:800;color:var(--primary-dark);"></div>
+        <div style="display:inline-flex;gap:6px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft" id="customModeBtn">Custom List</button>
+          <button type="button" class="btn btn-soft" id="shuffleBtn">Shuffle Order</button>
+          <button type="button" class="btn btn-soft" id="practiceWrongBtn">Wrong Bank (<span id="wrongCntBtn">0</span>)</button>
+        </div>
+      </div>
+
+      <div class="practice-mode-bar">
+        <span class="practice-mode-label">Dictation Mode</span>
+        <div class="mode-switch-group" id="practiceModeSwitch">
+          <button type="button" class="mode-switch-btn active" data-style="typing">⌨️ Online Typing</button>
+          <button type="button" class="mode-switch-btn" data-style="paper">📝 Paper Mode</button>
+        </div>
+      </div>
+
+      <div class="ctrl-bar">
+        <button type="button" class="btn btn-primary" id="readCurrentBtn">Read Aloud</button>
+        <button type="button" class="btn btn-soft" id="pauseBtn">Pause</button>
+        <button type="button" class="btn btn-soft" id="stopBtn">Stop</button>
+        <label style="display:inline-flex;align-items:center;gap:4px;">
+          Speed:
+          <select id="rateSelect" style="border:1.5px solid var(--border);border-radius:8px;padding:4px 6px;font-weight:800;background:#fff;">
+            <option value="0.78">0.78x</option>
+            <option value="0.92" selected>0.92x</option>
+            <option value="1.05">1.05x</option>
+          </select>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:4px;">
+          Auto Next:
+          <select id="autoSecSelect" style="border:1.5px solid var(--border);border-radius:8px;padding:4px 6px;font-weight:800;background:#fff;">
+            <option value="0" selected>Manual</option>
+            <option value="5">5s</option>
+            <option value="8">8s</option>
+            <option value="12">12s</option>
+          </select>
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:4px;">
+          <input type="checkbox" id="shuffleChk" checked /> Random Order
+        </label>
+      </div>
+
+      <div class="dict-stage" id="typingStage">
+        <div class="stage-top">
+          <span id="itemProgress">1 / 1</span>
+          <span id="itemChapter">CH 4 · A. VOCABULARY</span>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-sub" id="promptSub">Listen to the audio and type the answer</div>
+          <div class="prompt-main" id="promptMain">Tap "Read Aloud" to listen</div>
+          <div class="prompt-hint" id="promptHint" style="display:none;"></div>
+        </div>
+
+        <div id="answerInputs"></div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;">
+          <div style="display:inline-flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft" id="prevBtn">Prev</button>
+            <button type="button" class="btn btn-soft" id="nextBtn">Next</button>
+          </div>
+          <div style="display:inline-flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-accent" id="checkBtn">Check</button>
+            <button type="button" class="btn btn-outline" id="revealBtn">Show Answer</button>
+          </div>
+        </div>
+
+        <div class="feedback" id="feedbackBox"></div>
+      </div>
+
+      <div class="paper-stage" id="paperStage" style="display:none;">
+        <!-- Phase 1: Paper Dictation (Hidden Answers) -->
+        <div id="paperDictatingView">
+          <div class="stage-top" style="margin-bottom:12px;">
+            <span id="paperProgress">Question 1 / 1</span>
+            <span id="paperChapter">CH 4 · A. VOCABULARY</span>
+          </div>
+
+          <div class="paper-prompt-card">
+            <div class="paper-num-badge" id="paperNumBadge">Question 1 / 1</div>
+            <div class="paper-clue-sub" id="paperClueSub">Vocabulary Dictation</div>
+            <div class="paper-clue-main" id="paperClueMain">Listen &amp; Write on Paper</div>
+            <div class="paper-clue-hint" id="paperClueHint" style="display:none;"></div>
+            <div class="paper-audio-actions">
+              <button type="button" class="btn btn-primary btn-touch-lg" id="paperReadBtn">🔊 Read Aloud</button>
+              <button type="button" class="btn btn-soft btn-touch-lg" id="paperPauseBtn">⏸ Pause</button>
+              <button type="button" class="btn btn-soft btn-touch-lg" id="paperStopBtn">⏹ Stop</button>
+            </div>
+            <div class="paper-quick-settings">
+              <label class="paper-setting-item" for="paperRateSelect">
+                <span>🐢 Speed:</span>
+                <select id="paperRateSelect" class="paper-select">
+                  <option value="0.78">0.78x (Slow)</option>
+                  <option value="0.92" selected>0.92x (Normal)</option>
+                  <option value="1.05">1.05x (Fast)</option>
+                </select>
+              </label>
+              <label class="paper-setting-item" for="paperAutoSecSelect">
+                <span>⏱ Auto Next:</span>
+                <select id="paperAutoSecSelect" class="paper-select">
+                  <option value="0" selected>Manual</option>
+                  <option value="5">5s</option>
+                  <option value="8">8s</option>
+                  <option value="12">12s</option>
+                </select>
+              </label>
+            </div>
+            <div class="paper-auto-status" id="paperAutoStatus"></div>
+          </div>
+
+          <div class="paper-nav-row" style="margin-top:16px;">
+            <div class="paper-nav-group">
+              <button type="button" class="btn btn-soft btn-touch-lg" id="paperPrevBtn">⬅ Prev</button>
+              <button type="button" class="btn btn-soft btn-touch-lg" id="paperNextBtn">Next ➡</button>
+            </div>
+            <button type="button" class="btn btn-accent btn-touch-lg" id="finishPaperBtn">✅ Finish &amp; Self-Check</button>
+          </div>
+        </div>
+
+        <!-- Phase 2: Self-Check Review List & Summary -->
+        <div id="paperReviewView" style="display:none;flex-direction:column;gap:14px;">
+          <div class="review-header">
+            <div>
+              <strong style="font-size:1.12rem;color:var(--primary-dark);" id="reviewTitle">Self-Check List</strong>
+              <div style="font-size:0.86rem;font-weight:700;color:var(--text-muted);" id="reviewMeta">Listed in dictation order</div>
+            </div>
+            <button type="button" class="btn btn-soft" id="backToPaperBtn">⬅ Back</button>
+          </div>
+
+          <div class="review-tip">
+            Check your paper answers: all items default to &ldquo;✅ Correct&rdquo;. Tap any mistake to mark it as &ldquo;❌ Wrong&rdquo;, or tap 🔊 to listen again.
+          </div>
+
+          <div class="review-list" id="reviewList"></div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;">
+            <button type="button" class="btn btn-soft btn-touch-lg" id="restartPaperBtn">🔄 Practice Again</button>
+            <button type="button" class="btn btn-primary btn-touch-lg" id="confirmReviewBtn">📋 Confirm Results</button>
+          </div>
+
+          <div class="summary-card" id="reviewSummaryCard">
+            <h3 class="summary-title">📊 Dictation Summary</h3>
+            <div class="summary-stats">
+              <div class="stat-box ok">
+                <div class="stat-val" id="sumCorrect">0 / 0</div>
+                <div class="stat-lbl">Correct / Total</div>
+              </div>
+              <div class="stat-box bad">
+                <div class="stat-val" id="sumWrong">0</div>
+                <div class="stat-lbl">Wrong</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-val" id="sumRate">0%</div>
+                <div class="stat-lbl">Accuracy</div>
+              </div>
+            </div>
+            <div class="summary-note" id="summaryNote"></div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button type="button" class="btn btn-primary btn-touch-lg" id="summaryAgainBtn">🔄 Practice Again</button>
+              <button type="button" class="btn btn-accent btn-touch-lg" id="summaryWrongBtn" style="display:none;">🎯 Practice Wrong Items</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span>Custom Dictation List (One item per line)</span>
+        <button type="button" class="btn btn-danger" id="clearCustomBtn">Clear Custom</button>
+      </div>
+      <textarea class="custom-ta" id="customTextarea" placeholder="Vocabulary / Sentences / Bonus: one per line, e.g.&#10;a backpack&#10;I have eaten local food.&#10;&#10;Verb Table (3 parts per line):&#10;light | lit | lit&#10;&#10;Possessive Pronouns (3 parts per line):&#10;I | my thing(s) | mine"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button type="button" class="btn btn-primary" id="saveCustomBtn">Save Custom List</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Structured to match Vocab List_1st Term_ch4-6.md
+      const LESSONS = {
+        ch4: {
+          label: 'Ch 4',
+          title: 'Lost and found',
+          vocab: [
+            { en: 'a backpack' },
+            { en: 'a hairbrush' },
+            { en: 'a racket' },
+            { en: 'a hair clip' },
+            { en: 'a mirror' },
+            { en: 'goggles' },
+            { en: 'headphones' },
+            { en: 'a gold necklace' },
+            { en: 'a diamond ring' },
+            { en: 'a crystal bracelet' },
+            { en: 'silver earrings' },
+            { en: 'a woollen cardigan' },
+            { en: 'a cotton top' },
+            { en: 'a leather coin purse' },
+            { en: 'a hair ribbon' },
+            { en: 'earmuffs' },
+            { en: 'a headband' },
+            { en: 'a sunhat' },
+            { en: 'earbuds' }
+          ],
+          sentences: [
+            "Is this cotton top yours? Yes, it's mine.",
+            "Are these wet wipes yours? No, they aren't ours.",
+            "Whose backpack is this? Tim has a green one. I think it's his.",
+            "Whose rackets are these? They're theirs.",
+            "A: Oh no! I can't find my pen. B: Let's check the drawer."
+          ],
+          verbs: [
+            { num: 31, base: 'light', past: 'lit', pp: 'lit', zh: '點(火)；點燃' },
+            { num: 32, base: 'lose', past: 'lost', pp: 'lost', zh: '丟失，失' },
+            { num: 33, base: 'make', past: 'made', pp: 'made', zh: '製造' },
+            { num: 34, base: 'meet', past: 'met', pp: 'met', zh: '遇見；碰上' },
+            { num: 35, base: 'pay', past: 'paid', pp: 'paid', zh: '支付；付款給' },
+            { num: 36, base: 'put', past: 'put', pp: 'put', zh: '放，擺，裝' },
+            { num: 37, base: 'read', past: 'read', pp: 'read', zh: '讀' },
+            { num: 38, base: 'ride', past: 'rode', pp: 'ridden', zh: '騎馬，乘車' },
+            { num: 39, base: 'ring', past: 'rang', pp: 'rung', zh: '響' },
+            { num: 40, base: 'rise', past: 'rose', pp: 'risen', zh: '上升；升起' }
+          ],
+          pronouns: [
+            { subject: 'I', refer: 'my thing(s)', possessive: 'mine' },
+            { subject: 'we', refer: 'our thing(s)', possessive: 'ours' },
+            { subject: 'you', refer: 'your thing(s)', possessive: 'yours' },
+            { subject: 'they', refer: 'their thing(s)', possessive: 'theirs' },
+            { subject: 'he', refer: 'his thing(s)', possessive: 'his' },
+            { subject: 'she', refer: 'her thing(s)', possessive: 'hers' }
+          ],
+          bonusLabel: 'Extra Curricular Activities',
+          bonusShort: 'Bonus: Activities',
+          bonus: [
+            { en: 'Taekwondo' },
+            { en: 'Choir' },
+            { en: 'Creativity Design' },
+            { en: 'Carpentry' },
+            { en: 'Lion Dance' },
+            { en: 'Fencing' },
+            { en: 'Badminton' },
+            { en: 'Basketball' },
+            { en: 'Diabolo' },
+            { en: 'Ukulele' }
+          ]
+        },
+        ch5: {
+          label: 'Ch 5',
+          title: 'Going on a tour',
+          vocab: [
+            { en: 'do some sightseeing' },
+            { en: 'make videos' },
+            { en: 'speak to local people' },
+            { en: 'send postcards' },
+            { en: 'eat local food' },
+            { en: 'buy souvenirs' },
+            { en: 'meet relatives' },
+            { en: 'search for information about the country' },
+            { en: 'exchange some money' },
+            { en: 'book a local tour' },
+            { en: 'print out the e-ticket' },
+            { en: 'pack your suitcase' },
+            { en: 'bring a passport' },
+            { en: 'bring medicine and plaster' },
+            { en: 'bring sunscreen' },
+            { en: 'bring soap, shampoo and body wash' }
+          ],
+          sentences: [
+            'I have eaten local food.',
+            'He has packed his suitcase.',
+            'Have you met your uncle yet? Yes, I have already met him.',
+            "Has Sara made any videos yet? No, she hasn't made any videos yet.",
+            'Have you spoken to any other local people? Yes, I have.',
+            'My English skills have already improved.'
+          ],
+          verbs: [
+            { num: 41, base: 'throw', past: 'threw', pp: 'thrown', zh: '拋' },
+            { num: 42, base: 'make', past: 'made', pp: 'made', zh: '製造' },
+            { num: 43, base: 'draw', past: 'drew', pp: 'drawn', zh: '畫，繪製／提取' },
+            { num: 44, base: 'give', past: 'gave', pp: 'given', zh: '給' },
+            { num: 45, base: 'do', past: 'did', pp: 'done', zh: '做，幹，製作' },
+            { num: 46, base: 'go', past: 'went', pp: 'gone', zh: '去' },
+            { num: 47, base: 'write', past: 'wrote', pp: 'written', zh: '寫下，書寫' },
+            { num: 48, base: 'take', past: 'took', pp: 'taken', zh: '拿，取；握' },
+            { num: 49, base: 'feed', past: 'fed', pp: 'fed', zh: '餵(養)；飼(養)' },
+            { num: 50, base: 'blow', past: 'blew', pp: 'blown', zh: '吹，刮' }
+          ],
+          pronouns: [],
+          bonusLabel: 'Numbers',
+          bonusShort: 'Bonus: Numbers',
+          bonus: [
+            { en: 'one', hint: '1' },
+            { en: 'two', hint: '2' },
+            { en: 'three', hint: '3' },
+            { en: 'four', hint: '4' },
+            { en: 'five', hint: '5' },
+            { en: 'six', hint: '6' },
+            { en: 'seven', hint: '7' },
+            { en: 'eight', hint: '8' },
+            { en: 'nine', hint: '9' },
+            { en: 'ten', hint: '10' },
+            { en: 'eleven', hint: '11' },
+            { en: 'twelve', hint: '12' },
+            { en: 'thirteen', hint: '13' },
+            { en: 'fourteen', hint: '14' },
+            { en: 'fifteen', hint: '15' },
+            { en: 'sixteen', hint: '16' },
+            { en: 'seventeen', hint: '17' },
+            { en: 'eighteen', hint: '18' },
+            { en: 'nineteen', hint: '19' },
+            { en: 'twenty', hint: '20' },
+            { en: 'thirty', hint: '30' },
+            { en: 'forty', hint: '40' },
+            { en: 'fifty', hint: '50' },
+            { en: 'sixty', hint: '60' },
+            { en: 'seventy', hint: '70' },
+            { en: 'eighty', hint: '80' },
+            { en: 'ninety', hint: '90' },
+            { en: 'one hundred', hint: '100' }
+          ]
+        },
+        ch6: {
+          label: 'Ch 6',
+          title: 'Travel fun',
+          vocab: [
+            { en: 'take photos with cartoon characters' },
+            { en: 'go on a boat trip' },
+            { en: 'go skiing' },
+            { en: 'explore a cave' },
+            { en: 'visit a chocolate factory' },
+            { en: 'go on a tour at a castle' },
+            { en: 'watch a play at a theatre' },
+            { en: 'visit a temple' },
+            { en: 'visit a fishing village' },
+            { en: 'eat sushi at a fish market' },
+            { en: 'take a ride in a hot-air balloon' },
+            { en: 'roast goose' },
+            { en: 'roast turkey' },
+            { en: 'rice with deep-fried pork chop', hint: 'Japanese' },
+            { en: 'pineapple fried rice', hint: 'Thai' }
+          ],
+          sentences: [
+            "Have you ever been to Thailand? No, I've never been there.",
+            'Have you ever been to Tokyo Disneyland? Yes, I have been there once.',
+            'What did you do in Thailand? I visited a fishing village.',
+            "How many times have you travelled abroad? I've travelled abroad twice.",
+            'This summer, my parents and I stayed at a beautiful beach resort.',
+            'I fell in love with the local food during our stay in Japan.'
+          ],
+          verbs: [
+            { num: 51, base: 'hear', past: 'heard', pp: 'heard', zh: '聽見；聽' },
+            { num: 52, base: 'hit', past: 'hit', pp: 'hit', zh: '打擊' },
+            { num: 53, base: 'hold', past: 'held', pp: 'held', zh: '握著；抓住' },
+            { num: 54, base: 'hurt', past: 'hurt', pp: 'hurt', zh: '受傷' },
+            { num: 55, base: 'keep', past: 'kept', pp: 'kept', zh: '保持' },
+            { num: 56, base: 'know', past: 'knew', pp: 'known', zh: '知道' },
+            { num: 57, base: 'learn', past: 'learnt/learned', pp: 'learnt/learned', zh: '學習；學會' },
+            { num: 58, base: 'leave', past: 'left', pp: 'left', zh: '離開' },
+            { num: 59, base: 'lend', past: 'lent', pp: 'lent', zh: '借' },
+            { num: 60, base: 'lie', past: 'lay', pp: 'lain', zh: '躺' }
+          ],
+          pronouns: [],
+          bonusLabel: 'Food & Drinks',
+          bonusShort: 'Bonus: Food & Drinks',
+          bonus: [
+            { en: 'hamburger', hint: 'Food' },
+            { en: 'French fries', hint: 'Food' },
+            { en: 'fried chicken', hint: 'Food' },
+            { en: 'spaghetti', hint: 'Food' },
+            { en: 'curry beef', hint: 'Food' },
+            { en: 'lemonade', hint: 'Drinks' },
+            { en: 'fruit juice', hint: 'Drinks' },
+            { en: 'coffee', hint: 'Drinks' },
+            { en: 'soft drinks', hint: 'Drinks' },
+            { en: 'tea with milk', hint: 'Drinks' }
+          ]
+        }
+      };
+
+      const UNIT_ORDER = ['ch4', 'ch5', 'ch6'];
+      const ALL_MODES = ['vocab', 'sentences', 'verbs', 'pronouns', 'bonus'];
+      const MODE_LABELS = {
+        vocab: 'A. Vocabulary',
+        sentences: 'B. Sentences',
+        verbs: 'C. Verb Table',
+        pronouns: 'D. Possessive Pronouns',
+        bonus: 'Bonus'
+      };
+
+      const STORE_KEY = 'p5_eng_dictation_t1_ch4_6_v2';
+      let store = { wrongIds: [], customRaw: '' };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          store.wrongIds = Array.isArray(saved.wrongIds) ? saved.wrongIds : [];
+          store.customRaw = typeof saved.customRaw === 'string' ? saved.customRaw : '';
+        }
+      } catch (e) {}
+
+      function saveStore() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+      }
+
+      function shuffleArr(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      const state = {
+        unit: 'ch4',          // 'ch4' | 'ch5' | 'ch6' | 'all'
+        mode: 'vocab',        // 'vocab' | 'sentences' | 'verbs' | 'pronouns' | 'bonus'
+        specialView: null,    // null | 'wrong' | 'custom'
+        practiceStyle: 'typing', // 'typing' | 'paper'
+        paperPhase: 'dictating', // 'dictating' | 'review'
+        reviewWrongIdx: new Set(),
+        reviewSubmitted: false,
+        accent: 'en-GB',
+        items: [],
+        idx: 0,
+        paused: false,
+        autoTimer: null,
+        autoCountdownTimer: null,
+        autoRemainingSec: 0,
+        speakSeq: 0
+      };
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+
+      function setPaperAutoStatus(text, isDone = false) {
+        const el = document.getElementById('paperAutoStatus');
+        if (!el) return;
+        if (!text) {
+          el.textContent = '';
+          el.className = 'paper-auto-status';
+          return;
+        }
+        el.textContent = text;
+        el.className = `paper-auto-status show${isDone ? ' is-done' : ''}`;
+      }
+
+      function clearAutoTimers() {
+        if (state.autoTimer) { clearTimeout(state.autoTimer); state.autoTimer = null; }
+        if (state.autoCountdownTimer) { clearInterval(state.autoCountdownTimer); state.autoCountdownTimer = null; }
+        state.autoRemainingSec = 0;
+      }
+
+      function syncPauseUI() {
+        const pBtn = document.getElementById('pauseBtn');
+        const ppBtn = document.getElementById('paperPauseBtn');
+        const speaking = Boolean(synth && (synth.speaking || synth.pending));
+        const countingDown = Boolean(state.autoTimer || state.autoRemainingSec > 0);
+        const active = speaking || countingDown || state.paused;
+        if (pBtn) {
+          pBtn.textContent = state.paused ? 'Resume' : 'Pause';
+          pBtn.style.opacity = active ? '1' : '0.6';
+        }
+        if (ppBtn) {
+          ppBtn.textContent = state.paused ? '▶ Resume' : '⏸ Pause';
+          ppBtn.style.opacity = active ? '1' : '0.65';
+        }
+      }
+
+      function stopAllAudio() {
+        state.speakSeq++;
+        state.paused = false;
+        clearAutoTimers();
+        if (synth) { try { synth.cancel(); } catch (e) {} }
+        setPaperAutoStatus('');
+        syncPauseUI();
+      }
+
+      function speakEn(text, onDone) {
+        if (!synth || !text) return;
+        stopAllAudio();
+        const mySeq = state.speakSeq;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = state.accent;
+        u.rate = parseFloat(document.getElementById('rateSelect').value) || 0.92;
+        const voices = synth.getVoices();
+        const v = voices.find(x => x.lang.toLowerCase() === state.accent.toLowerCase())
+          || voices.find(x => x.lang.toLowerCase().startsWith('en'));
+        if (v) u.voice = v;
+        u.onstart = () => {
+          if (mySeq !== state.speakSeq) return;
+          syncPauseUI();
+        };
+        u.onend = () => {
+          if (mySeq !== state.speakSeq) return;
+          state.paused = false;
+          syncPauseUI();
+          if (typeof onDone === 'function') onDone();
+        };
+        u.onerror = () => {
+          if (mySeq !== state.speakSeq) return;
+          state.paused = false;
+          syncPauseUI();
+        };
+        synth.speak(u);
+        syncPauseUI();
+      }
+
+      function getUnitPool(unitKey, modeKey) {
+        const targets = unitKey === 'all' ? UNIT_ORDER : [unitKey];
+        const result = [];
+        targets.forEach(uKey => {
+          const lesson = LESSONS[uKey];
+          if (!lesson) return;
+          const list = lesson[modeKey] || [];
+          list.forEach((raw, i) => {
+            if (modeKey === 'verbs') {
+              result.push({
+                id: `verbs:${uKey}:${i}`,
+                unit: uKey,
+                unitLabel: lesson.label,
+                mode: 'verbs',
+                num: raw.num,
+                base: raw.base,
+                past: raw.past,
+                pp: raw.pp,
+                zh: raw.zh || ''
+              });
+            } else if (modeKey === 'pronouns') {
+              result.push({
+                id: `pronouns:${uKey}:${i}`,
+                unit: uKey,
+                unitLabel: lesson.label,
+                mode: 'pronouns',
+                subject: raw.subject,
+                refer: raw.refer,
+                possessive: raw.possessive
+              });
+            } else if (modeKey === 'sentences') {
+              result.push({
+                id: `sentences:${uKey}:${i}`,
+                unit: uKey,
+                unitLabel: lesson.label,
+                mode: 'sentences',
+                en: raw
+              });
+            } else {
+              const obj = typeof raw === 'string' ? { en: raw } : raw;
+              result.push({
+                id: `${modeKey}:${uKey}:${i}`,
+                unit: uKey,
+                unitLabel: lesson.label,
+                topicLabel: modeKey === 'bonus' ? lesson.bonusLabel : '',
+                mode: modeKey,
+                en: obj.en,
+                hint: obj.hint || ''
+              });
+            }
+          });
+        });
+        return result;
+      }
+
+      function parseCustomItems() {
+        const lines = (store.customRaw || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        return lines.map((line, i) => {
+          const parts = line.split('|').map(s => s.trim());
+          if (state.mode === 'verbs' && parts.length >= 3) {
+            return {
+              id: `cust:verbs:${i}`,
+              unit: 'custom',
+              unitLabel: 'Custom',
+              mode: 'verbs',
+              num: i + 1,
+              base: parts[0],
+              past: parts[1],
+              pp: parts[2],
+              zh: parts[3] || ''
+            };
+          }
+          if (state.mode === 'pronouns' && parts.length >= 3) {
+            return {
+              id: `cust:pronouns:${i}`,
+              unit: 'custom',
+              unitLabel: 'Custom',
+              mode: 'pronouns',
+              subject: parts[0],
+              refer: parts[1],
+              possessive: parts[2]
+            };
+          }
+          return {
+            id: `cust:${state.mode}:${i}`,
+            unit: 'custom',
+            unitLabel: 'Custom',
+            mode: state.mode,
+            en: parts[0],
+            hint: parts[1] || ''
+          };
+        });
+      }
+
+      function updateCategoryCounts() {
+        const bonusBtnText = state.specialView === 'custom'
+          ? 'Bonus'
+          : (state.unit === 'all' ? 'Bonus: All' : LESSONS[state.unit].bonusShort);
+        document.getElementById('bonusTabText').textContent = bonusBtnText;
+
+        const badgeMap = {
+          vocab: 'cntVocab',
+          sentences: 'cntSentences',
+          verbs: 'cntVerbs',
+          pronouns: 'cntPronouns',
+          bonus: 'cntBonus'
+        };
+
+        if (state.specialView === 'custom') {
+          const custCount = parseCustomItems().length;
+          ALL_MODES.forEach(m => {
+            document.getElementById(badgeMap[m]).textContent = custCount;
+            const tab = document.querySelector(`#modeTabs .sub-tab[data-mode="${m}"]`);
+            if (tab) tab.classList.toggle('is-empty', custCount === 0);
+          });
+          return;
+        }
+
+        const wrongSet = new Set(store.wrongIds);
+        ALL_MODES.forEach(m => {
+          const pool = getUnitPool(state.unit, m);
+          const count = state.specialView === 'wrong'
+            ? pool.filter(it => wrongSet.has(it.id)).length
+            : pool.length;
+          document.getElementById(badgeMap[m]).textContent = count;
+          const tab = document.querySelector(`#modeTabs .sub-tab[data-mode="${m}"]`);
+          if (tab) tab.classList.toggle('is-empty', count === 0);
+        });
+      }
+
+      function getModeDisplayTitle(modeKey) {
+        if (modeKey === 'bonus' && state.specialView !== 'custom' && state.unit !== 'all') {
+          return `Bonus: ${LESSONS[state.unit].bonusLabel}`;
+        }
+        return MODE_LABELS[modeKey];
+      }
+
+      function updateHeaderLabels() {
+        const unitTitle = state.specialView === 'custom'
+          ? 'Custom List'
+          : (state.unit === 'all'
+            ? 'All Units (Ch 4–6)'
+            : `${LESSONS[state.unit].label} · ${LESSONS[state.unit].title}`);
+        document.getElementById('subPanelLabel').textContent = `2. Choose Section in ${unitTitle}`;
+
+        const modeText = getModeDisplayTitle(state.mode);
+        if (state.specialView === 'wrong') {
+          document.getElementById('scopeStatus').textContent = `Current View: Wrong Bank · ${unitTitle} · ${modeText}`;
+        } else if (state.specialView === 'custom') {
+          document.getElementById('scopeStatus').textContent = `Current View: Custom List · ${modeText}`;
+        } else {
+          document.getElementById('scopeStatus').textContent = `Current View: ${unitTitle} · ${modeText}`;
+        }
+      }
+
+      function buildQueue() {
+        let list = [];
+        if (state.specialView === 'custom') {
+          list = parseCustomItems();
+        } else {
+          list = getUnitPool(state.unit, state.mode);
+          if (state.specialView === 'wrong') {
+            list = list.filter(it => store.wrongIds.includes(it.id));
+          }
+        }
+        if (document.getElementById('shuffleChk').checked) {
+          list = shuffleArr(list);
+        }
+        state.items = list;
+        state.idx = 0;
+      }
+
+      function updateWrongBadges() {
+        const n = store.wrongIds.length;
+        document.getElementById('wrongBadge').textContent = `Wrong Bank: ${n}`;
+        document.getElementById('wrongCntBtn').textContent = n;
+      }
+
+      function norm(s) {
+        return String(s || '').trim().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').toLowerCase();
+      }
+
+      function renderCurrent(rebuild = false) {
+        clearAutoTimers();
+        updateCategoryCounts();
+        updateHeaderLabels();
+        if (rebuild) {
+          buildQueue();
+          state.paperPhase = 'dictating';
+          state.reviewWrongIdx = new Set();
+          state.reviewSubmitted = false;
+        }
+
+        syncPracticeStyleUI();
+        renderTypingStage();
+        renderPaperStage();
+        syncPauseUI();
+      }
+
+      function syncPracticeStyleUI() {
+        const isPaper = state.practiceStyle === 'paper';
+        document.getElementById('typingStage').style.display = isPaper ? 'none' : 'flex';
+        document.getElementById('paperStage').style.display = isPaper ? 'flex' : 'none';
+        document.querySelectorAll('#practiceModeSwitch .mode-switch-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.style === state.practiceStyle);
+        });
+      }
+
+      function renderTypingStage() {
+        const fb = document.getElementById('feedbackBox');
+        fb.className = 'feedback';
+        fb.textContent = '';
+
+        const hintEl = document.getElementById('promptHint');
+        hintEl.style.display = 'none';
+        hintEl.textContent = '';
+
+        const tagLabel = state.specialView === 'custom'
+          ? `CUSTOM · ${getModeDisplayTitle(state.mode).toUpperCase()}`
+          : `${(state.unit === 'all' ? 'ALL UNITS' : LESSONS[state.unit].label).toUpperCase()} · ${getModeDisplayTitle(state.mode).toUpperCase()}`;
+        document.getElementById('itemChapter').textContent = tagLabel;
+
+        if (!state.items.length) {
+          document.getElementById('itemProgress').textContent = '0 / 0';
+          document.getElementById('promptSub').textContent = 'No items available';
+          if (state.specialView === 'wrong') {
+            document.getElementById('promptMain').textContent = 'No wrong items in this section.';
+          } else if (state.specialView === 'custom') {
+            document.getElementById('promptMain').textContent = 'No items in Custom List yet.';
+          } else {
+            const unitName = state.unit === 'all' ? 'All Units' : LESSONS[state.unit].label;
+            document.getElementById('promptMain').textContent = `No ${getModeDisplayTitle(state.mode)} items in ${unitName}.`;
+          }
+          document.getElementById('answerInputs').innerHTML = '';
+          return;
+        }
+
+        if (state.idx >= state.items.length) state.idx = 0;
+        const cur = state.items[state.idx];
+
+        document.getElementById('itemProgress').textContent = `${state.idx + 1} / ${state.items.length}`;
+        const sectionTag = cur.topicLabel ? `BONUS: ${cur.topicLabel}` : MODE_LABELS[state.mode];
+        document.getElementById('itemChapter').textContent = `${cur.unitLabel.toUpperCase()} · ${sectionTag.toUpperCase()}`;
+
+        const box = document.getElementById('answerInputs');
+        if (state.mode === 'verbs') {
+          document.getElementById('promptSub').textContent = cur.num ? `Verb Table Dictation (#${cur.num})` : 'Verb Table Dictation';
+          document.getElementById('promptMain').textContent = 'Tap "Read Aloud" to listen';
+          box.innerHTML = `
+            <div class="input-grid-verb">
+              <div class="field-box">
+                <label class="field-lbl" for="baseInp">Base Form</label>
+                <input type="text" class="txt-inp" id="baseInp" placeholder="Base Form" autocomplete="off" />
+              </div>
+              <div class="field-box">
+                <label class="field-lbl" for="pastInp">Simple Past</label>
+                <input type="text" class="txt-inp" id="pastInp" placeholder="Simple Past" autocomplete="off" />
+              </div>
+              <div class="field-box">
+                <label class="field-lbl" for="ppInp">Past Participle</label>
+                <input type="text" class="txt-inp" id="ppInp" placeholder="Past Participle" autocomplete="off" />
+              </div>
+            </div>`;
+        } else if (state.mode === 'pronouns') {
+          document.getElementById('promptSub').textContent = 'Subject Pronoun → Refer to';
+          document.getElementById('promptMain').textContent = `${cur.subject} → ${cur.refer}`;
+          box.innerHTML = `
+            <div class="field-box">
+              <label class="field-lbl" for="spellInp">Possessive Pronoun</label>
+              <input type="text" class="txt-inp" id="spellInp" placeholder="e.g. mine, ours, yours..." autocomplete="off" />
+            </div>`;
+        } else {
+          const subMap = {
+            vocab: 'Vocabulary Dictation',
+            sentences: 'Sentence Dictation',
+            bonus: cur.topicLabel ? `Bonus Dictation · ${cur.topicLabel}` : 'Bonus Dictation'
+          };
+          document.getElementById('promptSub').textContent = subMap[state.mode] || 'Dictation';
+          document.getElementById('promptMain').textContent = 'Tap "Read Aloud" to listen';
+          if (cur.hint) {
+            hintEl.textContent = `Hint: ${cur.hint}`;
+            hintEl.style.display = 'block';
+          }
+          box.innerHTML = `
+            <div class="field-box">
+              <label class="field-lbl" for="spellInp">Type your answer</label>
+              <input type="text" class="txt-inp" id="spellInp" placeholder="Type here..." autocomplete="off" />
+            </div>`;
+        }
+
+        box.querySelectorAll('.txt-inp').forEach(inp => {
+          inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') checkAnswer(false);
+          });
+        });
+      }
+
+      function renderPaperStage() {
+        const dictView = document.getElementById('paperDictatingView');
+        const reviewView = document.getElementById('paperReviewView');
+
+        if (state.paperPhase === 'review' && state.items.length > 0) {
+          dictView.style.display = 'none';
+          reviewView.style.display = 'flex';
+          renderPaperReviewList();
+          return;
+        }
+
+        dictView.style.display = 'block';
+        reviewView.style.display = 'none';
+
+        const hintEl = document.getElementById('paperClueHint');
+        hintEl.style.display = 'none';
+        hintEl.textContent = '';
+
+        const readBtn = document.getElementById('paperReadBtn');
+        const pauseBtn = document.getElementById('paperPauseBtn');
+        const stopBtn = document.getElementById('paperStopBtn');
+        const prevBtn = document.getElementById('paperPrevBtn');
+        const nextBtn = document.getElementById('paperNextBtn');
+        const finishBtn = document.getElementById('finishPaperBtn');
+
+        const tagLabel = state.specialView === 'custom'
+          ? `CUSTOM · ${getModeDisplayTitle(state.mode).toUpperCase()}`
+          : `${(state.unit === 'all' ? 'ALL UNITS' : LESSONS[state.unit].label).toUpperCase()} · ${getModeDisplayTitle(state.mode).toUpperCase()}`;
+        document.getElementById('paperChapter').textContent = tagLabel;
+
+        if (!state.items.length) {
+          document.getElementById('paperProgress').textContent = 'Question 0 / 0';
+          document.getElementById('paperNumBadge').textContent = 'No Items';
+          document.getElementById('paperClueSub').textContent = 'No items available';
+          if (state.specialView === 'wrong') {
+            document.getElementById('paperClueMain').textContent = 'No wrong items in this section.';
+          } else if (state.specialView === 'custom') {
+            document.getElementById('paperClueMain').textContent = 'No items in Custom List yet.';
+          } else {
+            const unitName = state.unit === 'all' ? 'All Units' : LESSONS[state.unit].label;
+            document.getElementById('paperClueMain').textContent = `No ${getModeDisplayTitle(state.mode)} items in ${unitName}.`;
+          }
+          readBtn.disabled = true;
+          pauseBtn.disabled = true;
+          stopBtn.disabled = true;
+          prevBtn.disabled = true;
+          nextBtn.disabled = true;
+          finishBtn.disabled = true;
+          setPaperAutoStatus('');
+          return;
+        }
+
+        readBtn.disabled = false;
+        pauseBtn.disabled = false;
+        stopBtn.disabled = false;
+        prevBtn.disabled = false;
+        nextBtn.disabled = false;
+        finishBtn.disabled = false;
+
+        if (state.idx >= state.items.length) state.idx = 0;
+        const cur = state.items[state.idx];
+        const progressTxt = `Question ${state.idx + 1} / ${state.items.length}`;
+        document.getElementById('paperProgress').textContent = progressTxt;
+        document.getElementById('paperNumBadge').textContent = progressTxt;
+
+        const sectionTag = cur.topicLabel ? `BONUS: ${cur.topicLabel}` : MODE_LABELS[state.mode];
+        document.getElementById('paperChapter').textContent = `${cur.unitLabel.toUpperCase()} · ${sectionTag.toUpperCase()}`;
+
+        if (state.mode === 'verbs') {
+          document.getElementById('paperClueSub').textContent = cur.num
+            ? `Verb Table (#${cur.num}) · Write Base Form, Simple Past & Past Participle`
+            : 'Verb Table · Write Base Form, Simple Past & Past Participle';
+          document.getElementById('paperClueMain').textContent = 'Listen & Write on Paper';
+        } else if (state.mode === 'pronouns') {
+          document.getElementById('paperClueSub').textContent = 'Possessive Pronoun · Write on paper';
+          document.getElementById('paperClueMain').textContent = `${cur.subject} → ${cur.refer}`;
+        } else {
+          const subMap = {
+            vocab: 'Vocabulary Dictation',
+            sentences: 'Sentence Dictation',
+            bonus: cur.topicLabel ? `Bonus · ${cur.topicLabel}` : 'Bonus Dictation'
+          };
+          document.getElementById('paperClueSub').textContent = subMap[state.mode] || 'Paper Dictation';
+          document.getElementById('paperClueMain').textContent = 'Listen & Write on Paper';
+          if (cur.hint) {
+            hintEl.textContent = `Hint: ${cur.hint}`;
+            hintEl.style.display = 'inline-block';
+          }
+        }
+      }
+
+      function renderPaperReviewList() {
+        const listEl = document.getElementById('reviewList');
+        const unitName = state.specialView === 'custom'
+          ? 'Custom List'
+          : (state.unit === 'all' ? 'All Units (Ch 4–6)' : `${LESSONS[state.unit].label} · ${LESSONS[state.unit].title}`);
+        document.getElementById('reviewMeta').textContent = `${unitName} · ${getModeDisplayTitle(state.mode)} (${state.items.length} items, in dictation order)`;
+
+        listEl.innerHTML = state.items.map((item, idx) => {
+          const isWrong = state.reviewWrongIdx.has(idx);
+          let ansHtml = '';
+          let metaHtml = '';
+
+          if (item.mode === 'verbs') {
+            ansHtml = `${escapeHtml(item.base)} → ${escapeHtml(item.past)} → ${escapeHtml(item.pp)}`;
+            if (item.num) metaHtml = escapeHtml(`#${item.num}`);
+          } else if (item.mode === 'pronouns') {
+            ansHtml = `${escapeHtml(item.subject)} → ${escapeHtml(item.possessive)}`;
+            metaHtml = escapeHtml(`Refer to: ${item.refer}`);
+          } else {
+            ansHtml = escapeHtml(item.en);
+            const parts = [];
+            if (item.hint) parts.push(`Hint: ${item.hint}`);
+            if (item.topicLabel) parts.push(item.topicLabel);
+            if (state.unit === 'all' && item.unitLabel) parts.push(item.unitLabel);
+            if (parts.length) metaHtml = escapeHtml(parts.join(' · '));
+          }
+
+          return `
+            <div class="review-row${isWrong ? ' is-wrong' : ''}" data-ridx="${idx}">
+              <div class="review-left">
+                <div class="review-idx">${idx + 1}</div>
+                <div class="review-content">
+                  <div class="review-answer">${ansHtml}</div>
+                  ${metaHtml ? `<div class="review-meta">${metaHtml}</div>` : ''}
+                </div>
+              </div>
+              <div class="review-controls">
+                <button type="button" class="spk-btn" data-action="speak" data-ridx="${idx}" title="Read aloud" aria-label="Read aloud item ${idx + 1}">🔊</button>
+                <button type="button" class="judge-btn${isWrong ? ' is-wrong' : ''}" data-action="toggle" data-ridx="${idx}">
+                  ${isWrong ? '❌ Wrong' : '✅ Correct'}
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+
+        const sumCard = document.getElementById('reviewSummaryCard');
+        sumCard.classList.toggle('show', state.reviewSubmitted);
+      }
+
+      function submitPaperReview() {
+        if (!state.items.length) return;
+        stopAllAudio();
+
+        const total = state.items.length;
+        const wrongCount = state.reviewWrongIdx.size;
+        const correctCount = total - wrongCount;
+        const rate = Math.round((correctCount / total) * 100);
+
+        state.items.forEach((item, idx) => {
+          const isCorrect = !state.reviewWrongIdx.has(idx);
+          markWrong(item.id, isCorrect);
+        });
+        updateCategoryCounts();
+
+        state.reviewSubmitted = true;
+        document.getElementById('sumCorrect').textContent = `${correctCount} / ${total}`;
+        document.getElementById('sumWrong').textContent = String(wrongCount);
+        document.getElementById('sumRate').textContent = `${rate}%`;
+
+        const noteEl = document.getElementById('summaryNote');
+        const wrongBtn = document.getElementById('summaryWrongBtn');
+        if (wrongCount === 0) {
+          noteEl.textContent = '🎉 Perfect score! Great job — no wrong items added.';
+          wrongBtn.style.display = 'none';
+        } else {
+          noteEl.textContent = `${wrongCount} wrong ${wrongCount === 1 ? 'item has' : 'items have'} been saved to Wrong Bank for future review.`;
+          wrongBtn.style.display = 'inline-flex';
+        }
+
+        const sumCard = document.getElementById('reviewSummaryCard');
+        sumCard.classList.add('show');
+        sumCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function getSpeakTextForItem(item, hideAnswer = false) {
+        if (!item) return '';
+        if (item.mode === 'verbs') {
+          if (hideAnswer) return item.base;
+          return `${item.base}. Past tense: ${item.past.split('/')[0]}. Past participle: ${item.pp.split('/')[0]}.`;
+        }
+        if (item.mode === 'pronouns') {
+          if (hideAnswer) return `${item.subject}. ${item.refer.replace('(s)', 's')}.`;
+          return `${item.subject}. ${item.refer.replace('(s)', 's')}. ${item.possessive}.`;
+        }
+        return item.en;
+      }
+
+      function startAutoNextCountdown(seconds) {
+        clearAutoTimers();
+        if (seconds <= 0 || state.idx >= state.items.length - 1) return;
+        if (state.practiceStyle === 'paper' && state.paperPhase === 'review') return;
+
+        state.autoRemainingSec = seconds;
+        const isPaperDictating = state.practiceStyle === 'paper' && state.paperPhase === 'dictating';
+        if (isPaperDictating) {
+          setPaperAutoStatus(`⏳ Next question (#${state.idx + 2}) in ${state.autoRemainingSec}s...`);
+        }
+
+        state.autoCountdownTimer = setInterval(() => {
+          if (state.paused) return;
+          state.autoRemainingSec = Math.max(0, state.autoRemainingSec - 1);
+          if (state.practiceStyle === 'paper' && state.paperPhase === 'dictating' && state.autoRemainingSec > 0) {
+            setPaperAutoStatus(`⏳ Next question (#${state.idx + 2}) in ${state.autoRemainingSec}s...`);
+          }
+        }, 1000);
+
+        state.autoTimer = setTimeout(() => {
+          clearAutoTimers();
+          if (state.practiceStyle === 'paper' && state.paperPhase === 'review') return;
+          if (state.idx < state.items.length - 1) {
+            state.idx++;
+            renderCurrent(false);
+            readCurrent();
+          }
+        }, seconds * 1000);
+
+        syncPauseUI();
+      }
+
+      function scheduleAutoNext() {
+        const sec = parseInt(document.getElementById('autoSecSelect').value, 10) || 0;
+        if (state.practiceStyle === 'paper' && state.paperPhase === 'review') return;
+        if (sec <= 0) {
+          syncPauseUI();
+          return;
+        }
+        if (state.idx < state.items.length - 1) {
+          startAutoNextCountdown(sec);
+        } else if (state.practiceStyle === 'paper' && state.paperPhase === 'dictating') {
+          setPaperAutoStatus('🎉 All questions completed! Tap "Finish & Self-Check" below to check your answers.', true);
+          syncPauseUI();
+        }
+      }
+
+      function togglePauseAudio() {
+        if (!synth) return;
+        if (!state.paused) {
+          if (synth.speaking || synth.pending) {
+            try { synth.pause(); } catch (e) {}
+            state.paused = true;
+          } else if (state.autoTimer) {
+            const left = Math.max(1, state.autoRemainingSec);
+            clearAutoTimers();
+            state.autoRemainingSec = left;
+            state.paused = true;
+            if (state.practiceStyle === 'paper' && state.paperPhase === 'dictating') {
+              setPaperAutoStatus(`⏸ Auto Next paused (${left}s remaining). Tap "Resume" to continue.`);
+            }
+          }
+        } else {
+          state.paused = false;
+          if (synth.paused || synth.speaking) {
+            try { synth.resume(); } catch (e) {}
+          } else if (state.autoRemainingSec > 0) {
+            startAutoNextCountdown(state.autoRemainingSec);
+          }
+        }
+        syncPauseUI();
+      }
+
+      function readCurrent() {
+        const cur = state.items[state.idx];
+        if (!cur) return;
+        const txt = getSpeakTextForItem(cur, true);
+        speakEn(txt, scheduleAutoNext);
+      }
+
+      function markWrong(id, isOk) {
+        const pos = store.wrongIds.indexOf(id);
+        if (isOk && pos !== -1) store.wrongIds.splice(pos, 1);
+        else if (!isOk && pos === -1) store.wrongIds.push(id);
+        saveStore();
+        updateWrongBadges();
+      }
+
+      function checkAnswer(revealOnly = false) {
+        const cur = state.items[state.idx];
+        if (!cur) return;
+        const fb = document.getElementById('feedbackBox');
+
+        if (state.mode === 'verbs') {
+          const bInp = document.getElementById('baseInp');
+          const pInp = document.getElementById('pastInp');
+          const ppInp = document.getElementById('ppInp');
+          const bVal = norm(bInp.value);
+          const pVal = norm(pInp.value);
+          const ppVal = norm(ppInp.value);
+          const bAlts = cur.base.split('/').map(x => norm(x));
+          const pAlts = cur.past.split('/').map(x => norm(x));
+          const ppAlts = cur.pp.split('/').map(x => norm(x));
+          const bOk = !revealOnly && bAlts.includes(bVal);
+          const pOk = !revealOnly && pAlts.includes(pVal);
+          const ppOk = !revealOnly && ppAlts.includes(ppVal);
+          const ok = bOk && pOk && ppOk;
+          bInp.classList.toggle('ok', bOk);
+          bInp.classList.toggle('bad', !bOk);
+          pInp.classList.toggle('ok', pOk);
+          pInp.classList.toggle('bad', !pOk);
+          ppInp.classList.toggle('ok', ppOk);
+          ppInp.classList.toggle('bad', !ppOk);
+          if (!revealOnly) markWrong(cur.id, ok);
+          fb.className = `feedback show ${ok ? 'ok' : 'bad'}`;
+          fb.innerHTML = `${ok ? 'Correct!' : 'Answer:'} <strong>${cur.base}</strong> → <strong>${cur.past}</strong> → <strong>${cur.pp}</strong>`;
+        } else if (state.mode === 'pronouns') {
+          const inp = document.getElementById('spellInp');
+          const uVal = norm(inp.value);
+          const ansNorm = norm(cur.possessive);
+          const ok = !revealOnly && uVal === ansNorm;
+          inp.classList.toggle('ok', ok);
+          inp.classList.toggle('bad', !ok);
+          if (!revealOnly) markWrong(cur.id, ok);
+          fb.className = `feedback show ${ok ? 'ok' : 'bad'}`;
+          fb.innerHTML = `${ok ? 'Correct!' : 'Answer:'} <strong>${cur.subject}</strong> (${cur.refer}) → <strong>${cur.possessive}</strong>`;
+        } else {
+          const inp = document.getElementById('spellInp');
+          const uVal = norm(inp.value);
+          const ansNorm = norm(cur.en);
+          const ok = !revealOnly && uVal === ansNorm;
+          inp.classList.toggle('ok', ok);
+          inp.classList.toggle('bad', !ok);
+          if (!revealOnly) markWrong(cur.id, ok);
+          fb.className = `feedback show ${ok ? 'ok' : 'bad'}`;
+          fb.innerHTML = `${ok ? 'Correct!' : 'Answer:'} <strong>${cur.en}</strong>`;
+        }
+      }
+
+      function syncUnitTabUI() {
+        document.querySelectorAll('#unitTabs .unit-tab').forEach(btn => {
+          btn.classList.toggle('active', state.specialView !== 'custom' && btn.dataset.unit === state.unit);
+        });
+        document.getElementById('customModeBtn').classList.toggle('btn-primary', state.specialView === 'custom');
+        document.getElementById('customModeBtn').classList.toggle('btn-soft', state.specialView !== 'custom');
+        document.getElementById('practiceWrongBtn').classList.toggle('btn-accent', state.specialView === 'wrong');
+        document.getElementById('practiceWrongBtn').classList.toggle('btn-soft', state.specialView !== 'wrong');
+      }
+
+      document.getElementById('accentSwitch').addEventListener('click', (e) => {
+        const btn = e.target.closest('.accent-btn');
+        if (!btn) return;
+        state.accent = btn.dataset.accent;
+        document.querySelectorAll('.accent-btn').forEach(b => b.classList.toggle('active', b === btn));
+      });
+
+      document.getElementById('unitTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.unit-tab');
+        if (!tab) return;
+        stopAllAudio();
+        state.unit = tab.dataset.unit;
+        if (state.specialView === 'custom') state.specialView = null;
+        syncUnitTabUI();
+        renderCurrent(true);
+      });
+
+      document.getElementById('modeTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.sub-tab');
+        if (!tab) return;
+        stopAllAudio();
+        state.mode = tab.dataset.mode;
+        document.querySelectorAll('#modeTabs .sub-tab').forEach(t => t.classList.toggle('active', t === tab));
+        renderCurrent(true);
+      });
+
+      document.getElementById('customModeBtn').addEventListener('click', () => {
+        stopAllAudio();
+        state.specialView = state.specialView === 'custom' ? null : 'custom';
+        syncUnitTabUI();
+        renderCurrent(true);
+      });
+
+      document.getElementById('practiceWrongBtn').addEventListener('click', () => {
+        stopAllAudio();
+        state.specialView = state.specialView === 'wrong' ? null : 'wrong';
+        syncUnitTabUI();
+        renderCurrent(true);
+      });
+
+      document.getElementById('shuffleBtn').addEventListener('click', () => {
+        stopAllAudio();
+        document.getElementById('shuffleChk').checked = true;
+        renderCurrent(true);
+      });
+
+      document.getElementById('shuffleChk').addEventListener('change', () => {
+        stopAllAudio();
+        renderCurrent(true);
+      });
+
+      document.getElementById('readCurrentBtn').addEventListener('click', readCurrent);
+      document.getElementById('pauseBtn').addEventListener('click', togglePauseAudio);
+      document.getElementById('stopBtn').addEventListener('click', stopAllAudio);
+
+      const rateSelectEl = document.getElementById('rateSelect');
+      const paperRateSelectEl = document.getElementById('paperRateSelect');
+      const autoSecSelectEl = document.getElementById('autoSecSelect');
+      const paperAutoSecSelectEl = document.getElementById('paperAutoSecSelect');
+
+      function syncRateValue(val) {
+        rateSelectEl.value = val;
+        paperRateSelectEl.value = val;
+      }
+
+      function syncAutoSecValue(val) {
+        autoSecSelectEl.value = val;
+        paperAutoSecSelectEl.value = val;
+        if (parseInt(val, 10) === 0) {
+          clearAutoTimers();
+          setPaperAutoStatus('');
+          syncPauseUI();
+        }
+      }
+
+      rateSelectEl.addEventListener('change', (e) => syncRateValue(e.target.value));
+      paperRateSelectEl.addEventListener('change', (e) => syncRateValue(e.target.value));
+      autoSecSelectEl.addEventListener('change', (e) => syncAutoSecValue(e.target.value));
+      paperAutoSecSelectEl.addEventListener('change', (e) => syncAutoSecValue(e.target.value));
+
+      document.getElementById('prevBtn').addEventListener('click', () => {
+        if (!state.items.length) return;
+        stopAllAudio();
+        state.idx = (state.idx - 1 + state.items.length) % state.items.length;
+        renderCurrent(false);
+      });
+      document.getElementById('nextBtn').addEventListener('click', () => {
+        if (!state.items.length) return;
+        stopAllAudio();
+        state.idx = (state.idx + 1) % state.items.length;
+        renderCurrent(false);
+      });
+      document.getElementById('checkBtn').addEventListener('click', () => checkAnswer(false));
+      document.getElementById('revealBtn').addEventListener('click', () => checkAnswer(true));
+
+      // ===== Paper Dictation & Self-Check Event Listeners =====
+      document.getElementById('practiceModeSwitch').addEventListener('click', (e) => {
+        const btn = e.target.closest('.mode-switch-btn');
+        if (!btn) return;
+        const nextStyle = btn.dataset.style;
+        if (nextStyle === state.practiceStyle) return;
+        stopAllAudio();
+        state.practiceStyle = nextStyle;
+        state.paperPhase = 'dictating';
+        renderCurrent(false);
+      });
+
+      document.getElementById('paperReadBtn').addEventListener('click', readCurrent);
+      document.getElementById('paperPauseBtn').addEventListener('click', togglePauseAudio);
+      document.getElementById('paperStopBtn').addEventListener('click', stopAllAudio);
+      document.getElementById('paperPrevBtn').addEventListener('click', () => {
+        if (!state.items.length) return;
+        stopAllAudio();
+        state.idx = (state.idx - 1 + state.items.length) % state.items.length;
+        renderCurrent(false);
+      });
+      document.getElementById('paperNextBtn').addEventListener('click', () => {
+        if (!state.items.length) return;
+        stopAllAudio();
+        state.idx = (state.idx + 1) % state.items.length;
+        renderCurrent(false);
+      });
+
+      document.getElementById('finishPaperBtn').addEventListener('click', () => {
+        if (!state.items.length) return;
+        stopAllAudio();
+        state.paperPhase = 'review';
+        state.reviewWrongIdx = new Set();
+        state.reviewSubmitted = false;
+        renderPaperStage();
+      });
+
+      document.getElementById('backToPaperBtn').addEventListener('click', () => {
+        stopAllAudio();
+        state.paperPhase = 'dictating';
+        renderPaperStage();
+      });
+
+      document.getElementById('reviewList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const ridx = parseInt(btn.dataset.ridx, 10);
+        if (Number.isNaN(ridx) || !state.items[ridx]) return;
+
+        if (btn.dataset.action === 'speak') {
+          speakEn(getSpeakTextForItem(state.items[ridx], false));
+        } else if (btn.dataset.action === 'toggle') {
+          if (state.reviewWrongIdx.has(ridx)) {
+            state.reviewWrongIdx.delete(ridx);
+          } else {
+            state.reviewWrongIdx.add(ridx);
+          }
+          const isWrong = state.reviewWrongIdx.has(ridx);
+          const row = btn.closest('.review-row');
+          if (row) row.classList.toggle('is-wrong', isWrong);
+          btn.classList.toggle('is-wrong', isWrong);
+          btn.textContent = isWrong ? '❌ Wrong' : '✅ Correct';
+        }
+      });
+
+      document.getElementById('confirmReviewBtn').addEventListener('click', submitPaperReview);
+
+      function restartPaperPractice() {
+        stopAllAudio();
+        state.paperPhase = 'dictating';
+        state.reviewWrongIdx = new Set();
+        state.reviewSubmitted = false;
+        renderCurrent(true);
+      }
+
+      document.getElementById('restartPaperBtn').addEventListener('click', restartPaperPractice);
+      document.getElementById('summaryAgainBtn').addEventListener('click', restartPaperPractice);
+
+      document.getElementById('summaryWrongBtn').addEventListener('click', () => {
+        stopAllAudio();
+        state.specialView = 'wrong';
+        state.paperPhase = 'dictating';
+        state.reviewWrongIdx = new Set();
+        state.reviewSubmitted = false;
+        syncUnitTabUI();
+        renderCurrent(true);
+      });
+
+      document.getElementById('saveCustomBtn').addEventListener('click', () => {
+        store.customRaw = document.getElementById('customTextarea').value;
+        saveStore();
+        updateCategoryCounts();
+        if (state.specialView === 'custom') renderCurrent(true);
+        alert('Saved!');
+      });
+
+      document.getElementById('clearCustomBtn').addEventListener('click', () => {
+        store.customRaw = '';
+        document.getElementById('customTextarea').value = '';
+        saveStore();
+        updateCategoryCounts();
+        if (state.specialView === 'custom') renderCurrent(true);
+      });
+
+      document.getElementById('customTextarea').value = store.customRaw;
+      syncUnitTabUI();
+      updateWrongBadges();
+      renderCurrent(true);
+    })();
+  </script>
+</body>
+</html>

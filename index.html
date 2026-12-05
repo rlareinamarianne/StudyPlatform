@@ -97,6 +97,10 @@
       transition: transform 0.12s ease, border-color 0.15s ease;
     }
 
+    .subject-card.full-span {
+      grid-column: 1 / -1;
+    }
+
     .subject-card:hover {
       border-color: var(--primary);
     }
@@ -261,6 +265,18 @@
         </div>
         <a class="enter-link" href="gs.html">開始練習 →</a>
       </article>
+
+      <article class="subject-card full-span">
+        <div>
+          <div class="subj-top">
+            <span class="subj-badge">🎧 English Dictation</span>
+            <span class="subj-wrong clean" id="wrong-eng_dictation">Wrong 0</span>
+          </div>
+          <h2 class="subj-name">P5 English Dictation</h2>
+          <div class="subj-stat" id="stat-eng_dictation">1st Term (Ch 4–6) · Typing &amp; Paper Mode</div>
+        </div>
+        <a class="enter-link" href="eng_dictation.html">Start Dictation →</a>
+      </article>
     </main>
 
     <footer class="hub-footer">
@@ -278,28 +294,42 @@
         chinese: 'p5_chinese_5b_stats_v1',
         english: 'p5_eng_5a_workbook_v1',
         math: 'p5_math_5a_workbook_v1',
-        gs: 'p5_gs_5a_workbook_v1'
+        gs: 'p5_gs_5a_workbook_v1',
+        eng_dictation: 'p5_eng_dictation_t1_ch4_6_v2'
       };
 
       function readSubjectStats(subj) {
         try {
           const raw = localStorage.getItem(SUBJECT_KEYS[subj]);
           const d = raw ? JSON.parse(raw) : null;
-          if (!d || typeof d !== 'object') return { total: 0, correct: 0, wrong: 0 };
+          if (!d || typeof d !== 'object') return { total: 0, correct: 0, wrong: 0, customCount: 0 };
+          if (subj === 'eng_dictation') {
+            const customLines = typeof d.customRaw === 'string'
+              ? d.customRaw.split(/\r?\n/).map(s => s.trim()).filter(Boolean).length
+              : 0;
+            return {
+              total: 0,
+              correct: 0,
+              wrong: Array.isArray(d.wrongIds) ? d.wrongIds.length : 0,
+              customCount: customLines
+            };
+          }
           if (subj === 'chinese' || subj === 'gs') {
             return {
               total: Number(d.totalQ) || 0,
               correct: Number(d.correctQ) || 0,
-              wrong: Array.isArray(d.wrongIds) ? d.wrongIds.length : 0
+              wrong: Array.isArray(d.wrongIds) ? d.wrongIds.length : 0,
+              customCount: 0
             };
           }
           return {
             total: Number(d.totalQuestions) || 0,
             correct: Number(d.totalCorrect) || 0,
-            wrong: Array.isArray(d.wrongBank) ? d.wrongBank.length : 0
+            wrong: Array.isArray(d.wrongBank) ? d.wrongBank.length : 0,
+            customCount: 0
           };
         } catch (e) {
-          return { total: 0, correct: 0, wrong: 0 };
+          return { total: 0, correct: 0, wrong: 0, customCount: 0 };
         }
       }
 
@@ -308,15 +338,29 @@
         let sumCorrect = 0;
         let sumWrong = 0;
 
-        ['chinese', 'english', 'math', 'gs'].forEach((subj) => {
+        ['chinese', 'english', 'math', 'gs', 'eng_dictation'].forEach((subj) => {
           const st = readSubjectStats(subj);
           sumTotal += st.total;
           sumCorrect += st.correct;
           sumWrong += st.wrong;
 
-          const acc = st.total > 0 ? `${Math.round((st.correct / st.total) * 100)}%` : '—';
           const statEl = document.getElementById(`stat-${subj}`);
           const wrongEl = document.getElementById(`wrong-${subj}`);
+
+          if (subj === 'eng_dictation') {
+            if (statEl) {
+              statEl.innerHTML = st.customCount > 0
+                ? `1st Term (Ch 4–6) · Typing &amp; Paper Mode · Custom <strong>${st.customCount}</strong>`
+                : '1st Term (Ch 4–6) · Typing &amp; Paper Mode';
+            }
+            if (wrongEl) {
+              wrongEl.textContent = `Wrong ${st.wrong}`;
+              wrongEl.classList.toggle('clean', st.wrong === 0);
+            }
+            return;
+          }
+
+          const acc = st.total > 0 ? `${Math.round((st.correct / st.total) * 100)}%` : '—';
           if (statEl) {
             statEl.innerHTML = subj === 'english'
               ? `Answered <strong>${st.total}</strong> · Accuracy <strong>${acc}</strong>`
