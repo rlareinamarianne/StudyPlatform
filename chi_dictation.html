@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>小五中文默書練習助手（五上第二段 · 拍照解鎖對卷版）</title>
+  <style>
+    :root {
+      --bg-page: #F6F1E6;
+      --bg-card: #FFFDF8;
+      --bg-soft: #EFE8D8;
+      --primary: #2B8A84;
+      --primary-dark: #1F6B66;
+      --primary-light: #E2F2F0;
+      --accent: #E08E45;
+      --accent-light: #FDF1E3;
+      --text-main: #2A3535;
+      --text-muted: #5F6F6E;
+      --border: #DDD4C3;
+      --success: #2E8B57;
+      --success-bg: #E7F6EC;
+      --error: #C84B4B;
+      --error-bg: #FCECEB;
+      --shadow: 0 6px 20px rgba(42, 53, 53, 0.08);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+      min-height: 100dvh;
+      line-height: 1.6;
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .topbar {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 3px 10px rgba(42, 53, 53, 0.05);
+    }
+
+    .hub-link {
+      text-decoration: none;
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 6px 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-soft);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2B8A84 0%, #3EA39C 100%);
+      color: #FFFDF8;
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3.4vw, 1.85rem);
+      font-weight: 900;
+    }
+
+    .hero-sub {
+      font-size: 0.9rem;
+      opacity: 0.94;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .exam-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .exam-tab {
+      border: 2px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+    }
+
+    .exam-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .part-panel {
+      background: var(--primary-light);
+      border: 2px solid #B7DDD9;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .part-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .part-tab {
+      border: 2px solid #9ECDC8;
+      background: #fff;
+      color: var(--primary-dark);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-family: inherit;
+    }
+
+    .part-tab.active {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+
+    .part-badge {
+      font-size: 0.78rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-weight: 900;
+    }
+
+    .part-tab.active .part-badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-soft { background: var(--bg-soft); color: var(--text-main); border: 2px solid var(--border); }
+    .btn-outline { background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--error-bg); color: var(--error); border: 2px solid #E7A8A8; }
+    .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-active-pill { background: var(--accent); color: #fff; border: 2px solid var(--accent); }
+
+    .ctrl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      background: #FAF6EC;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .ctrl-bar select {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 6px;
+      font-weight: 800;
+      background: #fff;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+
+    .dict-stage {
+      background: #FAF6EC;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stage-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .lock-pill {
+      background: var(--primary-light);
+      border: 1.5px solid #9ECDC8;
+      color: var(--primary-dark);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 900;
+    }
+
+    .prompt-box {
+      background: #fff;
+      border: 2.5px solid #B7DDD9;
+      border-radius: 16px;
+      padding: 28px 18px;
+      text-align: center;
+    }
+
+    .prompt-sub {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .prompt-main {
+      font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.65;
+      letter-spacing: 0.04em;
+      word-break: break-word;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .submit-banner {
+      background: var(--accent-light);
+      border: 2px solid #ECC79E;
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .submit-title {
+      color: #8C4E14;
+      font-size: 0.98rem;
+      font-weight: 900;
+    }
+
+    /* 上傳默書簿照片解鎖區 */
+    .upload-gate-card {
+      background: #FAF6EC;
+      border: 2.5px dashed var(--accent);
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .upload-gate-title {
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: #8C4E14;
+      margin: 0 0 6px;
+    }
+
+    .upload-gate-desc {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0 0 14px;
+    }
+
+    .photo-preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .photo-thumb {
+      width: 128px;
+      height: 92px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+    }
+
+    .review-header {
+      background: var(--success-bg);
+      border: 2px solid #9AD5B2;
+      color: #1D5E3A;
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-weight: 900;
+    }
+
+    .review-block {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-top: 12px;
+    }
+
+    .review-block h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      border-bottom: 2px solid var(--bg-soft);
+      padding-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .order-tag {
+      font-size: 0.8rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: #8C4E14;
+      border: 1.5px solid #ECC79E;
+      font-weight: 800;
+    }
+
+    .ans-passage {
+      font-size: clamp(1.22rem, 3.2vw, 1.5rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      line-height: 2.05;
+      color: var(--text-main);
+    }
+
+    .ans-passage p {
+      margin: 0 0 12px;
+    }
+
+    .ans-passage p:last-child {
+      margin-bottom: 0;
+    }
+
+    .proper-name {
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 5px;
+      text-decoration-color: #C84B4B;
+      padding: 0 1px;
+    }
+
+    .proper-legend {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #8B2929;
+      background: var(--error-bg);
+      border: 1.5px solid #E7A8A8;
+      border-radius: 8px;
+      padding: 4px 10px;
+    }
+
+    .vocab-check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .vocab-check-item {
+      border: 2px solid #C8DDD9;
+      background: #FFFDF8;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .vocab-check-item.is-wrong {
+      border-color: #E39B9B;
+      background: var(--error-bg);
+    }
+
+    .vocab-word {
+      font-size: 1.22rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .orig-idx {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      display: block;
+    }
+
+    .mini-wrong-btn {
+      border: 1.5px solid #E7A8A8;
+      background: #fff;
+      color: var(--error);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .vocab-check-item.is-wrong .mini-wrong-btn {
+      background: var(--error);
+      color: #fff;
+      border-color: var(--error);
+    }
+
+    .mini-spk-btn {
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--primary-dark);
+      border-radius: 8px;
+      padding: 4px 7px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    @media (max-width: 640px) {
+      .exam-tabs, .part-tabs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <a class="hub-link" href="index.html">🏠 返回首頁</a>
+        <strong style="color:var(--primary-dark);font-size:0.95rem;">小五中文默書 · 五上第二段</strong>
+      </div>
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" class="lang-btn active" data-lang="zh-HK">粵語 (廣東話)</button>
+        <button type="button" class="lang-btn" data-lang="zh-CN">普通話</button>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div>
+        <h1>五上第二段 · 中文默書助手</h1>
+        <div class="hero-sub">交卷後需上傳默書簿照片，才會解鎖放出標準答案核對</div>
+      </div>
+      <div class="hero-sub" id="wrongBadge">錯詞本：0</div>
+    </header>
+
+    <section class="card">
+      <div class="section-title">
+        <span>選擇默書分頁</span>
+        <div style="display:inline-flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-soft" id="wrongModeBtn">生字錯詞本重默 (<span id="wrongCntBtn">0</span>)</button>
+          <button type="button" class="btn btn-danger" id="clearWrongVocabBtn" disabled>🗑️ 清空錯詞本</button>
+        </div>
+      </div>
+
+      <div class="exam-tabs" id="examTabs"></div>
+
+      <!-- 狀態 A：默書進行中（答案完全鎖定隱藏） -->
+      <div id="examInProgressView">
+        <div class="part-panel">
+          <div class="part-tabs" id="partTabs">
+            <button type="button" class="part-tab active" data-part="recite">
+              <span>1. 學生背默課文</span>
+              <span class="part-badge" id="reciteCountBadge">0 段</span>
+            </button>
+            <button type="button" class="part-tab" data-part="vocab">
+              <span>2. 老師讀默生字</span>
+              <span class="part-badge" id="vocabCountBadge">0 個</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ctrl-bar" id="ctrlBar"></div>
+
+        <div class="dict-stage">
+          <div class="stage-top">
+            <span id="itemProgress">1 / 1</span>
+            <span class="lock-pill" id="itemTag">答案已鎖定 · 交卷並上傳默書簿照片後顯示</span>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-sub" id="promptSub"></div>
+            <div class="prompt-main" id="promptMain"></div>
+          </div>
+
+          <div class="action-row" id="actionRow"></div>
+        </div>
+
+        <div class="submit-banner" style="margin-top:14px;">
+          <div>
+            <div class="submit-title">兩部分都寫在默書簿了嗎？</div>
+            <div style="font-size:0.85rem;color:var(--text-muted);font-weight:700;">交卷後請上傳該次默書簿照片，方可解鎖查看標準答案。</div>
+          </div>
+          <button type="button" class="btn btn-accent" id="submitPaperBtn" style="padding:12px 20px;font-size:1rem;">交卷並上傳默書簿核對</button>
+        </div>
+      </div>
+
+      <!-- 狀態 B：已交卷（先驗證是否已上傳默書簿照片，通過後才放出答案） -->
+      <div id="examSubmittedView" style="display:none;"></div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORE_KEY = 'p5_chi_dictation_t1_p2_clean_v1';
+
+      const DECKS = [
+        {
+          id: 't1_p2_1',
+          title: '默書 1',
+          passage: '觀書有感\n半畝方塘一鑑開，天光雲影共徘徊。問渠那得清如許？為有源頭活水來。\n\n論語四則\n《學而》第一\n__子__曰：「學而時習之，不亦說乎？有朋自遠方來，不亦樂乎？人不知而不慍，不亦君子乎？」\n\n《為政》第二\n__子__曰：「學而不思則罔，思而不學則殆。」\n\n《為政》第二\n__子__曰：「温故而知新，可以為師矣。」\n\n《述而》第七\n__子__曰：「三人行，必有我師焉，擇其善者而從之，其不善者而改之。」',
+          vocab: '光纖、醉心、斷定、切磋、匯聚、撼動、傳輸、貢獻、迅速、接觸、按部就班、堅毅、勇往直前、鍥而不捨、豐厚、不以為然、遠見卓識'
+        },
+        {
+          id: 't1_p2_2',
+          title: '默書 2',
+          passage: '__高錕__曾總結他的經驗：「科學的發展要匯聚許多人的努力和智慧，才會開花結果，其間需要的是堅持和共同的信念。」這正是他成功的寫照。\n\n許多人以為__高錕__一定會因為撼動世界的研究成果而獲得豐厚的專利收入，但他卻不以為然地告訴大家他沒有得到任何專利。他認為，能以感興趣的研究為工作，已經很幸運，而得到通訊業和學術界的認同，更令人滿足。由此可見，他重視的不是金錢利益，而是對專業和學術研究的貢獻。',
+          vocab: '勝人一籌、意識、得天獨厚、艱苦、枯燥、垂頭喪氣、違背、批評、淘汰、落後、明確、目標、優秀、氣餒、勤奮、高峰'
+        },
+        {
+          id: 't1_p2_3',
+          title: '默書 3',
+          passage: '有__中國__人的地方就有豆腐。作湯作菜，配葷配素，無不適宜。苦辣酸甜，隨心所欲。女作家__孟瑤__說：「它潔白，是視覺上的美；它柔軟，是觸覺上的美；它香淡，是味覺上的美。」\n\n豆腐店做豆腐都是從傍晚開始，天亮前做好的。大清早又開始做第二批供午市需求。豆腐在__中國__社會中，是貧苦老實和勤勞的象徵。豆腐也圍繞着我國的語文，「豆腐西施」是說貌美的貧家女；「豆腐官」是廉潔的清官，因為俸給微薄，只可以吃豆腐。\n\n豆腐原是很平民化的食品，同時又是含有深遠意義的食品。它是平民的，但並不平凡，我們的「中國豆腐」！',
+          vocab: '俱全、燜、燉、風味、醋、輝煌、烹調、遺產、精細、菜餚、美觀、垂涎三尺、不勝枚舉、酸、鹹、講究、博大精深、餡料、祈求、小巧玲瓏、揉、柔韌、聯誼、傳統、捲、記載、沾濕、脆、千變萬化、滋味'
+        }
+      ];
+
+      let store = {
+        activeDeckId: 't1_p2_1',
+        wrongVocab: [] // [{ text, deckTitle }]
+      };
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+        if (saved && typeof saved === 'object') {
+          if (saved.activeDeckId && DECKS.some(d => d.id === saved.activeDeckId)) {
+            store.activeDeckId = saved.activeDeckId;
+          }
+          if (Array.isArray(saved.wrongVocab)) {
+            store.wrongVocab = saved.wrongVocab;
+          }
+        }
+      } catch (e) {}
+
+      function saveStore() {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+      }
+
+      const state = {
+        lang: 'zh-HK',
+        part: 'recite',       // 'recite' | 'vocab'
+        isWrongView: false,
+        isSubmitted: false,
+        uploadedPhotos: [],  // 本次交卷上傳的默書簿照片 dataURL 陣列
+        reciteItems: [],
+        vocabSessionQueue: [],
+        idx: 0,
+        rate: 0.86,
+        repeatTimes: 2,
+        autoSec: 0,
+        shuffleVocab: false,
+        paused: false,
+        autoTimer: null,
+        flowMode: false,
+        speakSeq: 0,
+        pendingNextResume: false
+      };
+
+      const synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+
+      function stripMarkup(text) {
+        return String(text || '').replace(/__/g, '');
+      }
+
+      function renderAnnotatedHtml(text) {
+        const escaped = String(text || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        return escaped.replace(/__(.+?)__/g, '<span class="proper-name">$1</span>');
+      }
+
+      function renderPassageParagraphsHtml(rawPassage) {
+        const paras = String(rawPassage || '')
+          .split(/\n+/)
+          .map(p => p.trim())
+          .filter(Boolean);
+        return paras.map(p => `<p>${renderAnnotatedHtml(p)}</p>`).join('');
+      }
+
+      function hasProperName(text) {
+        return /__.+?__/.test(String(text || ''));
+      }
+
+      function syncPauseUI() {
+        const pBtn = document.getElementById('pauseBtn');
+        if (!pBtn) return;
+        const active = Boolean((synth && (synth.speaking || synth.pending)) || state.autoTimer || state.paused);
+        pBtn.textContent = state.paused ? '繼續' : '暫停';
+        pBtn.style.opacity = active ? '1' : '0.6';
+      }
+
+      function stopAllAudio() {
+        state.speakSeq++;
+        state.paused = false;
+        state.flowMode = false;
+        state.pendingNextResume = false;
+        if (state.autoTimer) { clearTimeout(state.autoTimer); state.autoTimer = null; }
+        if (synth) { try { synth.cancel(); } catch (e) {} }
+        syncPauseUI();
+      }
+
+      function speakZhRepeat(rawText, times, onDone) {
+        if (!synth || !rawText) return;
+        state.speakSeq++;
+        const mySeq = state.speakSeq;
+        if (state.autoTimer) { clearTimeout(state.autoTimer); state.autoTimer = null; }
+        state.paused = false;
+        state.pendingNextResume = false;
+        try { synth.cancel(); } catch (e) {}
+
+        const spoken = stripMarkup(rawText);
+        const voices = synth.getVoices();
+        let v = null;
+        if (state.lang === 'zh-HK') {
+          v = voices.find(x => x.lang.toLowerCase() === 'zh-hk')
+            || voices.find(x => x.lang.toLowerCase().includes('hk') || x.name.includes('Cantonese') || x.name.includes('粵'));
+        } else {
+          v = voices.find(x => x.lang.toLowerCase() === 'zh-cn')
+            || voices.find(x => x.lang.toLowerCase().startsWith('zh-'));
+        }
+
+        let left = Math.max(1, times || 1);
+
+        function runOnce() {
+          if (mySeq !== state.speakSeq) return;
+          const u = new SpeechSynthesisUtterance(spoken);
+          u.lang = state.lang;
+          u.rate = state.rate;
+          if (v) u.voice = v;
+
+          u.onstart = () => {
+            if (mySeq !== state.speakSeq) return;
+            syncPauseUI();
+          };
+          u.onend = () => {
+            if (mySeq !== state.speakSeq) return;
+            left -= 1;
+            if (left > 0) {
+              state.autoTimer = setTimeout(runOnce, 650);
+            } else {
+              state.paused = false;
+              syncPauseUI();
+              if (typeof onDone === 'function') onDone();
+            }
+          };
+          u.onerror = () => {
+            if (mySeq !== state.speakSeq) return;
+            state.paused = false;
+            syncPauseUI();
+          };
+          synth.speak(u);
+          syncPauseUI();
+        }
+
+        runOnce();
+      }
+
+      function splitParagraphs(raw) {
+        return String(raw || '').split(/\n+/).map(p => p.trim()).filter(Boolean);
+      }
+
+      function splitVocab(raw) {
+        const text = (raw || '').trim();
+        if (!text) return [];
+        return text.split(/[\r\n、，,]+|\s{2,}/).map(s => s.trim()).filter(Boolean);
+      }
+
+      function shuffleArr(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+
+      function getActiveDeck() {
+        return DECKS.find(d => d.id === store.activeDeckId) || DECKS[0];
+      }
+
+      function rebuildVocabSessionQueue() {
+        const deck = getActiveDeck();
+        let baseList = [];
+        if (state.isWrongView) {
+          baseList = store.wrongVocab.map((w, i) => ({
+            text: w.text,
+            deckTitle: w.deckTitle,
+            origNo: i + 1
+          }));
+        } else if (deck) {
+          baseList = splitVocab(deck.vocab).map((text, i) => ({
+            text,
+            deckTitle: deck.title,
+            origNo: i + 1
+          }));
+        }
+        state.vocabSessionQueue = state.shuffleVocab ? shuffleArr(baseList) : baseList;
+        state.idx = 0;
+      }
+
+      function rebuildReciteItems() {
+        const deck = getActiveDeck();
+        state.reciteItems = deck
+          ? splitParagraphs(deck.passage).map(text => ({ text, deckTitle: deck.title }))
+          : [];
+      }
+
+      function renderExamTabs() {
+        const wrap = document.getElementById('examTabs');
+        wrap.innerHTML = DECKS.map(d => {
+          const active = !state.isWrongView && d.id === store.activeDeckId;
+          return `<button type="button" class="exam-tab${active ? ' active' : ''}" data-deck="${d.id}">${d.title}</button>`;
+        }).join('');
+      }
+
+      function updatePartBadges() {
+        const deck = getActiveDeck();
+        const pCnt = deck ? splitParagraphs(deck.passage).length : 0;
+        const vCnt = deck ? splitVocab(deck.vocab).length : 0;
+        document.getElementById('reciteCountBadge').textContent = `${pCnt} 段`;
+        document.getElementById('vocabCountBadge').textContent = `${vCnt} 個`;
+
+        document.querySelectorAll('#partTabs .part-tab').forEach(tab => {
+          tab.classList.toggle('active', !state.isWrongView && tab.dataset.part === state.part);
+        });
+      }
+
+      function updateWrongBadges() {
+        const n = store.wrongVocab.length;
+        document.getElementById('wrongBadge').textContent = `錯詞本：${n}`;
+        document.getElementById('wrongCntBtn').textContent = n;
+        const wBtn = document.getElementById('wrongModeBtn');
+        wBtn.classList.toggle('btn-active-pill', state.isWrongView);
+        wBtn.classList.toggle('btn-soft', !state.isWrongView);
+        const clrBtn = document.getElementById('clearWrongVocabBtn');
+        if (clrBtn) clrBtn.disabled = n === 0;
+      }
+
+      function renderCtrlBar() {
+        const bar = document.getElementById('ctrlBar');
+        if (!state.isWrongView && state.part === 'recite') {
+          bar.innerHTML = `
+            <span style="color:var(--primary-dark);">背默課文請憑記憶默寫（無語音提示，交卷並上傳默書簿照片後核對原文與標點符號）</span>
+          `;
+        } else {
+          bar.innerHTML = `
+            <button type="button" class="btn btn-primary" id="readCurrentBtn">朗讀生字</button>
+            <button type="button" class="btn btn-outline" id="readAllFlowBtn">順序連讀全部</button>
+            <button type="button" class="btn btn-soft" id="pauseBtn">暫停</button>
+            <button type="button" class="btn btn-soft" id="stopBtn">停止</button>
+            <label style="display:inline-flex;align-items:center;gap:4px;">
+              每字讀：
+              <select id="repeatSelect">
+                <option value="1"${state.repeatTimes === 1 ? ' selected' : ''}>1 遍</option>
+                <option value="2"${state.repeatTimes === 2 ? ' selected' : ''}>2 遍（老師節奏）</option>
+              </select>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:4px;">
+              語速：
+              <select id="rateSelect">
+                <option value="0.72"${state.rate === 0.72 ? ' selected' : ''}>0.72x 慢</option>
+                <option value="0.86"${state.rate === 0.86 ? ' selected' : ''}>0.86x 適中</option>
+                <option value="1.0"${state.rate === 1.0 ? ' selected' : ''}>1.0x 正常</option>
+              </select>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:4px;">
+              每題間隔：
+              <select id="autoSecSelect">
+                <option value="0"${state.autoSec === 0 ? ' selected' : ''}>手動下一題</option>
+                <option value="5"${state.autoSec === 5 ? ' selected' : ''}>5 秒</option>
+                <option value="8"${state.autoSec === 8 ? ' selected' : ''}>8 秒</option>
+                <option value="12"${state.autoSec === 12 ? ' selected' : ''}>12 秒</option>
+                <option value="15"${state.autoSec === 15 ? ' selected' : ''}>15 秒</option>
+              </select>
+            </label>
+            <label style="display:inline-flex;align-items:center;gap:4px;">
+              <input type="checkbox" id="shuffleChk"${state.shuffleVocab ? ' checked' : ''} /> 隨機打亂順序
+            </label>
+            ${state.shuffleVocab ? '<button type="button" class="btn btn-soft" id="reshuffleBtn" style="padding:5px 10px;font-size:0.82rem;">重新洗牌</button>' : ''}
+          `;
+        }
+        syncPauseUI();
+      }
+
+      function renderSubmittedSheet() {
+        const container = document.getElementById('examSubmittedView');
+        const deck = getActiveDeck();
+        const hasUploadedBook = state.uploadedPhotos.length > 0;
+
+        // 尚未上傳默書簿照片：維持答案鎖定，要求先上傳默書簿照片
+        if (!hasUploadedBook) {
+          container.innerHTML = `
+            <div class="review-header" style="background:var(--accent-light);border-color:#ECC79E;color:#8C4E14;">
+              <span>已交卷 · 請先上傳默書簿照片以解鎖標準答案</span>
+              <button type="button" class="btn btn-soft" id="restartExamBtn">重新上鎖再默一次</button>
+            </div>
+
+            <div class="upload-gate-card">
+              <div class="upload-gate-title">尚未上傳默書簿照片（答案已鎖定）</div>
+              <div class="upload-gate-desc">請選擇或拍攝本次「${state.isWrongView ? '生字錯詞本' : deck.title}」的默書簿照片，上傳後系統才會放出正確答案。</div>
+              <input type="file" id="bookPhotoInput" accept="image/*" multiple style="display:none;" />
+              <div style="display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                <button type="button" class="btn btn-accent" id="triggerBookPhotoBtn" style="padding:12px 20px;font-size:1rem;">上傳默書簿照片解鎖答案</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // 已上傳默書簿照片：顯示照片縮圖並解鎖放出標準答案
+        const wrongSet = new Set(store.wrongVocab.map(w => w.text));
+        const orderBadge = state.shuffleVocab
+          ? '<span class="order-tag">已按本次隨機打亂順序排列（對照默書簿題號）</span>'
+          : '<span class="order-tag">按原順序排列</span>';
+
+        const thumbsHtml = state.uploadedPhotos.map((src, i) =>
+          `<img class="photo-thumb" src="${src}" alt="已上傳默書簿照片 ${i + 1}" />`
+        ).join('');
+
+        let answersHtml = '';
+        if (state.isWrongView) {
+          const listHtml = state.vocabSessionQueue.length
+            ? state.vocabSessionQueue.map((it, idx) => {
+                const isW = wrongSet.has(it.text);
+                return `
+                  <div class="vocab-check-item${isW ? ' is-wrong' : ''}" data-word="${it.text}" data-deck="${it.deckTitle}">
+                    <div>
+                      <span class="vocab-word">${idx + 1}. ${renderAnnotatedHtml(it.text)}</span>
+                      <span class="orig-idx">來源：${it.deckTitle}</span>
+                    </div>
+                    <div style="display:inline-flex;gap:5px;align-items:center;">
+                      <button type="button" class="mini-spk-btn" title="重聽發音">🔊</button>
+                      <button type="button" class="mini-wrong-btn">${isW ? '仍在錯詞本' : '已掌握移除'}</button>
+                    </div>
+                  </div>
+                `;
+              }).join('')
+            : '<div style="color:var(--text-muted);font-weight:700;">無錯詞項目。</div>';
+
+          answersHtml = `
+            <div class="review-block">
+              <h3>
+                <span>錯詞本生字答案（點擊右側按鈕可移除已掌握生字）</span>
+                ${orderBadge}
+              </h3>
+              <div class="vocab-check-grid">${listHtml}</div>
+            </div>
+          `;
+        } else {
+          const passageHtml = deck && deck.passage.trim()
+            ? `<div class="ans-passage">${renderPassageParagraphsHtml(deck.passage)}</div>
+               ${hasProperName(deck.passage) ? '<div class="proper-legend">紅線標示處為專名號，默書簿請記得畫底線</div>' : ''}`
+            : '<div style="color:var(--text-muted);font-weight:700;">本次默書無背默課文。</div>';
+
+          const sessionList = state.vocabSessionQueue;
+          const vocabHtml = sessionList.length
+            ? `<div class="vocab-check-grid">
+                ${sessionList.map((item, idx) => {
+                  const isW = wrongSet.has(item.text);
+                  const subNote = state.shuffleVocab ? `<span class="orig-idx">原表第 ${item.origNo} 個</span>` : '';
+                  return `
+                    <div class="vocab-check-item${isW ? ' is-wrong' : ''}" data-word="${item.text}" data-deck="${deck.title}">
+                      <div>
+                        <span class="vocab-word">${idx + 1}. ${renderAnnotatedHtml(item.text)}</span>
+                        ${subNote}
+                      </div>
+                      <div style="display:inline-flex;gap:5px;align-items:center;">
+                        <button type="button" class="mini-spk-btn" title="重聽發音">🔊</button>
+                        <button type="button" class="mini-wrong-btn">${isW ? '已入錯詞本' : '寫錯了'}</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>`
+            : '<div style="color:var(--text-muted);font-weight:700;">本次默書無讀默生字。</div>';
+
+          answersHtml = `
+            <div class="review-block">
+              <h3><span>第一部分：學生背默課文原文（核對原文與標點符號）</span></h3>
+              ${passageHtml}
+            </div>
+
+            <div class="review-block">
+              <h3>
+                <span>第二部分：老師讀默生字答案（寫錯可點「寫錯了」加入錯詞本）</span>
+                ${orderBadge}
+              </h3>
+              ${vocabHtml}
+            </div>
+          `;
+        }
+
+        container.innerHTML = `
+          <div class="review-header">
+            <span>已上傳默書簿（${state.uploadedPhotos.length} 張）· 「${state.isWrongView ? '生字錯詞本' : deck.title}」標準答案</span>
+            <div style="display:inline-flex;gap:8px;flex-wrap:wrap;">
+              <input type="file" id="bookPhotoInput" accept="image/*" multiple style="display:none;" />
+              <button type="button" class="btn btn-outline" id="triggerBookPhotoBtn" style="padding:7px 12px;font-size:0.84rem;">補傳默書簿照片</button>
+              <button type="button" class="btn btn-primary" id="restartExamBtn">重新上鎖再默一次</button>
+            </div>
+          </div>
+
+          <div class="photo-preview-strip">${thumbsHtml}</div>
+          ${answersHtml}
+        `;
+      }
+
+      function renderMain(resetSession = false) {
+        if (state.autoTimer) { clearTimeout(state.autoTimer); state.autoTimer = null; }
+        renderExamTabs();
+        updatePartBadges();
+        updateWrongBadges();
+
+        if (resetSession) {
+          rebuildReciteItems();
+          rebuildVocabSessionQueue();
+        }
+
+        const inProgEl = document.getElementById('examInProgressView');
+        const subEl = document.getElementById('examSubmittedView');
+
+        if (state.isSubmitted) {
+          inProgEl.style.display = 'none';
+          subEl.style.display = 'block';
+          renderSubmittedSheet();
+          return;
+        }
+
+        inProgEl.style.display = 'block';
+        subEl.style.display = 'none';
+        renderCtrlBar();
+
+        const actionRow = document.getElementById('actionRow');
+        const deck = getActiveDeck();
+
+        if (!state.isWrongView && state.part === 'recite') {
+          if (!state.reciteItems.length) {
+            document.getElementById('itemProgress').textContent = '0 / 0';
+            document.getElementById('promptSub').textContent = '';
+            document.getElementById('promptMain').textContent = `「${deck.title}」此部分暫無內容。`;
+            actionRow.innerHTML = '';
+            return;
+          }
+
+          document.getElementById('itemProgress').textContent = '背默課文';
+          document.getElementById('promptSub').textContent = '請憑記憶默寫（無語音提示，交卷並上傳默書簿照片後核對原文與標點符號）';
+          document.getElementById('promptMain').textContent = '第一部分：學生背默課文';
+
+          actionRow.innerHTML = `
+            <div></div>
+            <button type="button" class="btn btn-primary" id="goToVocabPartBtn">背默完成 → 進入第二部分（讀默生字）</button>
+          `;
+        } else {
+          const list = state.vocabSessionQueue;
+          if (!list.length) {
+            document.getElementById('itemProgress').textContent = '0 / 0';
+            document.getElementById('promptSub').textContent = '';
+            document.getElementById('promptMain').textContent = state.isWrongView
+              ? '生字錯詞本目前是空的！'
+              : `「${deck.title}」此部分暫無內容。`;
+            actionRow.innerHTML = '';
+            return;
+          }
+
+          if (state.idx >= list.length) state.idx = 0;
+          const orderLabel = state.shuffleVocab ? '（隨機順序）' : '';
+          document.getElementById('itemProgress').textContent = `第 ${state.idx + 1} / ${list.length} 個 ${orderLabel}`;
+          document.getElementById('promptSub').textContent = '點擊「朗讀生字」聆聽，在默書簿手寫';
+          document.getElementById('promptMain').textContent = `第二部分：讀默第 ${state.idx + 1} 個生字`;
+
+          actionRow.innerHTML = `
+            <div style="display:inline-flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-soft" id="prevBtn">上一個</button>
+              <button type="button" class="btn btn-soft" id="nextBtn">下一個</button>
+            </div>
+            <div style="font-size:0.85rem;color:var(--text-muted);font-weight:800;">
+              全部寫完後請按下方橘色「交卷並上傳默書簿核對」
+            </div>
+          `;
+        }
+      }
+
+      function afterVocabAudioDone() {
+        const list = state.vocabSessionQueue;
+        const waitSec = state.flowMode ? (state.autoSec > 0 ? state.autoSec : 5) : state.autoSec;
+        if (waitSec > 0 && state.idx < list.length - 1) {
+          state.autoTimer = setTimeout(() => {
+            state.idx++;
+            renderMain(false);
+            readVocab(state.flowMode);
+          }, waitSec * 1000);
+        } else {
+          state.flowMode = false;
+        }
+      }
+
+      function readVocab(keepFlow = false) {
+        const cur = state.vocabSessionQueue[state.idx];
+        if (!cur) return;
+        state.flowMode = keepFlow;
+        speakZhRepeat(cur.text, state.repeatTimes, afterVocabAudioDone);
+      }
+
+      function toggleWrongVocab(word, deckTitle) {
+        const idx = store.wrongVocab.findIndex(w => w.text === word);
+        if (idx === -1) {
+          store.wrongVocab.push({ text: word, deckTitle: deckTitle || '' });
+        } else {
+          store.wrongVocab.splice(idx, 1);
+        }
+        saveStore();
+        updateWrongBadges();
+        if (state.isSubmitted) renderSubmittedSheet();
+      }
+
+      document.getElementById('langSwitch').addEventListener('click', (e) => {
+        const btn = e.target.closest('.lang-btn');
+        if (!btn) return;
+        state.lang = btn.dataset.lang;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b === btn));
+      });
+
+      document.getElementById('examTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.exam-tab');
+        if (!tab) return;
+        stopAllAudio();
+        state.isWrongView = false;
+        state.isSubmitted = false;
+        state.uploadedPhotos = [];
+        store.activeDeckId = tab.dataset.deck;
+        saveStore();
+        renderMain(true);
+      });
+
+      document.getElementById('partTabs').addEventListener('click', (e) => {
+        const tab = e.target.closest('.part-tab');
+        if (!tab) return;
+        stopAllAudio();
+        state.isWrongView = false;
+        state.part = tab.dataset.part;
+        renderMain(false);
+      });
+
+      document.getElementById('wrongModeBtn').addEventListener('click', () => {
+        stopAllAudio();
+        state.isWrongView = !state.isWrongView;
+        state.isSubmitted = false;
+        state.uploadedPhotos = [];
+        renderMain(true);
+      });
+
+      document.getElementById('clearWrongVocabBtn').addEventListener('click', () => {
+        if (!store.wrongVocab.length) return;
+        if (!confirm(`確定要手動清空錯詞本中的全部 ${store.wrongVocab.length} 個生字嗎？`)) return;
+        stopAllAudio();
+        store.wrongVocab = [];
+        saveStore();
+        state.isWrongView = false;
+        state.isSubmitted = false;
+        state.uploadedPhotos = [];
+        renderMain(true);
+      });
+
+      document.getElementById('submitPaperBtn').addEventListener('click', () => {
+        if (!confirm('確定已經寫完所有題目並「交卷」嗎？\n（交卷後需上傳默書簿照片，才會解鎖放出標準答案。）')) return;
+        stopAllAudio();
+        state.isSubmitted = true;
+        state.uploadedPhotos = [];
+        renderMain(false);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('examSubmittedView').addEventListener('click', (e) => {
+        if (e.target.id === 'triggerBookPhotoBtn') {
+          const fileInp = document.getElementById('bookPhotoInput');
+          if (fileInp) fileInp.click();
+          return;
+        }
+        if (e.target.id === 'restartExamBtn') {
+          stopAllAudio();
+          state.isSubmitted = false;
+          state.uploadedPhotos = [];
+          state.part = 'recite';
+          renderMain(true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        const spkBtn = e.target.closest('.mini-spk-btn');
+        if (spkBtn) {
+          const itemEl = spkBtn.closest('.vocab-check-item');
+          if (itemEl && itemEl.dataset.word) {
+            speakZhRepeat(itemEl.dataset.word, 1);
+          }
+          return;
+        }
+        const wrongBtn = e.target.closest('.mini-wrong-btn');
+        if (wrongBtn) {
+          const itemEl = wrongBtn.closest('.vocab-check-item');
+          if (itemEl) {
+            toggleWrongVocab(itemEl.dataset.word, itemEl.dataset.deck);
+          }
+        }
+      });
+
+      document.getElementById('examSubmittedView').addEventListener('change', (e) => {
+        if (e.target.id !== 'bookPhotoInput') return;
+        const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+        if (!files.length) return;
+
+        Promise.all(files.map(file => new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+          reader.onerror = () => resolve('');
+          reader.readAsDataURL(file);
+        }))).then(results => {
+          const valid = results.filter(Boolean);
+          if (valid.length) {
+            state.uploadedPhotos = state.uploadedPhotos.concat(valid);
+            renderSubmittedSheet();
+          }
+        });
+      });
+
+      document.getElementById('ctrlBar').addEventListener('click', (e) => {
+        const id = e.target.id;
+        if (id === 'readCurrentBtn') {
+          readVocab(false);
+        } else if (id === 'readAllFlowBtn') {
+          readVocab(true);
+        } else if (id === 'reshuffleBtn') {
+          stopAllAudio();
+          rebuildVocabSessionQueue();
+          renderMain(false);
+        } else if (id === 'pauseBtn') {
+          if (!synth) return;
+          if (!state.paused) {
+            if (synth.speaking || synth.pending) {
+              try { synth.pause(); } catch (err) {}
+              state.paused = true;
+            } else if (state.autoTimer) {
+              clearTimeout(state.autoTimer);
+              state.autoTimer = null;
+              state.pendingNextResume = true;
+              state.paused = true;
+            }
+          } else {
+            state.paused = false;
+            if (synth.paused || synth.speaking) {
+              try { synth.resume(); } catch (err) {}
+            } else if (state.pendingNextResume) {
+              state.pendingNextResume = false;
+              afterVocabAudioDone();
+            }
+          }
+          syncPauseUI();
+        } else if (id === 'stopBtn') {
+          stopAllAudio();
+        }
+      });
+
+      document.getElementById('ctrlBar').addEventListener('change', (e) => {
+        const id = e.target.id;
+        if (id === 'repeatSelect') {
+          state.repeatTimes = parseInt(e.target.value, 10) || 2;
+        } else if (id === 'rateSelect') {
+          state.rate = parseFloat(e.target.value) || 0.86;
+        } else if (id === 'autoSecSelect') {
+          state.autoSec = parseInt(e.target.value, 10) || 0;
+        } else if (id === 'shuffleChk') {
+          stopAllAudio();
+          state.shuffleVocab = e.target.checked;
+          rebuildVocabSessionQueue();
+          renderMain(false);
+        }
+      });
+
+      document.getElementById('actionRow').addEventListener('click', (e) => {
+        const id = e.target.id;
+        if (id === 'goToVocabPartBtn') {
+          stopAllAudio();
+          state.part = 'vocab';
+          renderMain(false);
+        } else if (id === 'prevBtn') {
+          const len = state.vocabSessionQueue.length;
+          if (!len) return;
+          stopAllAudio();
+          state.idx = (state.idx - 1 + len) % len;
+          renderMain(false);
+        } else if (id === 'nextBtn') {
+          const len = state.vocabSessionQueue.length;
+          if (!len) return;
+          stopAllAudio();
+          state.idx = (state.idx + 1) % len;
+          renderMain(false);
+        }
+      });
+
+      renderMain(true);
+    })();
+  </script>
+</body>
+</html>

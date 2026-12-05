@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="robots" content="noindex, nofollow">
-  <title>小五數學平板練習本（五上新思維・校本測驗升級版）</title>
+  <title>小五數學平板練習本（五上新思維・校本測驗版）</title>
   <style>
     :root {
       --bg-page: #F6F1E6;
@@ -45,7 +45,7 @@
     }
 
     .app {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 16px 16px 28px;
       min-height: 100dvh;
@@ -3133,7 +3133,7 @@
       <div class="card dashboard-card" id="dashboardCard">
         <div class="dash-header">
           <h2 class="section-title" id="dashTitle">📊 學習統計儀表板</h2>
-          <button type="button" class="clear-records-btn" id="openClearModalBtn">🗑️ 清除紀錄</button>
+          <button type="button" class="clear-records-btn" id="openClearModalBtn">🗑️ 重置統計</button>
         </div>
         <div class="dash-grid">
           <div class="dash-stat">
@@ -3583,11 +3583,11 @@
   <!-- 自訂清除紀錄確認視窗 -->
   <div class="modal-overlay" id="clearModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
-      <h3 class="modal-title" id="modalTitle">⚠️ 確認清除學習紀錄？</h3>
-      <p class="modal-desc" id="modalDesc">此操作會清除首頁儀表板統計、各單元歷史最高分與正確率徽章，以及長期錯題本中的所有題目，且無法復原。</p>
+      <h3 class="modal-title" id="modalTitle">⚠️ 確認重置學習統計？</h3>
+      <p class="modal-desc" id="modalDesc">此操作只會清除首頁儀表板統計與各單元歷史正確率徽章；長期錯題本中的題目將會保留，必須重新答對才會自動消除。</p>
       <div class="modal-actions">
         <button type="button" class="modal-btn modal-cancel" id="modalCancelBtn">取消</button>
-        <button type="button" class="modal-btn modal-confirm" id="modalConfirmBtn">確定清除</button>
+        <button type="button" class="modal-btn modal-confirm" id="modalConfirmBtn">確定重置</button>
       </div>
     </div>
   </div>
@@ -3697,7 +3697,7 @@
           revQPrefix: (n) => `第 ${n} 題：`,
           revAnsLabel: (ans) => `（正解：${ans}）`,
           dashTitle: '📊 學習統計儀表板',
-          clearRecordsBtn: '🗑️ 清除紀錄',
+          clearRecordsBtn: '🗑️ 重置統計',
           dashTotalQLbl: '累計作答題數',
           dashAccuracyLbl: '整體正確率',
           dashSessionsLbl: '完成測驗次數',
@@ -3713,11 +3713,11 @@
           sumWrongBankAllS: '你把所有錯題都移出錯題本了，進步超明顯！',
           sumWrongBankPartH: (c, rem) => `💪 本次攻克 ${c} 題！`,
           sumWrongBankPartS: (rem) => `長期錯題本還剩 ${rem} 題，隨時回來繼續挑戰！`,
-          modalTitle: '⚠️ 確認清除學習紀錄？',
-          modalDesc: '此操作會清除首頁儀表板統計、各單元歷史最高分與正確率徽章，以及長期錯題本中的所有題目，且無法復原。',
+          modalTitle: '⚠️ 確認重置學習統計？',
+          modalDesc: '此操作只會清除首頁儀表板統計與各單元歷史正確率徽章；長期錯題本中的題目將會保留，必須重新答對才會自動消除。',
           modalCancelBtn: '取消',
-          modalConfirmBtn: '確定清除',
-          toastCleared: '✅ 已清除所有學習紀錄與長期錯題本',
+          modalConfirmBtn: '確定重置',
+          toastCleared: '✅ 已重置學習統計（長期錯題本已保留，答對後自動消除）',
           secCountTitleV3: '2. 選擇難度、題數與作答模式',
           diffSubLabel: '難度分級',
           diffBasicTitle: '🌱 基礎',
@@ -3890,7 +3890,7 @@
           revQPrefix: (n) => `Q${n}: `,
           revAnsLabel: (ans) => ` (Ans: ${ans})`,
           dashTitle: '📊 Learning Dashboard',
-          clearRecordsBtn: '🗑️ Clear Records',
+          clearRecordsBtn: '🗑️ Reset Stats',
           dashTotalQLbl: 'Total Answered',
           dashAccuracyLbl: 'Overall Accuracy',
           dashSessionsLbl: 'Sessions Done',
@@ -3906,11 +3906,11 @@
           sumWrongBankAllS: 'You conquered every saved mistake — amazing progress!',
           sumWrongBankPartH: (c, rem) => `💪 Conquered ${c} Question(s)!`,
           sumWrongBankPartS: (rem) => `${rem} question(s) left in your Wrong Bank. Come back anytime!`,
-          modalTitle: '⚠️ Clear All Learning Records?',
-          modalDesc: 'This will permanently erase your dashboard statistics, unit best scores & accuracy badges, and all questions in the Wrong Bank.',
+          modalTitle: '⚠️ Reset Learning Stats?',
+          modalDesc: 'This resets your dashboard statistics and unit accuracy badges only. Your Wrong Bank will be kept — wrong questions can only be cleared by answering them correctly.',
           modalCancelBtn: 'Cancel',
-          modalConfirmBtn: 'Clear All',
-          toastCleared: '✅ All learning records & Wrong Bank cleared',
+          modalConfirmBtn: 'Reset Stats',
+          toastCleared: '✅ Learning stats reset (Wrong Bank kept until answered correctly)',
           secCountTitleV3: '2. Difficulty, Question Count & Mode',
           diffSubLabel: 'Difficulty Level',
           diffBasicTitle: '🌱 Basic',
@@ -9241,7 +9241,9 @@
         }
       });
       $('modalConfirmBtn').addEventListener('click', () => {
+        const keptWrong = Array.isArray(store.wrongBank) ? store.wrongBank : [];
         store = defaultStore();
+        store.wrongBank = keptWrong;
         saveStore();
         closeClearModal();
         renderDashboardAndBadges();

@@ -45,7 +45,7 @@
     }
 
     .app {
-      max-width: 880px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 16px 16px 28px;
       min-height: 100dvh;
@@ -1678,7 +1678,7 @@
           <h2 class="section-title" id="dashTitle">📊 Learning Dashboard</h2>
           <div class="dash-header-btns">
             <button type="button" class="ref-open-btn" id="openRefHomeBtn">📖 Grammar & Verb Chart</button>
-            <button type="button" class="clear-records-btn" id="openClearModalBtn">🗑️ Clear Records</button>
+            <button type="button" class="clear-records-btn" id="openClearModalBtn">🗑️ Reset Stats</button>
           </div>
         </div>
         <div class="dash-grid">
@@ -2077,11 +2077,11 @@
   
   <div class="modal-overlay" id="clearModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
-      <h3 class="modal-title" id="modalTitle">⚠️ Clear All English Records?</h3>
-      <p class="modal-desc" id="modalDesc">This will permanently erase your dashboard stats, unit badges, and all questions in the Wrong Bank.</p>
+      <h3 class="modal-title" id="modalTitle">⚠️ Reset English Stats?</h3>
+      <p class="modal-desc" id="modalDesc">This will reset your dashboard stats and unit badges. Your Wrong Bank will be kept — wrong questions can only be cleared by answering them correctly.</p>
       <div class="modal-actions">
         <button type="button" class="modal-btn modal-cancel" id="modalCancelBtn">Cancel</button>
-        <button type="button" class="modal-btn modal-confirm" id="modalConfirmBtn">Clear All</button>
+        <button type="button" class="modal-btn modal-confirm" id="modalConfirmBtn">Reset Stats</button>
       </div>
     </div>
   </div>
@@ -2135,7 +2135,7 @@
           dashTitle: '📊 Learning Dashboard',
           openRefHomeBtn: '📖 Grammar & Verb Chart',
           openRefQuizBtn: '📖 Verb Chart',
-          clearRecordsBtn: '🗑️ Clear Records',
+          clearRecordsBtn: '🗑️ Reset Stats',
           dashTotalQLbl: 'Total Answered',
           dashAccuracyLbl: 'Overall Accuracy',
           dashSessionsLbl: 'Sessions Done',
@@ -2196,7 +2196,7 @@
           stepHintBtnClose: '💡 Hide Hint',
           stepHintTitle: '💡 Grammar Hint',
           toastTimeUp: '⏰ Time is up! Your mock exam has been submitted automatically!',
-          toastCleared: '✅ All English learning records & Wrong Bank cleared',
+          toastCleared: '✅ Dashboard stats reset (Wrong Bank kept until answered correctly)',
           typeLabels: { mc: 'Multiple Choice', fill: 'Fill in the Blank', reorder: 'Sentence Reorder', proofread: 'Proofreading' },
           diffLabels: { basic: '🌱 Basic', standard: '📘 Standard', advanced: '🔥 Advanced' },
           instMC: 'Choose the best answer:',
@@ -2266,10 +2266,10 @@
           sumWrongBankAllS: 'You conquered every saved mistake — amazing progress!',
           sumWrongBankPartH: (c) => `💪 Conquered ${c} Question(s)!`,
           sumWrongBankPartS: (rem) => `${rem} question(s) left in your Wrong Bank.`,
-          modalTitle: '⚠️ Clear All English Records?',
-          modalDesc: 'This will permanently erase your dashboard stats, unit badges, and all questions in the Wrong Bank.',
+          modalTitle: '⚠️ Reset English Stats?',
+          modalDesc: 'This will reset your dashboard stats and unit badges. Your Wrong Bank will be kept — wrong questions can only be cleared by answering them correctly.',
           modalCancelBtn: 'Cancel',
-          modalConfirmBtn: 'Clear All',
+          modalConfirmBtn: 'Reset Stats',
           examModalTitleWarn: '⚠️ Unanswered Questions',
           examModalTitleReady: '📝 Submit Mock Exam?',
           examModalDescWarn: (n, listStr) => `You have ${n} unanswered question(s) (Q${listStr}). Blank answers will be marked wrong. Submit anyway?`,
@@ -6576,7 +6576,10 @@
       $('modalCancelBtn').addEventListener('click', () => $('clearModal').classList.remove('open'));
       $('clearModal').addEventListener('click', (e) => { if (e.target === $('clearModal')) $('clearModal').classList.remove('open'); });
       $('modalConfirmBtn').addEventListener('click', () => {
-        store = defaultStore(); saveStore();
+        const keptWrong = Array.isArray(store.wrongBank) ? store.wrongBank : [];
+        store = defaultStore();
+        store.wrongBank = keptWrong;
+        saveStore();
         $('clearModal').classList.remove('open');
         renderDashboardAndBadges();
         showToast(UI_TEXT[state.lang].toastCleared);

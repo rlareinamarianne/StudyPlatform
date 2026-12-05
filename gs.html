@@ -45,7 +45,7 @@
     }
 
     .app {
-      max-width: 880px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 16px 16px 36px;
       min-height: 100dvh;
@@ -1916,7 +1916,7 @@
       <div class="card dashboard-card">
         <div class="dash-header">
           <h2 class="section-title">📊 學習統計儀表板</h2>
-          <button type="button" class="clear-records-btn" id="clearRecordsBtn">🗑️ 清除紀錄</button>
+          <button type="button" class="clear-records-btn" id="clearRecordsBtn">🗑️ 重置統計</button>
         </div>
         <div class="dash-grid">
           <div class="dash-stat">
@@ -4580,8 +4580,8 @@
     };
 
     document.getElementById('clearRecordsBtn').onclick = () => {
-      if (confirm('確定要清除所有學習統計與錯題紀錄嗎？')) {
-        stats = { totalQ: 0, correctQ: 0, sessions: 0, wrongIds: [], conqueredCount: 0 };
+      if (confirm('確定要重置答題統計（作答題數與正確率）嗎？\n（錯題紀錄將保留，必須重新答對才會自動消除。）')) {
+        stats = { totalQ: 0, correctQ: 0, sessions: 0, wrongIds: stats.wrongIds || [], conqueredCount: 0 };
         saveStats(stats);
         renderDashboard();
       }

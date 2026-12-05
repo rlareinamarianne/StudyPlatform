@@ -40,7 +40,7 @@
     }
 
     .app {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 20px 16px 36px;
       display: flex;
@@ -218,6 +218,7 @@
     </header>
 
     <main class="subject-grid">
+      <!-- 第一行：中文練習、中文默書 -->
       <article class="subject-card">
         <div>
           <div class="subj-top">
@@ -233,6 +234,19 @@
       <article class="subject-card">
         <div>
           <div class="subj-top">
+            <span class="subj-badge">✍️ 中文默書</span>
+            <span class="subj-wrong clean" id="wrong-chi_dictation">錯詞 0</span>
+          </div>
+          <h2 class="subj-name">小五中文默書助手</h2>
+          <div class="subj-stat" id="stat-chi_dictation">五上第二段 · 背默課文與讀默生字</div>
+        </div>
+        <a class="enter-link" href="chi_dictation.html">開始默書 →</a>
+      </article>
+
+      <!-- 第二行：英文練習、英文默書 -->
+      <article class="subject-card">
+        <div>
+          <div class="subj-top">
             <span class="subj-badge">🔤 English</span>
             <span class="subj-wrong clean" id="wrong-english">Wrong 0</span>
           </div>
@@ -242,6 +256,19 @@
         <a class="enter-link" href="english.html">Start Practice →</a>
       </article>
 
+      <article class="subject-card">
+        <div>
+          <div class="subj-top">
+            <span class="subj-badge">🎧 English Dictation</span>
+            <span class="subj-wrong clean" id="wrong-eng_dictation">Wrong 0</span>
+          </div>
+          <h2 class="subj-name">P5 English Dictation</h2>
+          <div class="subj-stat" id="stat-eng_dictation">1st Term (Ch 4–6)</div>
+        </div>
+        <a class="enter-link" href="eng_dictation.html">Start Dictation →</a>
+      </article>
+
+      <!-- 第三行：數學、常識 -->
       <article class="subject-card">
         <div>
           <div class="subj-top">
@@ -265,18 +292,6 @@
         </div>
         <a class="enter-link" href="gs.html">開始練習 →</a>
       </article>
-
-      <article class="subject-card full-span">
-        <div>
-          <div class="subj-top">
-            <span class="subj-badge">🎧 English Dictation</span>
-            <span class="subj-wrong clean" id="wrong-eng_dictation">Wrong 0</span>
-          </div>
-          <h2 class="subj-name">P5 English Dictation</h2>
-          <div class="subj-stat" id="stat-eng_dictation">1st Term (Ch 4–6) · Typing &amp; Paper Mode</div>
-        </div>
-        <a class="enter-link" href="eng_dictation.html">Start Dictation →</a>
-      </article>
     </main>
 
     <footer class="hub-footer">
@@ -292,10 +307,11 @@
 
       const SUBJECT_KEYS = {
         chinese: 'p5_chinese_5b_stats_v1',
+        chi_dictation: 'p5_chi_dictation_t1_p2_clean_v1',
         english: 'p5_eng_5a_workbook_v1',
+        eng_dictation: 'p5_eng_dictation_t1_ch4_6_v2',
         math: 'p5_math_5a_workbook_v1',
-        gs: 'p5_gs_5a_workbook_v1',
-        eng_dictation: 'p5_eng_dictation_t1_ch4_6_v2'
+        gs: 'p5_gs_5a_workbook_v1'
       };
 
       function readSubjectStats(subj) {
@@ -303,6 +319,14 @@
           const raw = localStorage.getItem(SUBJECT_KEYS[subj]);
           const d = raw ? JSON.parse(raw) : null;
           if (!d || typeof d !== 'object') return { total: 0, correct: 0, wrong: 0, customCount: 0 };
+          if (subj === 'chi_dictation') {
+            return {
+              total: 0,
+              correct: 0,
+              wrong: Array.isArray(d.wrongVocab) ? d.wrongVocab.length : 0,
+              customCount: 0
+            };
+          }
           if (subj === 'eng_dictation') {
             const customLines = typeof d.customRaw === 'string'
               ? d.customRaw.split(/\r?\n/).map(s => s.trim()).filter(Boolean).length
@@ -338,7 +362,7 @@
         let sumCorrect = 0;
         let sumWrong = 0;
 
-        ['chinese', 'english', 'math', 'gs', 'eng_dictation'].forEach((subj) => {
+        ['chinese', 'chi_dictation', 'english', 'eng_dictation', 'math', 'gs'].forEach((subj) => {
           const st = readSubjectStats(subj);
           sumTotal += st.total;
           sumCorrect += st.correct;
@@ -347,11 +371,19 @@
           const statEl = document.getElementById(`stat-${subj}`);
           const wrongEl = document.getElementById(`wrong-${subj}`);
 
+          if (subj === 'chi_dictation') {
+            if (wrongEl) {
+              wrongEl.textContent = `錯詞 ${st.wrong}`;
+              wrongEl.classList.toggle('clean', st.wrong === 0);
+            }
+            return;
+          }
+
           if (subj === 'eng_dictation') {
             if (statEl) {
               statEl.innerHTML = st.customCount > 0
-                ? `1st Term (Ch 4–6) · Typing &amp; Paper Mode · Custom <strong>${st.customCount}</strong>`
-                : '1st Term (Ch 4–6) · Typing &amp; Paper Mode';
+                ? `1st Term (Ch 4–6) · Custom <strong>${st.customCount}</strong>`
+                : '1st Term (Ch 4–6)';
             }
             if (wrongEl) {
               wrongEl.textContent = `Wrong ${st.wrong}`;
@@ -372,51 +404,72 @@
           }
         });
 
-        const overallAcc = sumTotal > 0 ? `${Math.round((sumCorrect / sumTotal) * 100)}%` : '—';
-        document.getElementById('overallSummary').textContent =
-          `累計 ${sumTotal} 題 · 正確率 ${overallAcc} · 錯題 ${sumWrong}`;
+        const overallEl = document.getElementById('overallSummary');
+        if (overallEl) {
+          const overallAcc = sumTotal > 0 ? `${Math.round((sumCorrect / sumTotal) * 100)}%` : '—';
+          overallEl.textContent = `累計 ${sumTotal} 題 · 正確率 ${overallAcc} · 錯題 ${sumWrong}`;
+        }
       }
 
       document.getElementById('exportBtn').addEventListener('click', () => {
-        const payload = { exportedAt: new Date().toISOString(), data: {} };
-        Object.keys(SUBJECT_KEYS).forEach((k) => {
-          payload.data[SUBJECT_KEYS[k]] = localStorage.getItem(SUBJECT_KEYS[k]) || null;
+        const payload = {
+          exportedAt: new Date().toISOString(),
+          version: 1,
+          data: {}
+        };
+        Object.keys(SUBJECT_KEYS).forEach((subj) => {
+          const key = SUBJECT_KEYS[subj];
+          try {
+            const raw = localStorage.getItem(key);
+            if (raw !== null) payload.data[key] = JSON.parse(raw);
+          } catch (e) {}
         });
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
         a.href = url;
-        a.download = `JiaYi_P5_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.download = `p5_study_backup_${dateStr}.json`;
+        document.body.appendChild(a);
         a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        a.remove();
+        URL.revokeObjectURL(url);
       });
 
-      const fileInput = document.getElementById('importFileInput');
-      document.getElementById('importBtn').addEventListener('click', () => fileInput.click());
-      fileInput.addEventListener('change', (e) => {
+      const importInput = document.getElementById('importFileInput');
+      document.getElementById('importBtn').addEventListener('click', () => {
+        importInput.value = '';
+        importInput.click();
+      });
+
+      importInput.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const parsed = JSON.parse(reader.result);
-            const map = parsed && parsed.data ? parsed.data : parsed;
-            if (!map || typeof map !== 'object') throw new Error('Invalid format');
-            Object.values(SUBJECT_KEYS).forEach((key) => {
-              if (typeof map[key] === 'string') localStorage.setItem(key, map[key]);
+            const parsed = JSON.parse(String(reader.result || '{}'));
+            const dataObj = (parsed && typeof parsed.data === 'object' && parsed.data) ? parsed.data : parsed;
+            const validKeys = new Set(Object.values(SUBJECT_KEYS));
+            let restored = 0;
+            Object.keys(dataObj || {}).forEach((k) => {
+              if (validKeys.has(k) && dataObj[k] && typeof dataObj[k] === 'object') {
+                localStorage.setItem(k, JSON.stringify(dataObj[k]));
+                restored++;
+              }
             });
             renderHub();
-            alert('✅ 紀錄已還原！');
+            alert(restored > 0 ? `已成功還原 ${restored} 個科目的學習紀錄！` : '備份檔案中未找到有效的學習紀錄。');
           } catch (err) {
-            alert('⚠️ 檔案格式不正確，無法還原。');
+            alert('還原失敗：請選擇正確的 JSON 備份檔案。');
           }
-          fileInput.value = '';
         };
         reader.readAsText(file);
       });
 
-      renderHub();
       window.addEventListener('pageshow', renderHub);
+      window.addEventListener('storage', renderHub);
+      renderHub();
     })();
   </script>
 </body>

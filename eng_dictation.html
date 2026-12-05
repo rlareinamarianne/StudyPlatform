@@ -42,7 +42,7 @@
     }
 
     .app {
-      max-width: 920px;
+      max-width: 900px;
       margin: 0 auto;
       padding: 16px 16px 40px;
       display: flex;
@@ -130,18 +130,6 @@
       border-radius: var(--radius);
       padding: 18px 20px;
       box-shadow: var(--shadow);
-    }
-
-    .section-title {
-      margin: 0 0 12px;
-      font-size: 1.08rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
     }
 
     .unit-label {
@@ -285,16 +273,7 @@
     .btn-soft { background: var(--bg-soft); color: var(--text-main); border: 2px solid var(--border); }
     .btn-outline { background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); }
     .btn-danger { background: var(--error-bg); color: var(--error); border: 2px solid #E7A8A8; }
-
-    .dict-stage {
-      background: #FAF6EC;
-      border: 2px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
+    .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .stage-top {
       display: flex;
@@ -307,147 +286,63 @@
       color: var(--text-muted);
     }
 
-    .prompt-box {
+    .upload-gate-card {
       background: #fff;
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border: 2.5px dashed var(--accent);
+      border-radius: 16px;
+      padding: 20px 16px;
       text-align: center;
-    }
-
-    .prompt-sub {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .prompt-main {
-      font-size: clamp(1.25rem, 3.2vw, 1.7rem);
-      font-weight: 900;
-      color: var(--primary-dark);
-      line-height: 1.5;
-    }
-
-    .prompt-hint {
-      margin-top: 4px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      color: var(--accent);
-    }
-
-    .input-grid-verb {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .field-box {
       display: flex;
       flex-direction: column;
-      gap: 4px;
-      text-align: left;
+      align-items: center;
+      gap: 8px;
     }
 
-    .field-lbl {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--text-muted);
+    .upload-gate-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: #8C4E14;
+      margin: 0;
     }
 
-    .txt-inp {
-      width: 100%;
-      border: 2.5px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 13px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--text-main);
-      background: #fff;
-      font-family: inherit;
-    }
-
-    .txt-inp:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    .txt-inp.ok { border-color: var(--success); background: var(--success-bg); color: var(--success); }
-    .txt-inp.bad { border-color: var(--error); background: var(--error-bg); color: var(--error); }
-
-    .feedback {
-      display: none;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 0.94rem;
-      font-weight: 700;
-      line-height: 1.6;
-    }
-
-    .feedback.show { display: block; }
-    .feedback.ok { background: var(--success-bg); border: 2px solid #9AD5B2; color: #1D5E3A; }
-    .feedback.bad { background: var(--error-bg); border: 2px solid #E7A8A8; color: #8B2929; }
-
-    textarea.custom-ta {
-      width: 100%;
-      min-height: 95px;
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
+    .upload-gate-desc {
       font-size: 0.92rem;
-      font-family: inherit;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .photo-preview-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 6px;
+    }
+
+    .photo-thumb {
+      width: 120px;
+      height: 86px;
+      object-fit: cover;
+      border-radius: 11px;
+      border: 2px solid var(--border);
       background: #fff;
-      color: var(--text-main);
+    }
+
+    .unlock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--success-bg);
+      border: 1.5px solid #9AD5B2;
+      color: #1D5E3A;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.84rem;
+      font-weight: 900;
     }
 
     /* ===== Paper Dictation & Self-Check Mode ===== */
-    .practice-mode-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-      padding: 10px 14px;
-      background: var(--accent-light);
-      border: 2px solid #ECC79E;
-      border-radius: 15px;
-    }
-
-    .practice-mode-label {
-      font-size: 0.92rem;
-      font-weight: 900;
-      color: #8C4E14;
-    }
-
-    .mode-switch-group {
-      display: inline-flex;
-      background: #fff;
-      border: 2px solid #E2B88B;
-      border-radius: 13px;
-      padding: 4px;
-      gap: 6px;
-    }
-
-    .mode-switch-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.94rem;
-      font-weight: 900;
-      padding: 9px 16px;
-      min-height: 44px;
-      border-radius: 10px;
-      cursor: pointer;
-      font-family: inherit;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .mode-switch-btn.active {
-      background: var(--primary);
-      color: #fff;
-    }
-
     .paper-stage {
       background: #FAF6EC;
       border: 2px solid var(--border);
@@ -807,7 +702,7 @@
     }
 
     @media (max-width: 640px) {
-      .unit-tabs, .sub-tabs, .input-grid-verb { grid-template-columns: 1fr; }
+      .unit-tabs, .sub-tabs { grid-template-columns: 1fr; }
       .review-row { flex-direction: column; align-items: stretch; }
       .review-controls { justify-content: flex-end; }
       .summary-stats { grid-template-columns: 1fr; }
@@ -815,10 +710,12 @@
   </style>
 </head>
 <body>
+  <input type="file" id="sharedBookPhotoInput" accept="image/*" multiple style="display:none;" />
+
   <div class="app">
     <div class="topbar">
       <div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <a class="hub-link" href="index.html">Hub</a>
+        <a class="hub-link" href="index.html">🏠 Hub</a>
         <strong style="color:var(--primary-dark);font-size:0.95rem;">English Dictation (1st Term · Ch 4–6)</strong>
       </div>
       <div class="accent-switch" id="accentSwitch">
@@ -830,7 +727,7 @@
     <header class="hero">
       <div>
         <h1>P5 English Dictation</h1>
-        <div class="hero-sub">Escola de Santa Madalena · 1st Term Ch 4–6 · Vocabulary, Sentences, Verb Table, Pronouns &amp; Bonus</div>
+        <div class="hero-sub">Escola de Santa Madalena · 1st Term Ch 4–6 · Paper Mode · Upload dictation book photo to unlock answers</div>
       </div>
       <div class="hero-sub" id="wrongBadge">Wrong Bank: 0</div>
     </header>
@@ -885,17 +782,9 @@
       <div class="filter-row">
         <div id="scopeStatus" style="font-size:0.88rem;font-weight:800;color:var(--primary-dark);"></div>
         <div style="display:inline-flex;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-soft" id="customModeBtn">Custom List</button>
           <button type="button" class="btn btn-soft" id="shuffleBtn">Shuffle Order</button>
           <button type="button" class="btn btn-soft" id="practiceWrongBtn">Wrong Bank (<span id="wrongCntBtn">0</span>)</button>
-        </div>
-      </div>
-
-      <div class="practice-mode-bar">
-        <span class="practice-mode-label">Dictation Mode</span>
-        <div class="mode-switch-group" id="practiceModeSwitch">
-          <button type="button" class="mode-switch-btn active" data-style="typing">⌨️ Online Typing</button>
-          <button type="button" class="mode-switch-btn" data-style="paper">📝 Paper Mode</button>
+          <button type="button" class="btn btn-danger" id="clearWrongBankBtn" disabled>🗑️ Clear Wrong Bank</button>
         </div>
       </div>
 
@@ -925,35 +814,7 @@
         </label>
       </div>
 
-      <div class="dict-stage" id="typingStage">
-        <div class="stage-top">
-          <span id="itemProgress">1 / 1</span>
-          <span id="itemChapter">CH 4 · A. VOCABULARY</span>
-        </div>
-
-        <div class="prompt-box">
-          <div class="prompt-sub" id="promptSub">Listen to the audio and type the answer</div>
-          <div class="prompt-main" id="promptMain">Tap "Read Aloud" to listen</div>
-          <div class="prompt-hint" id="promptHint" style="display:none;"></div>
-        </div>
-
-        <div id="answerInputs"></div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;">
-          <div style="display:inline-flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-soft" id="prevBtn">Prev</button>
-            <button type="button" class="btn btn-soft" id="nextBtn">Next</button>
-          </div>
-          <div style="display:inline-flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-accent" id="checkBtn">Check</button>
-            <button type="button" class="btn btn-outline" id="revealBtn">Show Answer</button>
-          </div>
-        </div>
-
-        <div class="feedback" id="feedbackBox"></div>
-      </div>
-
-      <div class="paper-stage" id="paperStage" style="display:none;">
+      <div class="paper-stage" id="paperStage">
         <!-- Phase 1: Paper Dictation (Hidden Answers) -->
         <div id="paperDictatingView">
           <div class="stage-top" style="margin-bottom:12px;">
@@ -1002,15 +863,38 @@
           </div>
         </div>
 
-        <!-- Phase 2: Self-Check Review List & Summary -->
+        <!-- Phase 2A: Upload Book Gate (Locked until book photo uploaded) -->
+        <div id="paperUploadGateView" style="display:none;flex-direction:column;gap:14px;">
+          <div class="review-header">
+            <div>
+              <strong style="font-size:1.12rem;color:#8C4E14;">🔒 Upload Dictation Book Photo to Unlock Answers</strong>
+              <div style="font-size:0.86rem;font-weight:700;color:var(--text-muted);">Please upload or take a photo of the dictation book before checking answers</div>
+            </div>
+            <button type="button" class="btn btn-soft" id="backFromGateToPaperBtn">⬅ Back to Dictation</button>
+          </div>
+
+          <div class="upload-gate-card">
+            <div class="upload-gate-title">Dictation Book Photo Required</div>
+            <div class="upload-gate-desc">Select one or more photos of your dictation book to unlock the answer key.</div>
+            <button type="button" class="btn btn-accent btn-touch-lg" id="triggerBookPhotoBtn">📷 Upload Dictation Book Photo</button>
+          </div>
+        </div>
+
+        <!-- Phase 2B: Self-Check Review List & Summary (Unlocked after upload) -->
         <div id="paperReviewView" style="display:none;flex-direction:column;gap:14px;">
           <div class="review-header">
             <div>
               <strong style="font-size:1.12rem;color:var(--primary-dark);" id="reviewTitle">Self-Check List</strong>
               <div style="font-size:0.86rem;font-weight:700;color:var(--text-muted);" id="reviewMeta">Listed in dictation order</div>
             </div>
-            <button type="button" class="btn btn-soft" id="backToPaperBtn">⬅ Back</button>
+            <div style="display:inline-flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="unlock-badge" id="paperPhotoBadge">📷 Book Uploaded (0)</span>
+              <button type="button" class="btn btn-outline" id="addMorePaperPhotoBtn" style="padding:7px 12px;font-size:0.84rem;">+ Add Photo</button>
+              <button type="button" class="btn btn-soft" id="backToPaperBtn">⬅ Back</button>
+            </div>
           </div>
+
+          <div class="photo-preview-strip" id="paperPhotoPreview"></div>
 
           <div class="review-tip">
             Check your paper answers: all items default to &ldquo;✅ Correct&rdquo;. Tap any mistake to mark it as &ldquo;❌ Wrong&rdquo;, or tap 🔊 to listen again.
@@ -1046,17 +930,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="section-title">
-        <span>Custom Dictation List (One item per line)</span>
-        <button type="button" class="btn btn-danger" id="clearCustomBtn">Clear Custom</button>
-      </div>
-      <textarea class="custom-ta" id="customTextarea" placeholder="Vocabulary / Sentences / Bonus: one per line, e.g.&#10;a backpack&#10;I have eaten local food.&#10;&#10;Verb Table (3 parts per line):&#10;light | lit | lit&#10;&#10;Possessive Pronouns (3 parts per line):&#10;I | my thing(s) | mine"></textarea>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-        <button type="button" class="btn btn-primary" id="saveCustomBtn">Save Custom List</button>
       </div>
     </section>
   </div>
@@ -1277,12 +1150,11 @@
       };
 
       const STORE_KEY = 'p5_eng_dictation_t1_ch4_6_v2';
-      let store = { wrongIds: [], customRaw: '' };
+      let store = { wrongIds: [] };
       try {
         const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
         if (saved && typeof saved === 'object') {
           store.wrongIds = Array.isArray(saved.wrongIds) ? saved.wrongIds : [];
-          store.customRaw = typeof saved.customRaw === 'string' ? saved.customRaw : '';
         }
       } catch (e) {}
 
@@ -1302,9 +1174,9 @@
       const state = {
         unit: 'ch4',          // 'ch4' | 'ch5' | 'ch6' | 'all'
         mode: 'vocab',        // 'vocab' | 'sentences' | 'verbs' | 'pronouns' | 'bonus'
-        specialView: null,    // null | 'wrong' | 'custom'
-        practiceStyle: 'typing', // 'typing' | 'paper'
+        specialView: null,    // null | 'wrong'
         paperPhase: 'dictating', // 'dictating' | 'review'
+        uploadedPhotos: [],
         reviewWrongIdx: new Set(),
         reviewSubmitted: false,
         accent: 'en-GB',
@@ -1456,49 +1328,8 @@
         return result;
       }
 
-      function parseCustomItems() {
-        const lines = (store.customRaw || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-        return lines.map((line, i) => {
-          const parts = line.split('|').map(s => s.trim());
-          if (state.mode === 'verbs' && parts.length >= 3) {
-            return {
-              id: `cust:verbs:${i}`,
-              unit: 'custom',
-              unitLabel: 'Custom',
-              mode: 'verbs',
-              num: i + 1,
-              base: parts[0],
-              past: parts[1],
-              pp: parts[2],
-              zh: parts[3] || ''
-            };
-          }
-          if (state.mode === 'pronouns' && parts.length >= 3) {
-            return {
-              id: `cust:pronouns:${i}`,
-              unit: 'custom',
-              unitLabel: 'Custom',
-              mode: 'pronouns',
-              subject: parts[0],
-              refer: parts[1],
-              possessive: parts[2]
-            };
-          }
-          return {
-            id: `cust:${state.mode}:${i}`,
-            unit: 'custom',
-            unitLabel: 'Custom',
-            mode: state.mode,
-            en: parts[0],
-            hint: parts[1] || ''
-          };
-        });
-      }
-
       function updateCategoryCounts() {
-        const bonusBtnText = state.specialView === 'custom'
-          ? 'Bonus'
-          : (state.unit === 'all' ? 'Bonus: All' : LESSONS[state.unit].bonusShort);
+        const bonusBtnText = state.unit === 'all' ? 'Bonus: All' : LESSONS[state.unit].bonusShort;
         document.getElementById('bonusTabText').textContent = bonusBtnText;
 
         const badgeMap = {
@@ -1508,16 +1339,6 @@
           pronouns: 'cntPronouns',
           bonus: 'cntBonus'
         };
-
-        if (state.specialView === 'custom') {
-          const custCount = parseCustomItems().length;
-          ALL_MODES.forEach(m => {
-            document.getElementById(badgeMap[m]).textContent = custCount;
-            const tab = document.querySelector(`#modeTabs .sub-tab[data-mode="${m}"]`);
-            if (tab) tab.classList.toggle('is-empty', custCount === 0);
-          });
-          return;
-        }
 
         const wrongSet = new Set(store.wrongIds);
         ALL_MODES.forEach(m => {
@@ -1532,39 +1353,30 @@
       }
 
       function getModeDisplayTitle(modeKey) {
-        if (modeKey === 'bonus' && state.specialView !== 'custom' && state.unit !== 'all') {
+        if (modeKey === 'bonus' && state.unit !== 'all') {
           return `Bonus: ${LESSONS[state.unit].bonusLabel}`;
         }
         return MODE_LABELS[modeKey];
       }
 
       function updateHeaderLabels() {
-        const unitTitle = state.specialView === 'custom'
-          ? 'Custom List'
-          : (state.unit === 'all'
-            ? 'All Units (Ch 4–6)'
-            : `${LESSONS[state.unit].label} · ${LESSONS[state.unit].title}`);
+        const unitTitle = state.unit === 'all'
+          ? 'All Units (Ch 4–6)'
+          : `${LESSONS[state.unit].label} · ${LESSONS[state.unit].title}`;
         document.getElementById('subPanelLabel').textContent = `2. Choose Section in ${unitTitle}`;
 
         const modeText = getModeDisplayTitle(state.mode);
         if (state.specialView === 'wrong') {
           document.getElementById('scopeStatus').textContent = `Current View: Wrong Bank · ${unitTitle} · ${modeText}`;
-        } else if (state.specialView === 'custom') {
-          document.getElementById('scopeStatus').textContent = `Current View: Custom List · ${modeText}`;
         } else {
           document.getElementById('scopeStatus').textContent = `Current View: ${unitTitle} · ${modeText}`;
         }
       }
 
       function buildQueue() {
-        let list = [];
-        if (state.specialView === 'custom') {
-          list = parseCustomItems();
-        } else {
-          list = getUnitPool(state.unit, state.mode);
-          if (state.specialView === 'wrong') {
-            list = list.filter(it => store.wrongIds.includes(it.id));
-          }
+        let list = getUnitPool(state.unit, state.mode);
+        if (state.specialView === 'wrong') {
+          list = list.filter(it => store.wrongIds.includes(it.id));
         }
         if (document.getElementById('shuffleChk').checked) {
           list = shuffleArr(list);
@@ -1577,10 +1389,8 @@
         const n = store.wrongIds.length;
         document.getElementById('wrongBadge').textContent = `Wrong Bank: ${n}`;
         document.getElementById('wrongCntBtn').textContent = n;
-      }
-
-      function norm(s) {
-        return String(s || '').trim().replace(/[’‘`]/g, "'").replace(/\s+/g, ' ').toLowerCase();
+        const clrBtn = document.getElementById('clearWrongBankBtn');
+        if (clrBtn) clrBtn.disabled = n === 0;
       }
 
       function renderCurrent(rebuild = false) {
@@ -1590,126 +1400,35 @@
         if (rebuild) {
           buildQueue();
           state.paperPhase = 'dictating';
+          state.uploadedPhotos = [];
           state.reviewWrongIdx = new Set();
           state.reviewSubmitted = false;
         }
 
-        syncPracticeStyleUI();
-        renderTypingStage();
         renderPaperStage();
         syncPauseUI();
       }
 
-      function syncPracticeStyleUI() {
-        const isPaper = state.practiceStyle === 'paper';
-        document.getElementById('typingStage').style.display = isPaper ? 'none' : 'flex';
-        document.getElementById('paperStage').style.display = isPaper ? 'flex' : 'none';
-        document.querySelectorAll('#practiceModeSwitch .mode-switch-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.style === state.practiceStyle);
-        });
-      }
-
-      function renderTypingStage() {
-        const fb = document.getElementById('feedbackBox');
-        fb.className = 'feedback';
-        fb.textContent = '';
-
-        const hintEl = document.getElementById('promptHint');
-        hintEl.style.display = 'none';
-        hintEl.textContent = '';
-
-        const tagLabel = state.specialView === 'custom'
-          ? `CUSTOM · ${getModeDisplayTitle(state.mode).toUpperCase()}`
-          : `${(state.unit === 'all' ? 'ALL UNITS' : LESSONS[state.unit].label).toUpperCase()} · ${getModeDisplayTitle(state.mode).toUpperCase()}`;
-        document.getElementById('itemChapter').textContent = tagLabel;
-
-        if (!state.items.length) {
-          document.getElementById('itemProgress').textContent = '0 / 0';
-          document.getElementById('promptSub').textContent = 'No items available';
-          if (state.specialView === 'wrong') {
-            document.getElementById('promptMain').textContent = 'No wrong items in this section.';
-          } else if (state.specialView === 'custom') {
-            document.getElementById('promptMain').textContent = 'No items in Custom List yet.';
-          } else {
-            const unitName = state.unit === 'all' ? 'All Units' : LESSONS[state.unit].label;
-            document.getElementById('promptMain').textContent = `No ${getModeDisplayTitle(state.mode)} items in ${unitName}.`;
-          }
-          document.getElementById('answerInputs').innerHTML = '';
-          return;
-        }
-
-        if (state.idx >= state.items.length) state.idx = 0;
-        const cur = state.items[state.idx];
-
-        document.getElementById('itemProgress').textContent = `${state.idx + 1} / ${state.items.length}`;
-        const sectionTag = cur.topicLabel ? `BONUS: ${cur.topicLabel}` : MODE_LABELS[state.mode];
-        document.getElementById('itemChapter').textContent = `${cur.unitLabel.toUpperCase()} · ${sectionTag.toUpperCase()}`;
-
-        const box = document.getElementById('answerInputs');
-        if (state.mode === 'verbs') {
-          document.getElementById('promptSub').textContent = cur.num ? `Verb Table Dictation (#${cur.num})` : 'Verb Table Dictation';
-          document.getElementById('promptMain').textContent = 'Tap "Read Aloud" to listen';
-          box.innerHTML = `
-            <div class="input-grid-verb">
-              <div class="field-box">
-                <label class="field-lbl" for="baseInp">Base Form</label>
-                <input type="text" class="txt-inp" id="baseInp" placeholder="Base Form" autocomplete="off" />
-              </div>
-              <div class="field-box">
-                <label class="field-lbl" for="pastInp">Simple Past</label>
-                <input type="text" class="txt-inp" id="pastInp" placeholder="Simple Past" autocomplete="off" />
-              </div>
-              <div class="field-box">
-                <label class="field-lbl" for="ppInp">Past Participle</label>
-                <input type="text" class="txt-inp" id="ppInp" placeholder="Past Participle" autocomplete="off" />
-              </div>
-            </div>`;
-        } else if (state.mode === 'pronouns') {
-          document.getElementById('promptSub').textContent = 'Subject Pronoun → Refer to';
-          document.getElementById('promptMain').textContent = `${cur.subject} → ${cur.refer}`;
-          box.innerHTML = `
-            <div class="field-box">
-              <label class="field-lbl" for="spellInp">Possessive Pronoun</label>
-              <input type="text" class="txt-inp" id="spellInp" placeholder="e.g. mine, ours, yours..." autocomplete="off" />
-            </div>`;
-        } else {
-          const subMap = {
-            vocab: 'Vocabulary Dictation',
-            sentences: 'Sentence Dictation',
-            bonus: cur.topicLabel ? `Bonus Dictation · ${cur.topicLabel}` : 'Bonus Dictation'
-          };
-          document.getElementById('promptSub').textContent = subMap[state.mode] || 'Dictation';
-          document.getElementById('promptMain').textContent = 'Tap "Read Aloud" to listen';
-          if (cur.hint) {
-            hintEl.textContent = `Hint: ${cur.hint}`;
-            hintEl.style.display = 'block';
-          }
-          box.innerHTML = `
-            <div class="field-box">
-              <label class="field-lbl" for="spellInp">Type your answer</label>
-              <input type="text" class="txt-inp" id="spellInp" placeholder="Type here..." autocomplete="off" />
-            </div>`;
-        }
-
-        box.querySelectorAll('.txt-inp').forEach(inp => {
-          inp.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') checkAnswer(false);
-          });
-        });
-      }
-
       function renderPaperStage() {
         const dictView = document.getElementById('paperDictatingView');
+        const gateView = document.getElementById('paperUploadGateView');
         const reviewView = document.getElementById('paperReviewView');
 
         if (state.paperPhase === 'review' && state.items.length > 0) {
           dictView.style.display = 'none';
-          reviewView.style.display = 'flex';
-          renderPaperReviewList();
+          if (state.uploadedPhotos.length === 0) {
+            gateView.style.display = 'flex';
+            reviewView.style.display = 'none';
+          } else {
+            gateView.style.display = 'none';
+            reviewView.style.display = 'flex';
+            renderPaperReviewList();
+          }
           return;
         }
 
         dictView.style.display = 'block';
+        gateView.style.display = 'none';
         reviewView.style.display = 'none';
 
         const hintEl = document.getElementById('paperClueHint');
@@ -1723,9 +1442,7 @@
         const nextBtn = document.getElementById('paperNextBtn');
         const finishBtn = document.getElementById('finishPaperBtn');
 
-        const tagLabel = state.specialView === 'custom'
-          ? `CUSTOM · ${getModeDisplayTitle(state.mode).toUpperCase()}`
-          : `${(state.unit === 'all' ? 'ALL UNITS' : LESSONS[state.unit].label).toUpperCase()} · ${getModeDisplayTitle(state.mode).toUpperCase()}`;
+        const tagLabel = `${(state.unit === 'all' ? 'ALL UNITS' : LESSONS[state.unit].label).toUpperCase()} · ${getModeDisplayTitle(state.mode).toUpperCase()}`;
         document.getElementById('paperChapter').textContent = tagLabel;
 
         if (!state.items.length) {
@@ -1734,8 +1451,6 @@
           document.getElementById('paperClueSub').textContent = 'No items available';
           if (state.specialView === 'wrong') {
             document.getElementById('paperClueMain').textContent = 'No wrong items in this section.';
-          } else if (state.specialView === 'custom') {
-            document.getElementById('paperClueMain').textContent = 'No items in Custom List yet.';
           } else {
             const unitName = state.unit === 'all' ? 'All Units' : LESSONS[state.unit].label;
             document.getElementById('paperClueMain').textContent = `No ${getModeDisplayTitle(state.mode)} items in ${unitName}.`;
@@ -1791,10 +1506,18 @@
 
       function renderPaperReviewList() {
         const listEl = document.getElementById('reviewList');
-        const unitName = state.specialView === 'custom'
-          ? 'Custom List'
-          : (state.unit === 'all' ? 'All Units (Ch 4–6)' : `${LESSONS[state.unit].label} · ${LESSONS[state.unit].title}`);
+        const unitName = state.unit === 'all' ? 'All Units (Ch 4–6)' : `${LESSONS[state.unit].label} · ${LESSONS[state.unit].title}`;
         document.getElementById('reviewMeta').textContent = `${unitName} · ${getModeDisplayTitle(state.mode)} (${state.items.length} items, in dictation order)`;
+
+        const badgeEl = document.getElementById('paperPhotoBadge');
+        if (badgeEl) badgeEl.textContent = `📷 Book Uploaded (${state.uploadedPhotos.length})`;
+
+        const previewEl = document.getElementById('paperPhotoPreview');
+        if (previewEl) {
+          previewEl.innerHTML = state.uploadedPhotos
+            .map((src, i) => `<img class="photo-thumb" src="${src}" alt="Dictation book ${i + 1}" />`)
+            .join('');
+        }
 
         listEl.innerHTML = state.items.map((item, idx) => {
           const isWrong = state.reviewWrongIdx.has(idx);
@@ -1889,25 +1612,24 @@
       function startAutoNextCountdown(seconds) {
         clearAutoTimers();
         if (seconds <= 0 || state.idx >= state.items.length - 1) return;
-        if (state.practiceStyle === 'paper' && state.paperPhase === 'review') return;
+        if (state.paperPhase === 'review') return;
 
         state.autoRemainingSec = seconds;
-        const isPaperDictating = state.practiceStyle === 'paper' && state.paperPhase === 'dictating';
-        if (isPaperDictating) {
+        if (state.paperPhase === 'dictating') {
           setPaperAutoStatus(`⏳ Next question (#${state.idx + 2}) in ${state.autoRemainingSec}s...`);
         }
 
         state.autoCountdownTimer = setInterval(() => {
           if (state.paused) return;
           state.autoRemainingSec = Math.max(0, state.autoRemainingSec - 1);
-          if (state.practiceStyle === 'paper' && state.paperPhase === 'dictating' && state.autoRemainingSec > 0) {
+          if (state.paperPhase === 'dictating' && state.autoRemainingSec > 0) {
             setPaperAutoStatus(`⏳ Next question (#${state.idx + 2}) in ${state.autoRemainingSec}s...`);
           }
         }, 1000);
 
         state.autoTimer = setTimeout(() => {
           clearAutoTimers();
-          if (state.practiceStyle === 'paper' && state.paperPhase === 'review') return;
+          if (state.paperPhase === 'review') return;
           if (state.idx < state.items.length - 1) {
             state.idx++;
             renderCurrent(false);
@@ -1920,14 +1642,14 @@
 
       function scheduleAutoNext() {
         const sec = parseInt(document.getElementById('autoSecSelect').value, 10) || 0;
-        if (state.practiceStyle === 'paper' && state.paperPhase === 'review') return;
+        if (state.paperPhase === 'review') return;
         if (sec <= 0) {
           syncPauseUI();
           return;
         }
         if (state.idx < state.items.length - 1) {
           startAutoNextCountdown(sec);
-        } else if (state.practiceStyle === 'paper' && state.paperPhase === 'dictating') {
+        } else if (state.paperPhase === 'dictating') {
           setPaperAutoStatus('🎉 All questions completed! Tap "Finish & Self-Check" below to check your answers.', true);
           syncPauseUI();
         }
@@ -1944,7 +1666,7 @@
             clearAutoTimers();
             state.autoRemainingSec = left;
             state.paused = true;
-            if (state.practiceStyle === 'paper' && state.paperPhase === 'dictating') {
+            if (state.paperPhase === 'dictating') {
               setPaperAutoStatus(`⏸ Auto Next paused (${left}s remaining). Tap "Resume" to continue.`);
             }
           }
@@ -1974,63 +1696,38 @@
         updateWrongBadges();
       }
 
-      function checkAnswer(revealOnly = false) {
-        const cur = state.items[state.idx];
-        if (!cur) return;
-        const fb = document.getElementById('feedbackBox');
+      const sharedPhotoInputEl = document.getElementById('sharedBookPhotoInput');
 
-        if (state.mode === 'verbs') {
-          const bInp = document.getElementById('baseInp');
-          const pInp = document.getElementById('pastInp');
-          const ppInp = document.getElementById('ppInp');
-          const bVal = norm(bInp.value);
-          const pVal = norm(pInp.value);
-          const ppVal = norm(ppInp.value);
-          const bAlts = cur.base.split('/').map(x => norm(x));
-          const pAlts = cur.past.split('/').map(x => norm(x));
-          const ppAlts = cur.pp.split('/').map(x => norm(x));
-          const bOk = !revealOnly && bAlts.includes(bVal);
-          const pOk = !revealOnly && pAlts.includes(pVal);
-          const ppOk = !revealOnly && ppAlts.includes(ppVal);
-          const ok = bOk && pOk && ppOk;
-          bInp.classList.toggle('ok', bOk);
-          bInp.classList.toggle('bad', !bOk);
-          pInp.classList.toggle('ok', pOk);
-          pInp.classList.toggle('bad', !pOk);
-          ppInp.classList.toggle('ok', ppOk);
-          ppInp.classList.toggle('bad', !ppOk);
-          if (!revealOnly) markWrong(cur.id, ok);
-          fb.className = `feedback show ${ok ? 'ok' : 'bad'}`;
-          fb.innerHTML = `${ok ? 'Correct!' : 'Answer:'} <strong>${cur.base}</strong> → <strong>${cur.past}</strong> → <strong>${cur.pp}</strong>`;
-        } else if (state.mode === 'pronouns') {
-          const inp = document.getElementById('spellInp');
-          const uVal = norm(inp.value);
-          const ansNorm = norm(cur.possessive);
-          const ok = !revealOnly && uVal === ansNorm;
-          inp.classList.toggle('ok', ok);
-          inp.classList.toggle('bad', !ok);
-          if (!revealOnly) markWrong(cur.id, ok);
-          fb.className = `feedback show ${ok ? 'ok' : 'bad'}`;
-          fb.innerHTML = `${ok ? 'Correct!' : 'Answer:'} <strong>${cur.subject}</strong> (${cur.refer}) → <strong>${cur.possessive}</strong>`;
-        } else {
-          const inp = document.getElementById('spellInp');
-          const uVal = norm(inp.value);
-          const ansNorm = norm(cur.en);
-          const ok = !revealOnly && uVal === ansNorm;
-          inp.classList.toggle('ok', ok);
-          inp.classList.toggle('bad', !ok);
-          if (!revealOnly) markWrong(cur.id, ok);
-          fb.className = `feedback show ${ok ? 'ok' : 'bad'}`;
-          fb.innerHTML = `${ok ? 'Correct!' : 'Answer:'} <strong>${cur.en}</strong>`;
+      function openBookPhotoPicker() {
+        if (sharedPhotoInputEl) {
+          sharedPhotoInputEl.value = '';
+          sharedPhotoInputEl.click();
         }
       }
 
+      sharedPhotoInputEl.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
+        if (!files.length) return;
+
+        Promise.all(files.map(file => new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+          reader.onerror = () => resolve('');
+          reader.readAsDataURL(file);
+        }))).then(results => {
+          const valid = results.filter(Boolean);
+          if (!valid.length) return;
+          state.uploadedPhotos = state.uploadedPhotos.concat(valid);
+          if (state.paperPhase === 'review') {
+            renderPaperStage();
+          }
+        });
+      });
+
       function syncUnitTabUI() {
         document.querySelectorAll('#unitTabs .unit-tab').forEach(btn => {
-          btn.classList.toggle('active', state.specialView !== 'custom' && btn.dataset.unit === state.unit);
+          btn.classList.toggle('active', btn.dataset.unit === state.unit);
         });
-        document.getElementById('customModeBtn').classList.toggle('btn-primary', state.specialView === 'custom');
-        document.getElementById('customModeBtn').classList.toggle('btn-soft', state.specialView !== 'custom');
         document.getElementById('practiceWrongBtn').classList.toggle('btn-accent', state.specialView === 'wrong');
         document.getElementById('practiceWrongBtn').classList.toggle('btn-soft', state.specialView !== 'wrong');
       }
@@ -2047,7 +1744,6 @@
         if (!tab) return;
         stopAllAudio();
         state.unit = tab.dataset.unit;
-        if (state.specialView === 'custom') state.specialView = null;
         syncUnitTabUI();
         renderCurrent(true);
       });
@@ -2061,16 +1757,21 @@
         renderCurrent(true);
       });
 
-      document.getElementById('customModeBtn').addEventListener('click', () => {
+      document.getElementById('practiceWrongBtn').addEventListener('click', () => {
         stopAllAudio();
-        state.specialView = state.specialView === 'custom' ? null : 'custom';
+        state.specialView = state.specialView === 'wrong' ? null : 'wrong';
         syncUnitTabUI();
         renderCurrent(true);
       });
 
-      document.getElementById('practiceWrongBtn').addEventListener('click', () => {
+      document.getElementById('clearWrongBankBtn').addEventListener('click', () => {
+        if (!store.wrongIds.length) return;
+        if (!confirm(`Clear all ${store.wrongIds.length} item(s) in Wrong Bank?`)) return;
         stopAllAudio();
-        state.specialView = state.specialView === 'wrong' ? null : 'wrong';
+        store.wrongIds = [];
+        saveStore();
+        state.specialView = null;
+        updateWrongBadges();
         syncUnitTabUI();
         renderCurrent(true);
       });
@@ -2115,33 +1816,7 @@
       autoSecSelectEl.addEventListener('change', (e) => syncAutoSecValue(e.target.value));
       paperAutoSecSelectEl.addEventListener('change', (e) => syncAutoSecValue(e.target.value));
 
-      document.getElementById('prevBtn').addEventListener('click', () => {
-        if (!state.items.length) return;
-        stopAllAudio();
-        state.idx = (state.idx - 1 + state.items.length) % state.items.length;
-        renderCurrent(false);
-      });
-      document.getElementById('nextBtn').addEventListener('click', () => {
-        if (!state.items.length) return;
-        stopAllAudio();
-        state.idx = (state.idx + 1) % state.items.length;
-        renderCurrent(false);
-      });
-      document.getElementById('checkBtn').addEventListener('click', () => checkAnswer(false));
-      document.getElementById('revealBtn').addEventListener('click', () => checkAnswer(true));
-
       // ===== Paper Dictation & Self-Check Event Listeners =====
-      document.getElementById('practiceModeSwitch').addEventListener('click', (e) => {
-        const btn = e.target.closest('.mode-switch-btn');
-        if (!btn) return;
-        const nextStyle = btn.dataset.style;
-        if (nextStyle === state.practiceStyle) return;
-        stopAllAudio();
-        state.practiceStyle = nextStyle;
-        state.paperPhase = 'dictating';
-        renderCurrent(false);
-      });
-
       document.getElementById('paperReadBtn').addEventListener('click', readCurrent);
       document.getElementById('paperPauseBtn').addEventListener('click', togglePauseAudio);
       document.getElementById('paperStopBtn').addEventListener('click', stopAllAudio);
@@ -2164,6 +1839,15 @@
         state.paperPhase = 'review';
         state.reviewWrongIdx = new Set();
         state.reviewSubmitted = false;
+        renderPaperStage();
+      });
+
+      document.getElementById('triggerBookPhotoBtn').addEventListener('click', openBookPhotoPicker);
+      document.getElementById('addMorePaperPhotoBtn').addEventListener('click', openBookPhotoPicker);
+
+      document.getElementById('backFromGateToPaperBtn').addEventListener('click', () => {
+        stopAllAudio();
+        state.paperPhase = 'dictating';
         renderPaperStage();
       });
 
@@ -2200,6 +1884,7 @@
       function restartPaperPractice() {
         stopAllAudio();
         state.paperPhase = 'dictating';
+        state.uploadedPhotos = [];
         state.reviewWrongIdx = new Set();
         state.reviewSubmitted = false;
         renderCurrent(true);
@@ -2212,29 +1897,13 @@
         stopAllAudio();
         state.specialView = 'wrong';
         state.paperPhase = 'dictating';
+        state.uploadedPhotos = [];
         state.reviewWrongIdx = new Set();
         state.reviewSubmitted = false;
         syncUnitTabUI();
         renderCurrent(true);
       });
 
-      document.getElementById('saveCustomBtn').addEventListener('click', () => {
-        store.customRaw = document.getElementById('customTextarea').value;
-        saveStore();
-        updateCategoryCounts();
-        if (state.specialView === 'custom') renderCurrent(true);
-        alert('Saved!');
-      });
-
-      document.getElementById('clearCustomBtn').addEventListener('click', () => {
-        store.customRaw = '';
-        document.getElementById('customTextarea').value = '';
-        saveStore();
-        updateCategoryCounts();
-        if (state.specialView === 'custom') renderCurrent(true);
-      });
-
-      document.getElementById('customTextarea').value = store.customRaw;
       syncUnitTabUI();
       updateWrongBadges();
       renderCurrent(true);

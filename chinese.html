@@ -7,26 +7,26 @@
   <title>小五中文平板練習本（五上第 2 冊・我愛學語文版）</title>
   <style>
     :root {
-      --bg-page: #F7F2E8;
-      --bg-card: #FFFDF9;
-      --bg-soft: #EFE7D7;
+      --bg-page: #F6F1E6;
+      --bg-card: #FFFDF8;
+      --bg-soft: #EFE8D8;
       --primary: #2B8A84;
       --primary-dark: #1F6B66;
       --primary-light: #E2F2F0;
       --secondary: #2B6770;
       --secondary-light: #E4F1F3;
-      --accent: #C77D2B;
-      --accent-light: #FDF2E2;
-      --text-main: #2A2623;
-      --text-muted: #655D56;
-      --border: #DFD5C3;
-      --success: #257A4B;
-      --success-bg: #E6F6EC;
-      --error: #C53030;
-      --error-bg: #FDECEC;
-      --warn: #B26A0E;
-      --warn-bg: #FFF5E1;
-      --shadow: 0 6px 20px rgba(58, 38, 28, 0.08);
+      --accent: #E08E45;
+      --accent-light: #FDF1E3;
+      --text-main: #2A3535;
+      --text-muted: #5F6F6E;
+      --border: #DDD4C3;
+      --success: #2E8B57;
+      --success-bg: #E7F6EC;
+      --error: #C84B4B;
+      --error-bg: #FCECEB;
+      --warn: #B87314;
+      --warn-bg: #FFF5E0;
+      --shadow: 0 6px 20px rgba(42, 53, 53, 0.08);
       --radius: 20px;
     }
 
@@ -1985,7 +1985,7 @@
       <div class="card">
         <div class="section-title" style="justify-content: space-between;">
           <span>📊 學習進度總覽</span>
-          <button class="btn btn-danger-soft" id="clearRecordsBtn">清除紀錄</button>
+          <button class="btn btn-danger-soft" id="clearRecordsBtn">重置統計</button>
         </div>
         <div class="stats-grid">
           <div class="stat-box">
@@ -5027,8 +5027,8 @@
     };
 
     document.getElementById('clearRecordsBtn').onclick = () => {
-      if (confirm('確定要清除所有學習統計與錯題紀錄嗎？')) {
-        stats = { totalQ: 0, correctQ: 0, sessions: 0, wrongIds: [], conqueredCount: 0 };
+      if (confirm('確定要重置答題統計（作答題數與正確率）嗎？\n（錯題紀錄將保留，必須重新答對才會自動消除。）')) {
+        stats = { totalQ: 0, correctQ: 0, sessions: 0, wrongIds: stats.wrongIds || [], conqueredCount: 0 };
         saveStats(stats);
         renderDashboard();
       }
