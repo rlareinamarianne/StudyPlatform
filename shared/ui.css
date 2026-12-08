@@ -1,0 +1,416 @@
+/* Study Platform Shared Theme & UI Layer — Sage Green / Botanical Eye-Care */
+:root {
+  --bg-page: #EFF3EE;
+  --bg-card: #F8FAF7;
+  --bg-soft: #E3EAE2;
+  --bg-subtle: #EDF2EC;
+  --primary: #5D7E6A;
+  --primary-dark: #496655;
+  --primary-light: #E2ECE5;
+  --secondary: #4E7268;
+  --secondary-light: #E2ECE9;
+  --accent: #B4785C;
+  --accent-dark: #9A5F47;
+  --accent-light: #F3E5DC;
+  --exam: #52738A;
+  --exam-dark: #3D596D;
+  --exam-light: #E6EEF3;
+  --text-main: #2F3A33;
+  --text-muted: #627067;
+  --border: #D2DDD0;
+  --success: #456F52;
+  --success-bg: #DFECE2;
+  --error: #A6564F;
+  --error-bg: #F3E5E3;
+  --warn: #8B6A37;
+  --warn-bg: #F2ECE0;
+  --shadow: 0 4px 16px rgba(47, 58, 51, 0.06);
+  --radius: 20px;
+}
+
+.sp-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(38, 49, 41, 0.46);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 9990;
+}
+
+.sp-backdrop.sp-open {
+  display: flex;
+}
+
+.sp-dialog {
+  background: var(--bg-card);
+  color: var(--text-main);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 14px 38px rgba(38, 49, 41, 0.16);
+  width: min(500px, 100%);
+  max-height: 88dvh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+}
+
+.sp-dialog.sp-dialog-wide {
+  width: min(760px, 100%);
+}
+
+.sp-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 20px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.sp-dialog-title {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 900;
+  color: var(--primary-dark);
+}
+
+.sp-dialog-close {
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-muted);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 900;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sp-dialog-close:hover {
+  border-color: var(--primary);
+  color: var(--primary-dark);
+}
+
+.sp-dialog-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--text-main);
+}
+
+.sp-dialog-detail {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--bg-page);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 0.88rem;
+  color: #49574E;
+}
+
+.sp-dialog-foot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  background: var(--bg-subtle);
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.sp-btn {
+  border: 1.5px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  border-radius: 12px;
+  padding: 10px 18px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  cursor: pointer;
+  min-height: 44px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.1s ease;
+}
+
+.sp-btn:active {
+  transform: scale(0.98);
+}
+
+.sp-btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #F8FAF7;
+}
+
+.sp-btn-primary:hover {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+}
+
+.sp-btn-danger {
+  background: var(--error);
+  border-color: var(--error);
+  color: #F8FAF7;
+}
+
+.sp-btn-danger:hover {
+  background: #8E4640;
+  border-color: #8E4640;
+}
+
+/* Unified Reference Tabs inside sp-dialog */
+.sp-ref-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 20px 0;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.sp-ref-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.sp-ref-tab {
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 10px 14px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sp-ref-tab.sp-active {
+  color: var(--primary-dark);
+  border-bottom-color: var(--primary);
+}
+
+/* Toast notification */
+.sp-toast-wrap {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  width: min(92vw, 460px);
+}
+
+.sp-toast {
+  background: #334038;
+  color: #F8FAF7;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(38, 49, 41, 0.18);
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sp-toast.sp-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.sp-toast.sp-tone-success {
+  background: var(--success);
+}
+
+.sp-toast.sp-tone-warn {
+  background: #9A5F47;
+}
+
+.sp-toast.sp-tone-error {
+  background: var(--error);
+}
+
+/* Mastery progress pills */
+.sp-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  vertical-align: middle;
+}
+
+.sp-streak-progress {
+  background: #F3E5DC;
+  color: #9A5F47;
+  border: 1px solid #DFC4B5;
+}
+
+.sp-streak-conquered {
+  background: #DFECE2;
+  color: #456F52;
+  border: 1px solid #BED4C3;
+}
+
+.sp-streak-wrong {
+  background: #F3E5DC;
+  color: #9A5F47;
+  border: 1px solid #DFC4B5;
+}
+
+/* Data Load Error Fallback Card */
+.sp-load-error-overlay {
+  max-width: 680px;
+  margin: 40px auto;
+  padding: 24px;
+  background: var(--bg-card);
+  border: 1.5px solid #D8B5B1;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  color: var(--text-main);
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+}
+
+.sp-load-error-overlay h2 {
+  margin: 0 0 10px;
+  color: var(--error);
+  font-size: 1.25rem;
+}
+
+.sp-load-error-overlay ul {
+  margin: 10px 0 16px;
+  padding-left: 20px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.sp-load-error-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Formula & Reference Cards inside sp-ref-modal */
+.sp-formula-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.sp-formula-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 15px;
+}
+
+.sp-formula-card h4 {
+  margin: 0 0 6px;
+  color: var(--primary-dark);
+  font-size: 0.96rem;
+}
+
+.sp-formula-card p, .sp-formula-card li {
+  margin: 4px 0;
+  font-size: 0.88rem;
+  color: #3C4940;
+}
+
+.sp-formula-card ul {
+  margin: 4px 0 0;
+  padding-left: 18px;
+}
+
+.sp-ref-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.sp-ref-table th, .sp-ref-table td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+
+.sp-ref-table th {
+  background: var(--bg-soft);
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.sp-ref-table tr:nth-child(even) td {
+  background: var(--bg-subtle);
+}
+
+/* Scope switcher & photo delete badge */
+.sp-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.sp-scope-select {
+  border: 1.5px solid var(--primary);
+  background: var(--bg-card);
+  color: var(--primary-dark);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.sp-photo-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.sp-photo-del {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid var(--bg-card);
+  background: var(--error);
+  color: #F8FAF7;
+  font-size: 0.75rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+}
