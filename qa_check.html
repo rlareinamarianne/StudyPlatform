@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>StudyPlatform 題庫自動驗收工具 (QA Check)</title>
+  <link rel="stylesheet" href="shared/ui.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 20px 16px 40px;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .head {
+      background: linear-gradient(135deg, #5D7E6A 0%, #73937F 100%);
+      color: #F8FAF7;
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .head h1 { margin: 0; font-size: 1.45rem; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .subj-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--bg-soft);
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 900;
+    }
+    .badge-pass { background: var(--success-bg); color: var(--success); }
+    .badge-fail { background: var(--error-bg); color: var(--error); }
+    .metrics { font-size: 0.88rem; color: var(--text-muted); font-weight: 700; margin-bottom: 8px; }
+    .err-list { margin: 0; padding-left: 20px; color: var(--error); font-size: 0.86rem; line-height: 1.55; }
+    .ok-msg { color: var(--success); font-weight: 800; font-size: 0.9rem; }
+    @media (max-width: 640px) {
+      body { padding: 12px 10px 32px; }
+      .head { padding: 16px; }
+      .head h1 { font-size: 1.2rem; }
+      .subj-row { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <h1>🧪 StudyPlatform 題庫自動驗收工具 (QA Check)</h1>
+        <div style="font-size:0.88rem;opacity:0.92;margin-top:4px;">掃描 6 科靜態題庫欄位完整性，並對所有動態模板與數學出題器執行 50 次壓力抽樣</div>
+      </div>
+      <div class="actions">
+        <button type="button" class="sp-btn" id="rerunBtn">🔄 重新執行驗收</button>
+        <a class="sp-btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center;">🏠 返回主頁</a>
+      </div>
+    </header>
+
+    <div class="card" id="summaryCard">正在載入並驗收全站題庫…</div>
+    <div id="resultsWrap" style="display:flex;flex-direction:column;gap:12px;"></div>
+  </div>
+
+  <script src="shared/registry.js"></script>
+  <script src="data/registry.js"></script>
+  <script src="shared/loader.js"></script>
+  <script src="shared/storage.js"></script>
+  <script src="shared/ui.js"></script>
+  <script>
+    (async function () {
+      'use strict';
+
+      const BAD_STR_RE = /\b(undefined|NaN)\b|\[object Object\]/;
+      const REQUIRED_FIELDS = ['id', 'grade', 'term', 'stage', 'bookLabel', 'subject', 'unit', 'type', 'diff'];
+
+      function inspectText(val, label, errs) {
+        if (val == null) return;
+        const s = typeof val === 'string' ? val : JSON.stringify(val);
+        if (BAD_STR_RE.test(s)) {
+          errs.push(`${label} 含有異常字串 (${s.match(BAD_STR_RE)[0]})`);
+        }
+      }
+
+      function validateQuestionInstance(q, subject, data, errs, ctx) {
+        if (!q || typeof q !== 'object') {
+          errs.push(`${ctx}: 題目為空或非物件`);
+          return;
+        }
+        const id = q.id || q.key || '(no-id)';
+        const tag = `${ctx} [${id}]`;
+
+        inspectText(q.prompt, `${tag} prompt`, errs);
+        inspectText(q.stem, `${tag} stem`, errs);
+        inspectText(q.qText, `${tag} qText`, errs);
+        inspectText(q.qHTML, `${tag} qHTML`, errs);
+        inspectText(q.explain, `${tag} explain`, errs);
+        inspectText(q.steps, `${tag} steps`, errs);
+        inspectText(q.displayAnswer, `${tag} displayAnswer`, errs);
+
+        // MCQ checks
+        if (q.type === 'mcq' || q.type === 'mc') {
+          const opts = q.choices || q.options || [];
+          const ansIdx = q.type === 'mc' ? q.ansIdx : q.answer;
+          if (!Array.isArray(opts) || opts.length < 2) {
+            errs.push(`${tag}: 選擇題選項不足`);
+          } else {
+            if (typeof ansIdx !== 'number' || ansIdx < 0 || ansIdx >= opts.length) {
+              errs.push(`${tag}: 答案索引越界 (${ansIdx})`);
+            }
+            const uniq = new Set(opts.map((o) => String(o).trim().toLowerCase()));
+            if (uniq.size !== opts.length) {
+              errs.push(`${tag}: 出現重複選項 (${opts.join(' / ')})`);
+            }
+          }
+        }
+
+        // Wordbank checks
+        if (q.type === 'wordbank') {
+          const ph = (String(q.sentence || '').match(/\[\d+\]/g) || []).length;
+          if (!Array.isArray(q.answers) || ph !== q.answers.length) {
+            errs.push(`${tag}: wordbank 空格數(${ph}) 與 answers(${(q.answers || []).length}) 不符`);
+          }
+          if (Array.isArray(q.pool) && Array.isArray(q.answers)) {
+            q.answers.forEach((a) => {
+              if (!q.pool.includes(a)) errs.push(`${tag}: wordbank 正解「${a}」不在 pool 中`);
+            });
+          }
+        }
+
+        // Typo checks
+        if (q.type === 'typo') {
+          const count = String(q.sentence || '').split(q.wrongChar).length - 1;
+          if (count !== 1) errs.push(`${tag}: wrongChar「${q.wrongChar}」在句中出現 ${count} 次（應為 1 次）`);
+          if (q.wrongChar === q.correctChar) errs.push(`${tag}: wrongChar 與 correctChar 相同`);
+        }
+
+        // Proofread checks (English)
+        if (q.type === 'proofread') {
+          const idxs = Array.isArray(q.wrongIdxs) ? q.wrongIdxs : [q.wrongIdx];
+          idxs.forEach((idx) => {
+            if (!Array.isArray(q.tokens) || idx < 0 || idx >= q.tokens.length) {
+              errs.push(`${tag}: proofread wrongIdx(${idx}) 超出 tokens 範圍`);
+            }
+          });
+          if (q.answers && q.answers[0] && q.wrongWord === q.answers[0]) {
+            errs.push(`${tag}: proofread wrongWord 與正解相同`);
+          }
+        }
+
+        // TF-correct checks (GS)
+        if (q.type === 'tf_correct' && q.isTrue === false) {
+          if (!Array.isArray(q.corrections) || !q.corrections.length) {
+            errs.push(`${tag}: tf_correct 錯題缺少 corrections 陣列`);
+          } else if (!q.corrections.includes(q.correctFix)) {
+            errs.push(`${tag}: tf_correct correctFix「${q.correctFix}」不在 corrections 中`);
+          }
+          if (q.wrongWord && !String(q.statement || '').includes(q.wrongWord)) {
+            errs.push(`${tag}: tf_correct wrongWord「${q.wrongWord}」未出現在 statement 中`);
+          }
+        }
+
+        // Classify checks
+        if (q.type === 'classify') {
+          const bLen = Array.isArray(q.buckets) ? q.buckets.length : 0;
+          (q.items || []).forEach((it) => {
+            if (it.bucket < 0 || it.bucket >= bLen) errs.push(`${tag}: classify bucket(${it.bucket}) 越界`);
+          });
+        }
+
+        // Reference key checks
+        if (q.svgKey && data.svgs && !data.svgs[q.svgKey]) {
+          errs.push(`${tag}: 找不到 svgKey「${q.svgKey}」`);
+        }
+        if (q.passageKey && data.passages && !data.passages[q.passageKey]) {
+          errs.push(`${tag}: 找不到 passageKey「${q.passageKey}」`);
+        }
+        if (q.audioKey && data.audioScripts && !data.audioScripts[q.audioKey]) {
+          errs.push(`${tag}: 找不到 audioKey「${q.audioKey}」`);
+        }
+
+        // Math-specific numeric sanity
+        if (subject === 'math') {
+          if (q.type === 'fraction' && q.answer) {
+            if (!q.answer.den || q.answer.den <= 0 || Number.isNaN(q.answer.num)) {
+              errs.push(`${tag}: 分數答案分母異常 (${JSON.stringify(q.answer)})`);
+            }
+          }
+          if (q.type === 'decimal' && (typeof q.answerInt !== 'number' || Number.isNaN(q.answerInt))) {
+            errs.push(`${tag}: 小數/整數答案為 NaN`);
+          }
+          if (q.templateId === 'p5:sem1:math:tpl:avg_target_reverse' && q.answerInt > 100) {
+            errs.push(`${tag}: 目標分反推超過 100 分 (${q.answerInt})`);
+          }
+        }
+      }
+
+      async function runAllChecks() {
+        const summaryCard = document.getElementById('summaryCard');
+        const resultsWrap = document.getElementById('resultsWrap');
+        resultsWrap.innerHTML = '';
+        summaryCard.textContent = '正在執行 6 科靜態題庫掃描與動態模板 50 次壓力抽樣…';
+
+        const subjects = ['chinese', 'chi_dictation', 'english', 'eng_dictation', 'math', 'gs'];
+        let totalStatic = 0;
+        let totalFuzzed = 0;
+        let totalErrors = 0;
+
+        for (const subj of subjects) {
+          const errs = [];
+          const regEntry = window.STUDY_REGISTRY && window.STUDY_REGISTRY.subjects && window.STUDY_REGISTRY.subjects[subj];
+          const enabledPacks = (regEntry && Array.isArray(regEntry.packs))
+            ? regEntry.packs.filter((p) => p && p.enabled !== false)
+            : [];
+          const scopeLabels = enabledPacks.map((p) => `${p.grade}/${p.term}`).filter((v, i, a) => a.indexOf(v) === i);
+
+          const loaded = await StudyLoader.loadSubject(subj, { renderError: false });
+          if (!loaded.ok) {
+            errs.push('載入失敗：' + (loaded.missingFiles || []).join(', '));
+          } else {
+            const data = loaded.data;
+            const allQ = data.questions || [];
+            const statics = allQ.filter((q) => q.type !== 'template' && q.type !== 'generator');
+            const templates = allQ.filter((q) => q.type === 'template' && typeof q.generate === 'function');
+            const seenIds = new Map();
+
+            // Dictation-specific decks / lessons integrity checks
+            if (subj === 'chi_dictation') {
+              const decks = data.decks || [];
+              if (!decks.length) errs.push('chi_dictation 缺少 decks 陣列');
+              const deckIds = new Set();
+              decks.forEach((d, idx) => {
+                if (!d.id || !d.title) errs.push(`deck[${idx}] 缺少 id 或 title`);
+                else if (deckIds.has(d.id)) errs.push(`重複 deck id: ${d.id}`);
+                else deckIds.add(d.id);
+                if (!Array.isArray(d.vocabItems) || !d.vocabItems.length) {
+                  errs.push(`deck [${d.id || idx}] 缺少 vocabItems`);
+                }
+              });
+            }
+            if (subj === 'eng_dictation') {
+              const lessons = data.lessons || {};
+              const keys = Object.keys(lessons);
+              if (!keys.length) errs.push('eng_dictation 缺少 lessons 物件');
+              keys.forEach((uKey) => {
+                const l = lessons[uKey];
+                if (!l || !l.label || !l.title) errs.push(`lesson [${uKey}] 缺少 label 或 title`);
+                const totalItems = (l.vocab || []).length + (l.sentences || []).length + (l.verbs || []).length + (l.pronouns || []).length + (l.bonus || []).length;
+                if (totalItems === 0) errs.push(`lesson [${uKey}] 沒有任何默書項目`);
+              });
+            }
+
+            statics.forEach((q) => {
+              totalStatic++;
+              const id = q.id || q.key;
+              const curScope = `${q.grade || '?'}/${q.term || '?'}`;
+              if (!id) errs.push('靜態題缺少 id');
+              else if (seenIds.has(id)) {
+                const prevScope = seenIds.get(id);
+                if (prevScope !== curScope) {
+                  errs.push(`同科跨冊次重複 id: ${id} (${prevScope} 與 ${curScope} 衝突)`);
+                } else {
+                  errs.push(`靜態題重複 id: ${id}`);
+                }
+              } else {
+                seenIds.set(id, curScope);
+              }
+
+              REQUIRED_FIELDS.forEach((f) => {
+                if (q[f] == null || q[f] === '') errs.push(`靜態題 [${id}] 缺少標準欄位 ${f}`);
+              });
+              validateQuestionInstance(q, subj, data, errs, '靜態題');
+            });
+
+            // 50x fuzz test per dynamic template
+            templates.forEach((tpl) => {
+              const ansDist = {};
+              for (let i = 0; i < 50; i++) {
+                totalFuzzed++;
+                try {
+                  const diff = ['basic', 'standard', 'advanced'][i % 3];
+                  const targetType = Array.isArray(tpl.questionTypes) && tpl.questionTypes.length
+                    ? tpl.questionTypes[i % tpl.questionTypes.length]
+                    : undefined;
+                  const raw = tpl.generate(diff, targetType);
+                  const inst = StudyData.normalizeItem(raw, {
+                    subject: subj, grade: tpl.grade, term: tpl.term, stage: tpl.stage,
+                    book: tpl.book, bookLabel: tpl.bookLabel, unit: tpl.unit
+                  });
+                  validateQuestionInstance(inst, subj, data, errs, `動態模板 ${tpl.id}`);
+                  if (inst.type === 'mcq') {
+                    ansDist[inst.answer] = (ansDist[inst.answer] || 0) + 1;
+                  }
+                } catch (e) {
+                  errs.push(`動態模板 ${tpl.id} 執行拋錯：${e && e.message ? e.message : String(e)}`);
+                  break;
+                }
+              }
+              const mcqTotal = Object.values(ansDist).reduce((a, b) => a + b, 0);
+              if (mcqTotal >= 15 && Object.keys(ansDist).length === 1) {
+                errs.push(`動態模板 ${tpl.id}: MCQ 正解索引永遠固定為 ${Object.keys(ansDist)[0]}（未洗牌）`);
+              }
+            });
+
+            // 20x fuzz test per math unit generator
+            if (subj === 'math' && data.generators) {
+              Object.keys(data.generators).forEach((uKey) => {
+                const fn = data.generators[uKey];
+                for (let i = 0; i < 20; i++) {
+                  totalFuzzed++;
+                  try {
+                    const inst = fn(['basic', 'standard', 'advanced'][i % 3]);
+                    validateQuestionInstance(inst, 'math', data, errs, `數學生成器 ${uKey}`);
+                  } catch (e) {
+                    errs.push(`數學生成器 ${uKey} 執行拋錯：${e && e.message ? e.message : String(e)}`);
+                    break;
+                  }
+                }
+              });
+            }
+
+            const card = document.createElement('div');
+            card.className = 'card';
+            const pass = errs.length === 0;
+            totalErrors += errs.length;
+            card.innerHTML = `
+              <div class="subj-row">
+                <strong>${subj.toUpperCase()}</strong>
+                <span class="badge ${pass ? 'badge-pass' : 'badge-fail'}">${pass ? '✅ 全部通過' : `❌ 發現 ${errs.length} 項異常`}</span>
+              </div>
+              <div class="metrics">冊次：${scopeLabels.join(', ') || '—'} ｜ 靜態項目：${statics.length} ｜ 動態模板：${templates.length}（每模板抽測 50 次）</div>
+              ${pass
+                ? '<div class="ok-msg">所有欄位完整性、選項去重與邊界抽樣檢查皆通過。</div>'
+                : `<ul class="err-list">${errs.slice(0, 20).map((m) => `<li>${StudyUI.escapeHtml(m)}</li>`).join('')}</ul>`}
+            `;
+            resultsWrap.appendChild(card);
+          }
+        }
+
+        summaryCard.innerHTML = totalErrors === 0
+          ? `<strong style="color:#237A4B;font-size:1.05rem;">🎉 全站驗收通過！</strong> 共掃描 <strong>${totalStatic}</strong> 筆靜態項目、執行 <strong>${totalFuzzed}</strong> 次動態抽樣測試，<strong>0 項錯誤</strong>。`
+          : `<strong style="color:#B83A2A;font-size:1.05rem;">⚠️ 驗收發現 ${totalErrors} 項問題</strong>（共掃描 ${totalStatic} 筆靜態項目、${totalFuzzed} 次動態抽樣），請查看下方明細。`;
+      }
+
+      document.getElementById('rerunBtn').addEventListener('click', runAllChecks);
+      runAllChecks();
+    })();
+  </script>
+</body>
+</html>

@@ -4,25 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow">
-  <title>學習平台—五年級</title>
+  <title>學習平台</title>
+  <link rel="stylesheet" href="shared/ui.css" />
   <style>
-    :root {
-      --bg-page: #F6F1E6;
-      --bg-card: #FFFDF8;
-      --bg-soft: #EFE8D8;
-      --primary: #2B8A84;
-      --primary-dark: #1F6B66;
-      --primary-light: #E2F2F0;
-      --accent: #E08E45;
-      --accent-light: #FDF1E3;
-      --text-main: #2A3535;
-      --text-muted: #5F6F6E;
-      --border: #DDD4C3;
-      --success: #2E8B57;
-      --success-bg: #E7F6EC;
-      --shadow: 0 6px 20px rgba(42, 53, 53, 0.08);
-      --radius: 20px;
-    }
+    /* Theme tokens inherited from shared/ui.css */
 
     * {
       box-sizing: border-box;
@@ -49,8 +34,8 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, #2B8A84 0%, #3EA39C 100%);
-      color: #FFFDF8;
+      background: linear-gradient(135deg, #5D7E6A 0%, #73937F 100%);
+      color: #F8FAF7;
       border-radius: var(--radius);
       padding: 22px 24px;
       box-shadow: var(--shadow);
@@ -71,8 +56,8 @@
     .hero-summary {
       font-size: 0.92rem;
       font-weight: 800;
-      background: rgba(255, 253, 248, 0.18);
-      border: 1px solid rgba(255, 253, 248, 0.35);
+      background: rgba(248, 250, 247, 0.18);
+      border: 1px solid rgba(248, 250, 247, 0.35);
       padding: 6px 14px;
       border-radius: 999px;
       white-space: nowrap;
@@ -86,7 +71,7 @@
 
     .subject-card {
       background: var(--bg-card);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
       box-shadow: var(--shadow);
@@ -131,13 +116,13 @@
       font-weight: 800;
       padding: 3px 10px;
       border-radius: 999px;
-      background: var(--accent-light);
-      color: #9A5513;
+      background: #F3E5DC;
+      color: #9A5F47;
     }
 
     .subj-wrong.clean {
-      background: var(--success-bg);
-      color: var(--success);
+      background: #DFECE2;
+      color: #456F52;
     }
 
     .subj-name {
@@ -163,7 +148,7 @@
       justify-content: center;
       text-decoration: none;
       background: var(--primary);
-      color: #FFFDF8;
+      color: #F8FAF7;
       font-size: 1.02rem;
       font-weight: 900;
       padding: 12px 16px;
@@ -184,7 +169,7 @@
     }
 
     .foot-btn {
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--bg-card);
       color: var(--text-muted);
       border-radius: 12px;
@@ -208,13 +193,36 @@
         align-items: flex-start;
       }
     }
+
+    .subj-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .subj-scope-pill {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <header class="hero">
-      <h1>學習平台—五年級</h1>
-      <div class="hero-summary" id="overallSummary">累計 0 題 · 正確率 — · 錯題 0</div>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <h1 id="hubHeroTitle">學習平台</h1>
+        <span id="hubScopeMount"></span>
+      </div>
+      <div class="hero-summary" id="overallSummary">累計 0 題 · 正確率 — · 待攻克 0 · 已攻克 0</div>
     </header>
 
     <main class="subject-grid">
@@ -223,10 +231,11 @@
         <div>
           <div class="subj-top">
             <span class="subj-badge">📖 中文</span>
-            <span class="subj-wrong clean" id="wrong-chinese">錯題 0</span>
+            <span class="subj-wrong clean" id="wrong-chinese">錯題本 0</span>
           </div>
-          <h2 class="subj-name">小五中文練習本</h2>
+          <h2 class="subj-name">中文練習本</h2>
           <div class="subj-stat" id="stat-chinese">已作答 <strong>0</strong> 題 · 正確率 <strong>—</strong></div>
+          <div class="subj-meta"><span class="subj-scope-pill" id="scope-chinese">載入範圍…</span><span id="time-chinese">尚未練習</span></div>
         </div>
         <a class="enter-link" href="chinese.html">開始練習 →</a>
       </article>
@@ -235,10 +244,11 @@
         <div>
           <div class="subj-top">
             <span class="subj-badge">✍️ 中文默書</span>
-            <span class="subj-wrong clean" id="wrong-chi_dictation">錯詞 0</span>
+            <span class="subj-wrong clean" id="wrong-chi_dictation">錯詞本 0</span>
           </div>
-          <h2 class="subj-name">小五中文默書助手</h2>
-          <div class="subj-stat" id="stat-chi_dictation">五上第二段 · 背默課文與讀默生字</div>
+          <h2 class="subj-name">中文默書助手</h2>
+          <div class="subj-stat" id="stat-chi_dictation">已默寫 <strong>0</strong> 詞 · 正確率 <strong>—</strong></div>
+          <div class="subj-meta"><span class="subj-scope-pill" id="scope-chi_dictation">載入範圍…</span><span id="time-chi_dictation">尚未練習</span></div>
         </div>
         <a class="enter-link" href="chi_dictation.html">開始默書 →</a>
       </article>
@@ -248,10 +258,11 @@
         <div>
           <div class="subj-top">
             <span class="subj-badge">🔤 English</span>
-            <span class="subj-wrong clean" id="wrong-english">Wrong 0</span>
+            <span class="subj-wrong clean" id="wrong-english">Wrong Bank 0</span>
           </div>
-          <h2 class="subj-name">P5 English Workbook</h2>
+          <h2 class="subj-name">English Workbook</h2>
           <div class="subj-stat" id="stat-english">Answered <strong>0</strong> · Accuracy <strong>—</strong></div>
+          <div class="subj-meta"><span class="subj-scope-pill" id="scope-english">Loading…</span><span id="time-english">Not practiced yet</span></div>
         </div>
         <a class="enter-link" href="english.html">Start Practice →</a>
       </article>
@@ -260,10 +271,11 @@
         <div>
           <div class="subj-top">
             <span class="subj-badge">🎧 English Dictation</span>
-            <span class="subj-wrong clean" id="wrong-eng_dictation">Wrong 0</span>
+            <span class="subj-wrong clean" id="wrong-eng_dictation">Wrong Bank 0</span>
           </div>
-          <h2 class="subj-name">P5 English Dictation</h2>
-          <div class="subj-stat" id="stat-eng_dictation">1st Term (Ch 4–6)</div>
+          <h2 class="subj-name">English Dictation</h2>
+          <div class="subj-stat" id="stat-eng_dictation">Dictated <strong>0</strong> · Accuracy <strong>—</strong></div>
+          <div class="subj-meta"><span class="subj-scope-pill" id="scope-eng_dictation">Loading…</span><span id="time-eng_dictation">Not practiced yet</span></div>
         </div>
         <a class="enter-link" href="eng_dictation.html">Start Dictation →</a>
       </article>
@@ -273,10 +285,11 @@
         <div>
           <div class="subj-top">
             <span class="subj-badge">🧮 數學</span>
-            <span class="subj-wrong clean" id="wrong-math">錯題 0</span>
+            <span class="subj-wrong clean" id="wrong-math">錯題本 0</span>
           </div>
-          <h2 class="subj-name">小五數學練習本</h2>
+          <h2 class="subj-name">數學練習本</h2>
           <div class="subj-stat" id="stat-math">已作答 <strong>0</strong> 題 · 正確率 <strong>—</strong></div>
+          <div class="subj-meta"><span class="subj-scope-pill" id="scope-math">載入範圍…</span><span id="time-math">尚未練習</span></div>
         </div>
         <a class="enter-link" href="math.html">開始練習 →</a>
       </article>
@@ -285,155 +298,135 @@
         <div>
           <div class="subj-top">
             <span class="subj-badge">🌍 常識</span>
-            <span class="subj-wrong clean" id="wrong-gs">錯題 0</span>
+            <span class="subj-wrong clean" id="wrong-gs">錯題本 0</span>
           </div>
-          <h2 class="subj-name">小五常識練習本</h2>
+          <h2 class="subj-name">常識練習本</h2>
           <div class="subj-stat" id="stat-gs">已作答 <strong>0</strong> 題 · 正確率 <strong>—</strong></div>
+          <div class="subj-meta"><span class="subj-scope-pill" id="scope-gs">載入範圍…</span><span id="time-gs">尚未練習</span></div>
         </div>
         <a class="enter-link" href="gs.html">開始練習 →</a>
       </article>
     </main>
 
     <footer class="hub-footer">
-      <button type="button" class="foot-btn" id="exportBtn">💾 備份紀錄</button>
-      <button type="button" class="foot-btn" id="importBtn">📥 還原紀錄</button>
+      <button type="button" class="foot-btn" id="exportBtn">💾 匯出備份（v2）</button>
+      <button type="button" class="foot-btn" id="importBtn">📥 匯入還原</button>
       <input type="file" id="importFileInput" accept=".json" style="display:none;" />
     </footer>
   </div>
 
+  <script src="shared/registry.js"></script>
+  <script src="data/registry.js"></script>
+  <script src="shared/loader.js"></script>
+  <script src="shared/scope-switcher.js"></script>
+  <script src="shared/storage.js"></script>
+  <script src="shared/ui.js"></script>
   <script>
     (function () {
       'use strict';
 
-      const SUBJECT_KEYS = {
-        chinese: 'p5_chinese_5b_stats_v1',
-        chi_dictation: 'p5_chi_dictation_t1_p2_clean_v1',
-        english: 'p5_eng_5a_workbook_v1',
-        eng_dictation: 'p5_eng_dictation_t1_ch4_6_v2',
-        math: 'p5_math_5a_workbook_v1',
-        gs: 'p5_gs_5a_workbook_v1'
-      };
+      if (!window.StudyStorage || !window.StudyUI) {
+        return;
+      }
 
-      function readSubjectStats(subj) {
-        try {
-          const raw = localStorage.getItem(SUBJECT_KEYS[subj]);
-          const d = raw ? JSON.parse(raw) : null;
-          if (!d || typeof d !== 'object') return { total: 0, correct: 0, wrong: 0, customCount: 0 };
-          if (subj === 'chi_dictation') {
-            return {
-              total: 0,
-              correct: 0,
-              wrong: Array.isArray(d.wrongVocab) ? d.wrongVocab.length : 0,
-              customCount: 0
-            };
-          }
-          if (subj === 'eng_dictation') {
-            const customLines = typeof d.customRaw === 'string'
-              ? d.customRaw.split(/\r?\n/).map(s => s.trim()).filter(Boolean).length
-              : 0;
-            return {
-              total: 0,
-              correct: 0,
-              wrong: Array.isArray(d.wrongIds) ? d.wrongIds.length : 0,
-              customCount: customLines
-            };
-          }
-          if (subj === 'chinese' || subj === 'gs') {
-            return {
-              total: Number(d.totalQ) || 0,
-              correct: Number(d.correctQ) || 0,
-              wrong: Array.isArray(d.wrongIds) ? d.wrongIds.length : 0,
-              customCount: 0
-            };
-          }
-          return {
-            total: Number(d.totalQuestions) || 0,
-            correct: Number(d.totalCorrect) || 0,
-            wrong: Array.isArray(d.wrongBank) ? d.wrongBank.length : 0,
-            customCount: 0
-          };
-        } catch (e) {
-          return { total: 0, correct: 0, wrong: 0, customCount: 0 };
-        }
+      // Ensure legacy v1 keys are transparently migrated on first hub visit
+      StudyStorage.migrateAllLegacy();
+
+      let activeScope = window.StudyScope
+        ? StudyScope.mount(document.getElementById('hubScopeMount'), {
+            lang: 'zh',
+            onChange: (sc) => {
+              activeScope = sc;
+              renderHub();
+            }
+          })
+        : { grade: 'p5', term: 'sem1' };
+
+      function syncSubjectLinks() {
+        if (!window.StudyScope || !activeScope) return;
+        document.querySelectorAll('a.enter-link').forEach((a) => {
+          a.href = StudyScope.buildLink(a.getAttribute('href'), activeScope);
+        });
       }
 
       function renderHub() {
-        let sumTotal = 0;
-        let sumCorrect = 0;
-        let sumWrong = 0;
+        syncSubjectLinks();
+        if (window.StudyScope && StudyScope.describe) {
+          const meta = StudyScope.describe(activeScope);
+          const dynamicTitle = `學習平台 — ${meta.gradeFullZh}`;
+          document.title = dynamicTitle;
+          const h1El = document.getElementById('hubHeroTitle');
+          if (h1El) h1El.textContent = dynamicTitle;
+        }
+        const { bySubject, overall } = StudyStorage.getAllSummaries();
 
-        ['chinese', 'chi_dictation', 'english', 'eng_dictation', 'math', 'gs'].forEach((subj) => {
-          const st = readSubjectStats(subj);
-          sumTotal += st.total;
-          sumCorrect += st.correct;
-          sumWrong += st.wrong;
-
+        StudyStorage.SUBJECT_IDS.forEach((subj) => {
+          const st = bySubject[subj];
           const statEl = document.getElementById(`stat-${subj}`);
           const wrongEl = document.getElementById(`wrong-${subj}`);
+          const timeEl = document.getElementById(`time-${subj}`);
+          const acc = st.accuracy !== null ? `${st.accuracy}%` : '—';
+          const isEn = subj === 'english' || subj === 'eng_dictation';
 
-          if (subj === 'chi_dictation') {
-            if (wrongEl) {
-              wrongEl.textContent = `錯詞 ${st.wrong}`;
-              wrongEl.classList.toggle('clean', st.wrong === 0);
-            }
-            return;
-          }
-
-          if (subj === 'eng_dictation') {
-            if (statEl) {
-              statEl.innerHTML = st.customCount > 0
-                ? `1st Term (Ch 4–6) · Custom <strong>${st.customCount}</strong>`
-                : '1st Term (Ch 4–6)';
-            }
-            if (wrongEl) {
-              wrongEl.textContent = `Wrong ${st.wrong}`;
-              wrongEl.classList.toggle('clean', st.wrong === 0);
-            }
-            return;
-          }
-
-          const acc = st.total > 0 ? `${Math.round((st.correct / st.total) * 100)}%` : '—';
           if (statEl) {
-            statEl.innerHTML = subj === 'english'
-              ? `Answered <strong>${st.total}</strong> · Accuracy <strong>${acc}</strong>`
-              : `已作答 <strong>${st.total}</strong> 題 · 正確率 <strong>${acc}</strong>`;
+            if (subj === 'chi_dictation') {
+              statEl.innerHTML = `已默寫 <strong>${st.totalAnswered}</strong> 詞 · 正確率 <strong>${acc}</strong>` +
+                (st.conqueredCount > 0 ? ` · 已攻克 <strong>${st.conqueredCount}</strong>` : '');
+            } else if (subj === 'eng_dictation') {
+              statEl.innerHTML = `Dictated <strong>${st.totalAnswered}</strong> · Accuracy <strong>${acc}</strong>` +
+                (st.conqueredCount > 0 ? ` · Conquered <strong>${st.conqueredCount}</strong>` : '');
+            } else if (subj === 'english') {
+              statEl.innerHTML = `Answered <strong>${st.totalAnswered}</strong> · Accuracy <strong>${acc}</strong>` +
+                (st.conqueredCount > 0 ? ` · Conquered <strong>${st.conqueredCount}</strong>` : '');
+            } else {
+              statEl.innerHTML = `已作答 <strong>${st.totalAnswered}</strong> 題 · 正確率 <strong>${acc}</strong>` +
+                (st.conqueredCount > 0 ? ` · 已攻克 <strong>${st.conqueredCount}</strong>` : '');
+            }
           }
+
           if (wrongEl) {
-            wrongEl.textContent = subj === 'english' ? `Wrong ${st.wrong}` : `錯題 ${st.wrong}`;
-            wrongEl.classList.toggle('clean', st.wrong === 0);
+            if (subj === 'chi_dictation') wrongEl.textContent = `錯詞本 ${st.wrongCount}`;
+            else if (isEn) wrongEl.textContent = `Wrong Bank ${st.wrongCount}`;
+            else wrongEl.textContent = `錯題本 ${st.wrongCount}`;
+            wrongEl.classList.toggle('clean', st.wrongCount === 0);
+          }
+
+          if (timeEl) {
+            if (!st.lastPracticedAt) {
+              timeEl.textContent = isEn ? 'Not practiced yet' : '尚未練習';
+            } else {
+              timeEl.textContent = (isEn ? 'Last: ' : '最近：') + StudyUI.formatRelativeTime(st.lastPracticedAt, isEn ? 'en' : 'zh');
+            }
+          }
+
+          const scopeEl = document.getElementById(`scope-${subj}`);
+          if (scopeEl && window.StudyLoader) {
+            const sc = StudyLoader.getManifestScope(subj, activeScope);
+            const label = isEn ? sc.labelEn : sc.labelZh;
+            if (label) scopeEl.textContent = label;
           }
         });
 
         const overallEl = document.getElementById('overallSummary');
         if (overallEl) {
-          const overallAcc = sumTotal > 0 ? `${Math.round((sumCorrect / sumTotal) * 100)}%` : '—';
-          overallEl.textContent = `累計 ${sumTotal} 題 · 正確率 ${overallAcc} · 錯題 ${sumWrong}`;
+          const overallAcc = overall.accuracy !== null ? `${overall.accuracy}%` : '—';
+          overallEl.textContent = `累計 ${overall.totalAnswered} 題 · 正確率 ${overallAcc} · 待攻克 ${overall.totalWrong} · 已攻克 ${overall.totalConquered}`;
         }
       }
 
       document.getElementById('exportBtn').addEventListener('click', () => {
-        const payload = {
-          exportedAt: new Date().toISOString(),
-          version: 1,
-          data: {}
-        };
-        Object.keys(SUBJECT_KEYS).forEach((subj) => {
-          const key = SUBJECT_KEYS[subj];
-          try {
-            const raw = localStorage.getItem(key);
-            if (raw !== null) payload.data[key] = JSON.parse(raw);
-          } catch (e) {}
-        });
+        const payload = StudyStorage.exportBackup();
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         const dateStr = new Date().toISOString().slice(0, 10);
         a.href = url;
-        a.download = `p5_study_backup_${dateStr}.json`;
+        a.download = `study_platform_backup_${dateStr}.json`;
         document.body.appendChild(a);
         a.click();
         a.remove();
         URL.revokeObjectURL(url);
+        StudyUI.toast('已匯出全站學習紀錄備份（v2）', { tone: 'success' });
       });
 
       const importInput = document.getElementById('importFileInput');
@@ -446,23 +439,39 @@
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
-        reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || '{}'));
-            const dataObj = (parsed && typeof parsed.data === 'object' && parsed.data) ? parsed.data : parsed;
-            const validKeys = new Set(Object.values(SUBJECT_KEYS));
-            let restored = 0;
-            Object.keys(dataObj || {}).forEach((k) => {
-              if (validKeys.has(k) && dataObj[k] && typeof dataObj[k] === 'object') {
-                localStorage.setItem(k, JSON.stringify(dataObj[k]));
-                restored++;
-              }
+        reader.onload = async () => {
+          const parsed = StudyStorage.parseBackup(reader.result);
+          if (!parsed.ok) {
+            await StudyUI.alert({
+              title: '無法匯入備份檔',
+              message: parsed.error
             });
-            renderHub();
-            alert(restored > 0 ? `已成功還原 ${restored} 個科目的學習紀錄！` : '備份檔案中未找到有效的學習紀錄。');
-          } catch (err) {
-            alert('還原失敗：請選擇正確的 JSON 備份檔案。');
+            return;
           }
+
+          const exportedTime = parsed.exportedAt
+            ? new Date(parsed.exportedAt).toLocaleString('zh-Hant')
+            : '未知時間';
+          const listHtml = parsed.details
+            .map((d) => `<li><strong>${StudyUI.escapeHtml(d.name)}</strong>：已作答 ${d.totalAnswered} 題、錯題本／錯詞本 ${d.wrongCount} 筆、已攻克 ${d.conqueredCount} 筆</li>`)
+            .join('');
+
+          const ok = await StudyUI.confirm({
+            title: '確定覆蓋還原學習紀錄？',
+            message: `此備份檔（v${parsed.sourceVersion}，匯出時間：${exportedTime}）包含 ${parsed.subjectCount} 個科目的紀錄，還原後將覆蓋目前裝置上對應科目的統計與錯題本。`,
+            detailHtml: `<ul style="margin:0;padding-left:18px;">${listHtml}</ul>`,
+            confirmText: '確定覆蓋還原',
+            danger: true
+          });
+          if (!ok) return;
+
+          const result = StudyStorage.applyBackup(parsed);
+          renderHub();
+          await StudyUI.alert({
+            title: '✅ 學習紀錄還原完成',
+            message: `已成功還原 ${result.restored} 個科目的統計與錯題本／錯詞本！`,
+            detailHtml: `<ul style="margin:0;padding-left:18px;">${listHtml}</ul>`
+          });
         };
         reader.readAsText(file);
       });

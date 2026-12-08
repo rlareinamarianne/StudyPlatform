@@ -4,27 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>小五中文默書練習助手（五上第二段 · 拍照解鎖對卷版）</title>
+  <title>中文默書助手</title>
+  <link rel="stylesheet" href="shared/ui.css" />
   <style>
-    :root {
-      --bg-page: #F6F1E6;
-      --bg-card: #FFFDF8;
-      --bg-soft: #EFE8D8;
-      --primary: #2B8A84;
-      --primary-dark: #1F6B66;
-      --primary-light: #E2F2F0;
-      --accent: #E08E45;
-      --accent-light: #FDF1E3;
-      --text-main: #2A3535;
-      --text-muted: #5F6F6E;
-      --border: #DDD4C3;
-      --success: #2E8B57;
-      --success-bg: #E7F6EC;
-      --error: #C84B4B;
-      --error-bg: #FCECEB;
-      --shadow: 0 6px 20px rgba(42, 53, 53, 0.08);
-      --radius: 20px;
-    }
+    /* Theme tokens inherited from shared/ui.css */
 
     * {
       box-sizing: border-box;
@@ -52,7 +35,7 @@
 
     .topbar {
       background: var(--bg-card);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 10px 14px;
       display: flex;
@@ -100,8 +83,8 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, #2B8A84 0%, #3EA39C 100%);
-      color: #FFFDF8;
+      background: linear-gradient(135deg, #5D7E6A 0%, #73937F 100%);
+      color: #F8FAF7;
       border-radius: var(--radius);
       padding: 20px 22px;
       box-shadow: var(--shadow);
@@ -126,7 +109,7 @@
 
     .card {
       background: var(--bg-card);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
       box-shadow: var(--shadow);
@@ -172,7 +155,7 @@
 
     .part-panel {
       background: var(--primary-light);
-      border: 2px solid #B7DDD9;
+      border: 1.5px solid #C3D6C9;
       border-radius: 16px;
       padding: 12px 14px;
       margin-bottom: 14px;
@@ -185,8 +168,8 @@
     }
 
     .part-tab {
-      border: 2px solid #9ECDC8;
-      background: #fff;
+      border: 1.5px solid #B2CAB9;
+      background: var(--bg-card);
       color: var(--primary-dark);
       border-radius: 12px;
       padding: 11px 14px;
@@ -251,7 +234,7 @@
       gap: 8px;
       margin-bottom: 14px;
       padding: 10px 12px;
-      background: #FAF6EC;
+      background: #EDF2EC;
       border: 1.5px solid var(--border);
       border-radius: 14px;
       font-size: 0.88rem;
@@ -269,7 +252,7 @@
     }
 
     .dict-stage {
-      background: #FAF6EC;
+      background: #EDF2EC;
       border: 2px solid var(--border);
       border-radius: 16px;
       padding: 20px 18px;
@@ -351,7 +334,7 @@
 
     /* 上傳默書簿照片解鎖區 */
     .upload-gate-card {
-      background: #FAF6EC;
+      background: #EDF2EC;
       border: 2.5px dashed var(--accent);
       border-radius: 16px;
       padding: 20px;
@@ -478,8 +461,8 @@
     }
 
     .vocab-check-item {
-      border: 2px solid #C8DDD9;
-      background: #FFFDF8;
+      border: 2px solid #C5D6CA;
+      background: #F8FAF7;
       border-radius: 12px;
       padding: 10px 12px;
       display: flex;
@@ -545,8 +528,8 @@
   <div class="app">
     <div class="topbar">
       <div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <a class="hub-link" href="index.html">🏠 返回首頁</a>
-        <strong style="color:var(--primary-dark);font-size:0.95rem;">小五中文默書 · 五上第二段</strong>
+        <a class="hub-link" href="index.html">🏠 返回主頁</a>
+        <strong style="color:var(--primary-dark);font-size:0.95rem;" id="topbarScopeLabel">中文默書</strong>
       </div>
       <div class="lang-switch" id="langSwitch">
         <button type="button" class="lang-btn active" data-lang="zh-HK">粵語 (廣東話)</button>
@@ -556,8 +539,8 @@
 
     <header class="hero">
       <div>
-        <h1>五上第二段 · 中文默書助手</h1>
-        <div class="hero-sub">交卷後需上傳默書簿照片，才會解鎖放出標準答案核對</div>
+        <h1 id="heroTitle">中文默書助手</h1>
+        <div class="hero-sub">交卷後需上傳默書簿照片，才會解鎖放出標準答案核對 · 錯詞連續默對 2 次自動攻克移出</div>
       </div>
       <div class="hero-sub" id="wrongBadge">錯詞本：0</div>
     </header>
@@ -566,7 +549,7 @@
       <div class="section-title">
         <span>選擇默書分頁</span>
         <div style="display:inline-flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-soft" id="wrongModeBtn">生字錯詞本重默 (<span id="wrongCntBtn">0</span>)</button>
+          <button type="button" class="btn btn-soft" id="wrongModeBtn">📖 錯詞本重默 (<span id="wrongCntBtn">0</span>)</button>
           <button type="button" class="btn btn-danger" id="clearWrongVocabBtn" disabled>🗑️ 清空錯詞本</button>
         </div>
       </div>
@@ -618,52 +601,75 @@
     </section>
   </div>
 
+  <script src="shared/registry.js"></script>
+  <script src="data/registry.js"></script>
+  <script src="shared/loader.js"></script>
+  <script src="shared/storage.js"></script>
+  <script src="shared/ui.js"></script>
+  <script src="shared/scope-switcher.js"></script>
   <script>
-    (function () {
+    (async function () {
       'use strict';
 
-      const STORE_KEY = 'p5_chi_dictation_t1_p2_clean_v1';
-
-      const DECKS = [
-        {
-          id: 't1_p2_1',
-          title: '默書 1',
-          passage: '觀書有感\n半畝方塘一鑑開，天光雲影共徘徊。問渠那得清如許？為有源頭活水來。\n\n論語四則\n《學而》第一\n__子__曰：「學而時習之，不亦說乎？有朋自遠方來，不亦樂乎？人不知而不慍，不亦君子乎？」\n\n《為政》第二\n__子__曰：「學而不思則罔，思而不學則殆。」\n\n《為政》第二\n__子__曰：「温故而知新，可以為師矣。」\n\n《述而》第七\n__子__曰：「三人行，必有我師焉，擇其善者而從之，其不善者而改之。」',
-          vocab: '光纖、醉心、斷定、切磋、匯聚、撼動、傳輸、貢獻、迅速、接觸、按部就班、堅毅、勇往直前、鍥而不捨、豐厚、不以為然、遠見卓識'
-        },
-        {
-          id: 't1_p2_2',
-          title: '默書 2',
-          passage: '__高錕__曾總結他的經驗：「科學的發展要匯聚許多人的努力和智慧，才會開花結果，其間需要的是堅持和共同的信念。」這正是他成功的寫照。\n\n許多人以為__高錕__一定會因為撼動世界的研究成果而獲得豐厚的專利收入，但他卻不以為然地告訴大家他沒有得到任何專利。他認為，能以感興趣的研究為工作，已經很幸運，而得到通訊業和學術界的認同，更令人滿足。由此可見，他重視的不是金錢利益，而是對專業和學術研究的貢獻。',
-          vocab: '勝人一籌、意識、得天獨厚、艱苦、枯燥、垂頭喪氣、違背、批評、淘汰、落後、明確、目標、優秀、氣餒、勤奮、高峰'
-        },
-        {
-          id: 't1_p2_3',
-          title: '默書 3',
-          passage: '有__中國__人的地方就有豆腐。作湯作菜，配葷配素，無不適宜。苦辣酸甜，隨心所欲。女作家__孟瑤__說：「它潔白，是視覺上的美；它柔軟，是觸覺上的美；它香淡，是味覺上的美。」\n\n豆腐店做豆腐都是從傍晚開始，天亮前做好的。大清早又開始做第二批供午市需求。豆腐在__中國__社會中，是貧苦老實和勤勞的象徵。豆腐也圍繞着我國的語文，「豆腐西施」是說貌美的貧家女；「豆腐官」是廉潔的清官，因為俸給微薄，只可以吃豆腐。\n\n豆腐原是很平民化的食品，同時又是含有深遠意義的食品。它是平民的，但並不平凡，我們的「中國豆腐」！',
-          vocab: '俱全、燜、燉、風味、醋、輝煌、烹調、遺產、精細、菜餚、美觀、垂涎三尺、不勝枚舉、酸、鹹、講究、博大精深、餡料、祈求、小巧玲瓏、揉、柔韌、聯誼、傳統、捲、記載、沾濕、脆、千變萬化、滋味'
+      const SUBJECT_ID = 'chi_dictation';
+      if (!window.StudyLoader || !window.StudyData || !window.StudyStorage || !window.StudyUI) {
+        if (window.StudyUI) {
+          StudyUI.renderLoadError({
+            subjectName: '中文默書助手',
+            missingFiles: ['shared/registry.js', 'data/registry.js', 'shared/loader.js'],
+            replaceContainer: true
+          });
         }
-      ];
+        return;
+      }
 
-      let store = {
-        activeDeckId: 't1_p2_1',
-        wrongVocab: [] // [{ text, deckTitle }]
-      };
+      const activeScope = window.StudyScope
+        ? StudyScope.getActiveScope(SUBJECT_ID)
+        : { grade: 'p5', term: 'sem1' };
+      const scopeMeta = (window.StudyScope && StudyScope.describe)
+        ? StudyScope.describe(activeScope)
+        : { gradeZh: '小五', labelZh: '小五上學期' };
+      const loaded = await StudyLoader.loadSubject(SUBJECT_ID, {
+        grade: activeScope.grade,
+        term: activeScope.term,
+        subjectName: '中文默書助手'
+      });
+      if (!loaded.ok) return;
 
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-        if (saved && typeof saved === 'object') {
-          if (saved.activeDeckId && DECKS.some(d => d.id === saved.activeDeckId)) {
-            store.activeDeckId = saved.activeDeckId;
-          }
-          if (Array.isArray(saved.wrongVocab)) {
-            store.wrongVocab = saved.wrongVocab;
-          }
-        }
-      } catch (e) {}
+      const bankSlot = loaded.bank || (window.STUDY_BANK && window.STUDY_BANK[activeScope.grade] && window.STUDY_BANK[activeScope.grade][activeScope.term] && window.STUDY_BANK[activeScope.grade][activeScope.term].chi_dictation);
+      const subjectData = loaded.data;
+      const DECKS = (subjectData.decks && subjectData.decks.length ? subjectData.decks : (bankSlot && bankSlot.decks)) || [];
+      if (!DECKS.length) {
+        StudyUI.renderLoadError({
+          subjectName: '中文默書助手',
+          missingFiles: StudyData.getLoadErrors(SUBJECT_ID),
+          replaceContainer: true
+        });
+        return;
+      }
 
-      function saveStore() {
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+      // Dynamic scope label (supports stage / term / year packs)
+      const scopes = StudyData.getAvailableScopes(SUBJECT_ID);
+      const scopeText = (bankSlot && bankSlot.meta && bankSlot.meta.bookLabel) || scopes.labelZh || scopeMeta.labelZh;
+      document.title = `${scopeMeta.gradeZh}中文默書助手（${scopeText}）`;
+      const topLabel = document.getElementById('topbarScopeLabel');
+      const heroTitle = document.getElementById('heroTitle');
+      if (topLabel) topLabel.textContent = `中文默書 · ${scopeText}`;
+      if (heroTitle) heroTitle.textContent = `${scopeText} · 中文默書助手`;
+
+      // Load unified v2 record (automatically migrates legacy key if present)
+      let rec = StudyStorage.load(SUBJECT_ID);
+      let activeDeckId = (rec.prefs && rec.prefs.activeDeckId && DECKS.some(d => d.id === rec.prefs.activeDeckId))
+        ? rec.prefs.activeDeckId
+        : DECKS[0].id;
+
+      function getWrongMap() {
+        rec = StudyStorage.load(SUBJECT_ID);
+        return rec.wrongItems || {};
+      }
+
+      function getWrongList() {
+        return StudyStorage.getWrongItems(SUBJECT_ID);
       }
 
       const state = {
@@ -671,7 +677,10 @@
         part: 'recite',       // 'recite' | 'vocab'
         isWrongView: false,
         isSubmitted: false,
-        uploadedPhotos: [],  // 本次交卷上傳的默書簿照片 dataURL 陣列
+        reviewSaved: false,
+        reviewWrongIds: new Set(),
+        lastOutcomes: {},
+        uploadedPhotos: [],
         reciteItems: [],
         vocabSessionQueue: [],
         idx: 0,
@@ -681,6 +690,7 @@
         shuffleVocab: false,
         paused: false,
         autoTimer: null,
+        repeatTimer: null,
         flowMode: false,
         speakSeq: 0,
         pendingNextResume: false
@@ -726,6 +736,7 @@
         state.flowMode = false;
         state.pendingNextResume = false;
         if (state.autoTimer) { clearTimeout(state.autoTimer); state.autoTimer = null; }
+        if (state.repeatTimer) { clearTimeout(state.repeatTimer); state.repeatTimer = null; }
         if (synth) { try { synth.cancel(); } catch (e) {} }
         syncPauseUI();
       }
@@ -767,7 +778,7 @@
             if (mySeq !== state.speakSeq) return;
             left -= 1;
             if (left > 0) {
-              state.autoTimer = setTimeout(runOnce, 650);
+              state.repeatTimer = setTimeout(runOnce, 650);
             } else {
               state.paused = false;
               syncPauseUI();
@@ -790,10 +801,28 @@
         return String(raw || '').split(/\n+/).map(p => p.trim()).filter(Boolean);
       }
 
-      function splitVocab(raw) {
-        const text = (raw || '').trim();
-        if (!text) return [];
-        return text.split(/[\r\n、，,]+|\s{2,}/).map(s => s.trim()).filter(Boolean);
+      function getDeckVocabItems(deck) {
+        if (!deck) return [];
+        if (Array.isArray(deck.vocabItems) && deck.vocabItems.length) {
+          return deck.vocabItems.slice();
+        }
+        return String(deck.vocab || '')
+          .split(/[\r\n、，,]+|\s{2,}/)
+          .map(s => s.trim())
+          .filter(Boolean)
+          .map((word, i) => ({
+            id: 'chi_word:' + word,
+            legacyId: word,
+            grade: deck.grade || activeScope.grade,
+            term: deck.term || activeScope.term,
+            stage: deck.stage || 's2',
+            book: deck.book || 'T1P2',
+            unit: deck.id,
+            lesson: deck.title,
+            origNo: i + 1,
+            text: word,
+            deckTitle: deck.title
+          }));
       }
 
       function shuffleArr(arr) {
@@ -806,27 +835,36 @@
       }
 
       function getActiveDeck() {
-        return DECKS.find(d => d.id === store.activeDeckId) || DECKS[0];
+        return DECKS.find(d => d.id === activeDeckId) || DECKS[0];
       }
 
       function rebuildVocabSessionQueue() {
         const deck = getActiveDeck();
         let baseList = [];
         if (state.isWrongView) {
-          baseList = store.wrongVocab.map((w, i) => ({
-            text: w.text,
-            deckTitle: w.deckTitle,
-            origNo: i + 1
+          const wrongList = getWrongList();
+          baseList = wrongList.map((w, i) => ({
+            id: w.id,
+            legacyId: w.legacyId || w.label,
+            grade: w.grade || activeScope.grade,
+            term: w.term || activeScope.term,
+            stage: w.stage || 's2',
+            book: w.book || 'T1P2',
+            unit: w.unit || '',
+            text: w.label || w.legacyId || w.id.replace(/^chi_word:/, ''),
+            deckTitle: w.lesson || w.unit || '錯詞本',
+            origNo: i + 1,
+            correctStreak: w.correctStreak || 0,
+            masteryTarget: w.masteryTarget || 2
           }));
         } else if (deck) {
-          baseList = splitVocab(deck.vocab).map((text, i) => ({
-            text,
-            deckTitle: deck.title,
-            origNo: i + 1
-          }));
+          baseList = getDeckVocabItems(deck);
         }
         state.vocabSessionQueue = state.shuffleVocab ? shuffleArr(baseList) : baseList;
         state.idx = 0;
+        state.reviewWrongIds = new Set();
+        state.reviewSaved = false;
+        state.lastOutcomes = {};
       }
 
       function rebuildReciteItems() {
@@ -839,7 +877,7 @@
       function renderExamTabs() {
         const wrap = document.getElementById('examTabs');
         wrap.innerHTML = DECKS.map(d => {
-          const active = !state.isWrongView && d.id === store.activeDeckId;
+          const active = !state.isWrongView && d.id === activeDeckId;
           return `<button type="button" class="exam-tab${active ? ' active' : ''}" data-deck="${d.id}">${d.title}</button>`;
         }).join('');
       }
@@ -847,7 +885,7 @@
       function updatePartBadges() {
         const deck = getActiveDeck();
         const pCnt = deck ? splitParagraphs(deck.passage).length : 0;
-        const vCnt = deck ? splitVocab(deck.vocab).length : 0;
+        const vCnt = deck ? getDeckVocabItems(deck).length : 0;
         document.getElementById('reciteCountBadge').textContent = `${pCnt} 段`;
         document.getElementById('vocabCountBadge').textContent = `${vCnt} 個`;
 
@@ -857,8 +895,9 @@
       }
 
       function updateWrongBadges() {
-        const n = store.wrongVocab.length;
-        document.getElementById('wrongBadge').textContent = `錯詞本：${n}`;
+        const summary = StudyStorage.getSummary(SUBJECT_ID);
+        const n = summary.wrongCount;
+        document.getElementById('wrongBadge').textContent = `錯詞本：${n} · 已攻克 ${summary.conqueredCount}`;
         document.getElementById('wrongCntBtn').textContent = n;
         const wBtn = document.getElementById('wrongModeBtn');
         wBtn.classList.toggle('btn-active-pill', state.isWrongView);
@@ -913,12 +952,43 @@
         syncPauseUI();
       }
 
+      function renderVocabCheckRow(item, idx, showDeckSource) {
+        const isMarkedWrong = state.reviewWrongIds.has(item.id);
+        const existingWrong = StudyStorage.getWrongItem(SUBJECT_ID, item.id, item.legacyId);
+        const outcome = state.lastOutcomes[item.id];
+        let badgeHtml = '';
+        if (state.reviewSaved && outcome) {
+          badgeHtml = StudyUI.formatMasteryBadge(outcome, 'zh').html;
+        } else if (existingWrong) {
+          const st = existingWrong.correctStreak || 0;
+          const tgt = existingWrong.masteryTarget || 2;
+          badgeHtml = `<span class="sp-streak-pill sp-streak-progress">${st}/${tgt} 攻克</span>`;
+        }
+
+        const subNote = showDeckSource
+          ? `<span class="orig-idx">來源：${StudyUI.escapeHtml(item.deckTitle)}</span>`
+          : (state.shuffleVocab ? `<span class="orig-idx">原表第 ${item.origNo} 個</span>` : '');
+
+        return `
+          <div class="vocab-check-item${isMarkedWrong ? ' is-wrong' : ''}" data-item-id="${StudyUI.escapeHtml(item.id)}" data-word="${StudyUI.escapeHtml(item.text)}">
+            <div>
+              <span class="vocab-word">${idx + 1}. ${renderAnnotatedHtml(item.text)}</span>
+              ${subNote}
+              ${badgeHtml}
+            </div>
+            <div style="display:inline-flex;gap:5px;align-items:center;">
+              <button type="button" class="mini-spk-btn" title="重聽發音">🔊</button>
+              <button type="button" class="mini-wrong-btn"${state.reviewSaved ? ' disabled style="opacity:0.65;cursor:default;"' : ''}>${isMarkedWrong ? '❌ 寫錯了' : '✅ 默對'}</button>
+            </div>
+          </div>
+        `;
+      }
+
       function renderSubmittedSheet() {
         const container = document.getElementById('examSubmittedView');
         const deck = getActiveDeck();
         const hasUploadedBook = state.uploadedPhotos.length > 0;
 
-        // 尚未上傳默書簿照片：維持答案鎖定，要求先上傳默書簿照片
         if (!hasUploadedBook) {
           container.innerHTML = `
             <div class="review-header" style="background:var(--accent-light);border-color:#ECC79E;color:#8C4E14;">
@@ -928,7 +998,7 @@
 
             <div class="upload-gate-card">
               <div class="upload-gate-title">尚未上傳默書簿照片（答案已鎖定）</div>
-              <div class="upload-gate-desc">請選擇或拍攝本次「${state.isWrongView ? '生字錯詞本' : deck.title}」的默書簿照片，上傳後系統才會放出正確答案。</div>
+              <div class="upload-gate-desc">請選擇或拍攝本次「${state.isWrongView ? '錯詞本' : deck.title}」的默書簿照片，上傳後系統才會放出正確答案。</div>
               <input type="file" id="bookPhotoInput" accept="image/*" multiple style="display:none;" />
               <div style="display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;">
                 <button type="button" class="btn btn-accent" id="triggerBookPhotoBtn" style="padding:12px 20px;font-size:1rem;">上傳默書簿照片解鎖答案</button>
@@ -938,71 +1008,39 @@
           return;
         }
 
-        // 已上傳默書簿照片：顯示照片縮圖並解鎖放出標準答案
-        const wrongSet = new Set(store.wrongVocab.map(w => w.text));
         const orderBadge = state.shuffleVocab
           ? '<span class="order-tag">已按本次隨機打亂順序排列（對照默書簿題號）</span>'
           : '<span class="order-tag">按原順序排列</span>';
 
         const thumbsHtml = state.uploadedPhotos.map((src, i) =>
-          `<img class="photo-thumb" src="${src}" alt="已上傳默書簿照片 ${i + 1}" />`
+          `<span class="sp-photo-wrap"><img class="photo-thumb" src="${src}" alt="已上傳默書簿照片 ${i + 1}" /><button type="button" class="sp-photo-del" data-photo-idx="${i}" title="刪除此照片" aria-label="刪除此照片">✕</button></span>`
         ).join('');
 
         let answersHtml = '';
+        const sessionList = state.vocabSessionQueue;
+
         if (state.isWrongView) {
-          const listHtml = state.vocabSessionQueue.length
-            ? state.vocabSessionQueue.map((it, idx) => {
-                const isW = wrongSet.has(it.text);
-                return `
-                  <div class="vocab-check-item${isW ? ' is-wrong' : ''}" data-word="${it.text}" data-deck="${it.deckTitle}">
-                    <div>
-                      <span class="vocab-word">${idx + 1}. ${renderAnnotatedHtml(it.text)}</span>
-                      <span class="orig-idx">來源：${it.deckTitle}</span>
-                    </div>
-                    <div style="display:inline-flex;gap:5px;align-items:center;">
-                      <button type="button" class="mini-spk-btn" title="重聽發音">🔊</button>
-                      <button type="button" class="mini-wrong-btn">${isW ? '仍在錯詞本' : '已掌握移除'}</button>
-                    </div>
-                  </div>
-                `;
-              }).join('')
+          const listHtml = sessionList.length
+            ? sessionList.map((it, idx) => renderVocabCheckRow(it, idx, true)).join('')
             : '<div style="color:var(--text-muted);font-weight:700;">無錯詞項目。</div>';
 
           answersHtml = `
             <div class="review-block">
               <h3>
-                <span>錯詞本生字答案（點擊右側按鈕可移除已掌握生字）</span>
+                <span>錯詞本生字核對（寫錯請點「✅ 默對」切換為「❌ 寫錯了」，全部核對後按下方儲存）</span>
                 ${orderBadge}
               </h3>
               <div class="vocab-check-grid">${listHtml}</div>
             </div>
           `;
         } else {
-          const passageHtml = deck && deck.passage.trim()
+          const passageHtml = deck && String(deck.passage || '').trim()
             ? `<div class="ans-passage">${renderPassageParagraphsHtml(deck.passage)}</div>
                ${hasProperName(deck.passage) ? '<div class="proper-legend">紅線標示處為專名號，默書簿請記得畫底線</div>' : ''}`
             : '<div style="color:var(--text-muted);font-weight:700;">本次默書無背默課文。</div>';
 
-          const sessionList = state.vocabSessionQueue;
           const vocabHtml = sessionList.length
-            ? `<div class="vocab-check-grid">
-                ${sessionList.map((item, idx) => {
-                  const isW = wrongSet.has(item.text);
-                  const subNote = state.shuffleVocab ? `<span class="orig-idx">原表第 ${item.origNo} 個</span>` : '';
-                  return `
-                    <div class="vocab-check-item${isW ? ' is-wrong' : ''}" data-word="${item.text}" data-deck="${deck.title}">
-                      <div>
-                        <span class="vocab-word">${idx + 1}. ${renderAnnotatedHtml(item.text)}</span>
-                        ${subNote}
-                      </div>
-                      <div style="display:inline-flex;gap:5px;align-items:center;">
-                        <button type="button" class="mini-spk-btn" title="重聽發音">🔊</button>
-                        <button type="button" class="mini-wrong-btn">${isW ? '已入錯詞本' : '寫錯了'}</button>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>`
+            ? `<div class="vocab-check-grid">${sessionList.map((item, idx) => renderVocabCheckRow(item, idx, false)).join('')}</div>`
             : '<div style="color:var(--text-muted);font-weight:700;">本次默書無讀默生字。</div>';
 
           answersHtml = `
@@ -1013,7 +1051,7 @@
 
             <div class="review-block">
               <h3>
-                <span>第二部分：老師讀默生字答案（寫錯可點「寫錯了」加入錯詞本）</span>
+                <span>第二部分：老師讀默生字核對（預設為默對，寫錯的詞請點擊標記為「❌ 寫錯了」）</span>
                 ${orderBadge}
               </h3>
               ${vocabHtml}
@@ -1021,9 +1059,28 @@
           `;
         }
 
+        const total = sessionList.length;
+        const wrongCnt = state.reviewWrongIds.size;
+        const correctCnt = Math.max(0, total - wrongCnt);
+        const pct = total > 0 ? Math.round((correctCnt / total) * 100) : 100;
+
+        const saveBarHtml = total > 0 ? (
+          state.reviewSaved
+            ? `<div class="review-header" style="margin-top:12px;background:var(--success-bg);border-color:#B6E1C6;color:var(--success);">
+                 <span>✅ 本次核對已儲存：默對 ${correctCnt} / ${total}（${pct}%）· 寫錯 ${wrongCnt} 個（錯詞連續默對 2 次自動移出）</span>
+               </div>`
+            : `<div class="submit-banner" style="margin-top:12px;">
+                 <div>
+                   <div class="submit-title">已標記 ${wrongCnt} 個寫錯，默對 ${correctCnt} / ${total}</div>
+                   <div style="font-size:0.84rem;color:var(--text-muted);font-weight:700;">核對完畢後請按右側按鈕，將本次成績寫入學習統計並更新錯詞本（連續默對 2 次自動攻克）。</div>
+                 </div>
+                 <button type="button" class="btn btn-primary" id="saveReviewBtn" style="padding:11px 18px;font-size:0.96rem;">✅ 完成核對並記錄成績</button>
+               </div>`
+        ) : '';
+
         container.innerHTML = `
           <div class="review-header">
-            <span>已上傳默書簿（${state.uploadedPhotos.length} 張）· 「${state.isWrongView ? '生字錯詞本' : deck.title}」標準答案</span>
+            <span>已上傳默書簿（${state.uploadedPhotos.length} 張）· 「${state.isWrongView ? '錯詞本' : deck.title}」標準答案</span>
             <div style="display:inline-flex;gap:8px;flex-wrap:wrap;">
               <input type="file" id="bookPhotoInput" accept="image/*" multiple style="display:none;" />
               <button type="button" class="btn btn-outline" id="triggerBookPhotoBtn" style="padding:7px 12px;font-size:0.84rem;">補傳默書簿照片</button>
@@ -1033,7 +1090,53 @@
 
           <div class="photo-preview-strip">${thumbsHtml}</div>
           ${answersHtml}
+          ${saveBarHtml}
         `;
+      }
+
+      function saveReviewResults() {
+        if (state.reviewSaved || !state.vocabSessionQueue.length) return;
+        const total = state.vocabSessionQueue.length;
+        let correctCount = 0;
+        let conqueredNow = 0;
+        const outcomes = {};
+        const deck = getActiveDeck();
+
+        state.vocabSessionQueue.forEach((item) => {
+          const isCorrect = !state.reviewWrongIds.has(item.id);
+          if (isCorrect) correctCount += 1;
+          const res = StudyStorage.recordAnswer(SUBJECT_ID, {
+            id: item.id,
+            legacyId: item.legacyId || item.text,
+            isCorrect: isCorrect,
+            grade: item.grade || activeScope.grade,
+            term: item.term || activeScope.term,
+            stage: item.stage || 's2',
+            book: item.book || 'T1P2',
+            unitKey: item.unit || (deck ? deck.id : ''),
+            lesson: item.deckTitle || (deck ? deck.title : ''),
+            label: item.text
+          });
+          outcomes[item.id] = res;
+          if (res.conquered) conqueredNow += 1;
+        });
+
+        const scorePct = Math.round((correctCount / total) * 100);
+        StudyStorage.recordSessionComplete(SUBJECT_ID, {
+          unitKey: state.isWrongView ? 'wrong_bank' : (deck ? deck.id : ''),
+          scorePct: scorePct
+        });
+
+        state.reviewSaved = true;
+        state.lastOutcomes = outcomes;
+        updateWrongBadges();
+        renderSubmittedSheet();
+        StudyUI.toast(
+          conqueredNow > 0
+            ? `已記錄本次成績（${scorePct}%），並攻克移出 ${conqueredNow} 個錯詞！`
+            : `已記錄本次默書成績：${correctCount} / ${total}（${scorePct}%）`,
+          { tone: 'success' }
+        );
       }
 
       function renderMain(resetSession = false) {
@@ -1061,6 +1164,12 @@
         subEl.style.display = 'none';
         renderCtrlBar();
 
+        const submitPaperBtn = document.getElementById('submitPaperBtn');
+        if (submitPaperBtn) {
+          const emptyWrong = state.isWrongView && state.vocabSessionQueue.length === 0;
+          submitPaperBtn.disabled = emptyWrong;
+        }
+
         const actionRow = document.getElementById('actionRow');
         const deck = getActiveDeck();
 
@@ -1087,7 +1196,7 @@
             document.getElementById('itemProgress').textContent = '0 / 0';
             document.getElementById('promptSub').textContent = '';
             document.getElementById('promptMain').textContent = state.isWrongView
-              ? '生字錯詞本目前是空的！'
+              ? '錯詞本目前是空的！'
               : `「${deck.title}」此部分暫無內容。`;
             actionRow.innerHTML = '';
             return;
@@ -1132,18 +1241,6 @@
         speakZhRepeat(cur.text, state.repeatTimes, afterVocabAudioDone);
       }
 
-      function toggleWrongVocab(word, deckTitle) {
-        const idx = store.wrongVocab.findIndex(w => w.text === word);
-        if (idx === -1) {
-          store.wrongVocab.push({ text: word, deckTitle: deckTitle || '' });
-        } else {
-          store.wrongVocab.splice(idx, 1);
-        }
-        saveStore();
-        updateWrongBadges();
-        if (state.isSubmitted) renderSubmittedSheet();
-      }
-
       document.getElementById('langSwitch').addEventListener('click', (e) => {
         const btn = e.target.closest('.lang-btn');
         if (!btn) return;
@@ -1158,8 +1255,8 @@
         state.isWrongView = false;
         state.isSubmitted = false;
         state.uploadedPhotos = [];
-        store.activeDeckId = tab.dataset.deck;
-        saveStore();
+        activeDeckId = tab.dataset.deck;
+        StudyStorage.updatePrefs(SUBJECT_ID, { activeDeckId });
         renderMain(true);
       });
 
@@ -1180,34 +1277,73 @@
         renderMain(true);
       });
 
-      document.getElementById('clearWrongVocabBtn').addEventListener('click', () => {
-        if (!store.wrongVocab.length) return;
-        if (!confirm(`確定要手動清空錯詞本中的全部 ${store.wrongVocab.length} 個生字嗎？`)) return;
+      document.getElementById('clearWrongVocabBtn').addEventListener('click', async () => {
+        const wrongCount = getWrongList().length;
+        if (!wrongCount) return;
+        const ok = await StudyUI.confirm({
+          title: '確定清空錯詞本？',
+          message: `即將清空錯詞本中的全部 ${wrongCount} 個生字，此操作無法復原。`,
+          detail: '建議透過「錯詞本重默」連續默對 2 次來自動攻克移出。',
+          confirmText: '確定清空',
+          danger: true
+        });
+        if (!ok) return;
         stopAllAudio();
-        store.wrongVocab = [];
-        saveStore();
+        StudyStorage.clearWrongItems(SUBJECT_ID);
         state.isWrongView = false;
         state.isSubmitted = false;
         state.uploadedPhotos = [];
         renderMain(true);
+        StudyUI.toast('已清空錯詞本', { tone: 'warn' });
       });
 
-      document.getElementById('submitPaperBtn').addEventListener('click', () => {
-        if (!confirm('確定已經寫完所有題目並「交卷」嗎？\n（交卷後需上傳默書簿照片，才會解鎖放出標準答案。）')) return;
+      document.getElementById('submitPaperBtn').addEventListener('click', async () => {
+        if (state.isWrongView && !state.vocabSessionQueue.length) return;
+        const ok = await StudyUI.confirm({
+          title: '確定交卷？',
+          message: '確定已經在默書簿寫完所有題目並準備交卷嗎？',
+          detail: '交卷後需上傳默書簿照片，才會解鎖放出標準答案並進行錯詞核對。',
+          confirmText: '確定交卷'
+        });
+        if (!ok) return;
         stopAllAudio();
         state.isSubmitted = true;
         state.uploadedPhotos = [];
+        state.reviewWrongIds = new Set();
+        state.reviewSaved = false;
+        state.lastOutcomes = {};
         renderMain(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      document.getElementById('examSubmittedView').addEventListener('click', (e) => {
+      document.getElementById('examSubmittedView').addEventListener('click', async (e) => {
+        const delPhotoBtn = e.target.closest('.sp-photo-del');
+        if (delPhotoBtn) {
+          const pidx = parseInt(delPhotoBtn.dataset.photoIdx, 10);
+          if (!Number.isNaN(pidx) && pidx >= 0 && pidx < state.uploadedPhotos.length) {
+            state.uploadedPhotos.splice(pidx, 1);
+            renderSubmittedSheet();
+          }
+          return;
+        }
         if (e.target.id === 'triggerBookPhotoBtn') {
           const fileInp = document.getElementById('bookPhotoInput');
           if (fileInp) fileInp.click();
           return;
         }
+        if (e.target.id === 'saveReviewBtn') {
+          saveReviewResults();
+          return;
+        }
         if (e.target.id === 'restartExamBtn') {
+          if (state.uploadedPhotos.length > 0 && !state.reviewSaved) {
+            const ok = await StudyUI.confirm({
+              title: '尚未儲存本次核對紀錄',
+              message: '確定要直接重新上鎖再默一次嗎？本次尚未儲存的標記將不會記入統計。',
+              confirmText: '確定重新開始'
+            });
+            if (!ok) return;
+          }
           stopAllAudio();
           state.isSubmitted = false;
           state.uploadedPhotos = [];
@@ -1225,10 +1361,13 @@
           return;
         }
         const wrongBtn = e.target.closest('.mini-wrong-btn');
-        if (wrongBtn) {
+        if (wrongBtn && !state.reviewSaved) {
           const itemEl = wrongBtn.closest('.vocab-check-item');
-          if (itemEl) {
-            toggleWrongVocab(itemEl.dataset.word, itemEl.dataset.deck);
+          if (itemEl && itemEl.dataset.itemId) {
+            const id = itemEl.dataset.itemId;
+            if (state.reviewWrongIds.has(id)) state.reviewWrongIds.delete(id);
+            else state.reviewWrongIds.add(id);
+            renderSubmittedSheet();
           }
         }
       });

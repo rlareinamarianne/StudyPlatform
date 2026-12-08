@@ -4,27 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>P5 English Dictation — 1st Term (Ch 4–6)</title>
+  <title>English Dictation</title>
+  <link rel="stylesheet" href="shared/ui.css" />
   <style>
-    :root {
-      --bg-page: #F6F1E6;
-      --bg-card: #FFFDF8;
-      --bg-soft: #EFE8D8;
-      --primary: #2B8A84;
-      --primary-dark: #1F6B66;
-      --primary-light: #E2F2F0;
-      --accent: #E08E45;
-      --accent-light: #FDF1E3;
-      --text-main: #2A3535;
-      --text-muted: #5F6F6E;
-      --border: #DDD4C3;
-      --success: #2E8B57;
-      --success-bg: #E7F6EC;
-      --error: #C84B4B;
-      --error-bg: #FCECEB;
-      --shadow: 0 6px 20px rgba(42, 53, 53, 0.08);
-      --radius: 20px;
-    }
+    /* Theme tokens inherited from shared/ui.css */
 
     * {
       box-sizing: border-box;
@@ -52,7 +35,7 @@
 
     .topbar {
       background: var(--bg-card);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: 16px;
       padding: 10px 14px;
       display: flex;
@@ -100,8 +83,8 @@
     }
 
     .hero {
-      background: linear-gradient(135deg, #2B8A84 0%, #3EA39C 100%);
-      color: #FFFDF8;
+      background: linear-gradient(135deg, #5D7E6A 0%, #73937F 100%);
+      color: #F8FAF7;
       border-radius: var(--radius);
       padding: 20px 22px;
       box-shadow: var(--shadow);
@@ -126,7 +109,7 @@
 
     .card {
       background: var(--bg-card);
-      border: 2px solid var(--border);
+      border: 1.5px solid var(--border);
       border-radius: var(--radius);
       padding: 18px 20px;
       box-shadow: var(--shadow);
@@ -178,7 +161,7 @@
 
     .sub-panel {
       background: var(--primary-light);
-      border: 2px solid #B7DDD9;
+      border: 1.5px solid #C3D6C9;
       border-radius: 16px;
       padding: 12px 14px;
       margin-bottom: 14px;
@@ -191,8 +174,8 @@
     }
 
     .sub-tab {
-      border: 2px solid #9ECDC8;
-      background: #fff;
+      border: 1.5px solid #B2CAB9;
+      background: var(--bg-card);
       color: var(--primary-dark);
       border-radius: 12px;
       padding: 8px 10px;
@@ -247,7 +230,7 @@
       gap: 8px;
       margin-bottom: 14px;
       padding: 10px 12px;
-      background: #FAF6EC;
+      background: #EDF2EC;
       border: 1.5px solid var(--border);
       border-radius: 14px;
       font-size: 0.88rem;
@@ -344,7 +327,7 @@
 
     /* ===== Paper Dictation & Self-Check Mode ===== */
     .paper-stage {
-      background: #FAF6EC;
+      background: #EDF2EC;
       border: 2px solid var(--border);
       border-radius: 16px;
       padding: 20px 18px;
@@ -418,7 +401,7 @@
       width: 100%;
       margin-top: 8px;
       padding: 12px 14px;
-      background: #FAF6EC;
+      background: #EDF2EC;
       border: 2px solid var(--border);
       border-radius: 14px;
     }
@@ -519,7 +502,7 @@
 
     .review-row {
       background: #fff;
-      border: 2.5px solid #C8DDD9;
+      border: 2.5px solid #C5D6CA;
       border-radius: 16px;
       padding: 14px 16px;
       display: flex;
@@ -715,19 +698,22 @@
   <div class="app">
     <div class="topbar">
       <div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <a class="hub-link" href="index.html">🏠 Hub</a>
-        <strong style="color:var(--primary-dark);font-size:0.95rem;">English Dictation (1st Term · Ch 4–6)</strong>
+        <a class="hub-link" href="index.html">🏠 Home</a>
+        <strong style="color:var(--primary-dark);font-size:0.95rem;" id="topbarScopeLabel">English Dictation</strong>
       </div>
-      <div class="accent-switch" id="accentSwitch">
-        <button type="button" class="accent-btn active" data-accent="en-GB">British (en-GB)</button>
-        <button type="button" class="accent-btn" data-accent="en-US">American (en-US)</button>
+      <div style="display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-soft" id="openDictRefBtn" style="padding:6px 12px;font-size:0.84rem;">📖 Quick Ref</button>
+        <div class="accent-switch" id="accentSwitch">
+          <button type="button" class="accent-btn active" data-accent="en-GB">British (en-GB)</button>
+          <button type="button" class="accent-btn" data-accent="en-US">American (en-US)</button>
+        </div>
       </div>
     </div>
 
     <header class="hero">
       <div>
-        <h1>P5 English Dictation</h1>
-        <div class="hero-sub">Escola de Santa Madalena · 1st Term Ch 4–6 · Paper Mode · Upload dictation book photo to unlock answers</div>
+        <h1 id="heroTitle">English Dictation</h1>
+        <div class="hero-sub" id="heroSubText">Paper Mode · Upload book photo to unlock answers · 2x streak clears Wrong Bank</div>
       </div>
       <div class="hero-sub" id="wrongBadge">Wrong Bank: 0</div>
     </header>
@@ -749,7 +735,7 @@
         </button>
         <button type="button" class="unit-tab" data-unit="all">
           <span>All Units</span>
-          <small>Ch 4–6</small>
+          <small>All</small>
         </button>
       </div>
 
@@ -783,7 +769,7 @@
         <div id="scopeStatus" style="font-size:0.88rem;font-weight:800;color:var(--primary-dark);"></div>
         <div style="display:inline-flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-soft" id="shuffleBtn">Shuffle Order</button>
-          <button type="button" class="btn btn-soft" id="practiceWrongBtn">Wrong Bank (<span id="wrongCntBtn">0</span>)</button>
+          <button type="button" class="btn btn-soft" id="practiceWrongBtn">📖 Practice Wrong Bank (<span id="wrongCntBtn">0</span>)</button>
           <button type="button" class="btn btn-danger" id="clearWrongBankBtn" disabled>🗑️ Clear Wrong Bank</button>
         </div>
       </div>
@@ -794,7 +780,7 @@
         <button type="button" class="btn btn-soft" id="stopBtn">Stop</button>
         <label style="display:inline-flex;align-items:center;gap:4px;">
           Speed:
-          <select id="rateSelect" style="border:1.5px solid var(--border);border-radius:8px;padding:4px 6px;font-weight:800;background:#fff;">
+          <select id="rateSelect" style="border:1.5px solid var(--border);border-radius:8px;padding:4px 6px;font-weight:800;background:var(--bg-card);">
             <option value="0.78">0.78x</option>
             <option value="0.92" selected>0.92x</option>
             <option value="1.05">1.05x</option>
@@ -802,7 +788,7 @@
         </label>
         <label style="display:inline-flex;align-items:center;gap:4px;">
           Auto Next:
-          <select id="autoSecSelect" style="border:1.5px solid var(--border);border-radius:8px;padding:4px 6px;font-weight:800;background:#fff;">
+          <select id="autoSecSelect" style="border:1.5px solid var(--border);border-radius:8px;padding:4px 6px;font-weight:800;background:var(--bg-card);">
             <option value="0" selected>Manual</option>
             <option value="5">5s</option>
             <option value="8">8s</option>
@@ -926,7 +912,7 @@
             <div class="summary-note" id="summaryNote"></div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
               <button type="button" class="btn btn-primary btn-touch-lg" id="summaryAgainBtn">🔄 Practice Again</button>
-              <button type="button" class="btn btn-accent btn-touch-lg" id="summaryWrongBtn" style="display:none;">🎯 Practice Wrong Items</button>
+              <button type="button" class="btn btn-accent btn-touch-lg" id="summaryWrongBtn" style="display:none;">📖 Practice Wrong Bank</button>
             </div>
           </div>
         </div>
@@ -934,214 +920,61 @@
     </section>
   </div>
 
+  <script src="shared/registry.js"></script>
+  <script src="data/registry.js"></script>
+  <script src="shared/loader.js"></script>
+  <script src="shared/storage.js"></script>
+  <script src="shared/ui.js"></script>
+  <script src="shared/scope-switcher.js"></script>
   <script>
-    (function () {
+    (async function () {
       'use strict';
 
-      // Structured to match Vocab List_1st Term_ch4-6.md
-      const LESSONS = {
-        ch4: {
-          label: 'Ch 4',
-          title: 'Lost and found',
-          vocab: [
-            { en: 'a backpack' },
-            { en: 'a hairbrush' },
-            { en: 'a racket' },
-            { en: 'a hair clip' },
-            { en: 'a mirror' },
-            { en: 'goggles' },
-            { en: 'headphones' },
-            { en: 'a gold necklace' },
-            { en: 'a diamond ring' },
-            { en: 'a crystal bracelet' },
-            { en: 'silver earrings' },
-            { en: 'a woollen cardigan' },
-            { en: 'a cotton top' },
-            { en: 'a leather coin purse' },
-            { en: 'a hair ribbon' },
-            { en: 'earmuffs' },
-            { en: 'a headband' },
-            { en: 'a sunhat' },
-            { en: 'earbuds' }
-          ],
-          sentences: [
-            "Is this cotton top yours? Yes, it's mine.",
-            "Are these wet wipes yours? No, they aren't ours.",
-            "Whose backpack is this? Tim has a green one. I think it's his.",
-            "Whose rackets are these? They're theirs.",
-            "A: Oh no! I can't find my pen. B: Let's check the drawer."
-          ],
-          verbs: [
-            { num: 31, base: 'light', past: 'lit', pp: 'lit', zh: '點(火)；點燃' },
-            { num: 32, base: 'lose', past: 'lost', pp: 'lost', zh: '丟失，失' },
-            { num: 33, base: 'make', past: 'made', pp: 'made', zh: '製造' },
-            { num: 34, base: 'meet', past: 'met', pp: 'met', zh: '遇見；碰上' },
-            { num: 35, base: 'pay', past: 'paid', pp: 'paid', zh: '支付；付款給' },
-            { num: 36, base: 'put', past: 'put', pp: 'put', zh: '放，擺，裝' },
-            { num: 37, base: 'read', past: 'read', pp: 'read', zh: '讀' },
-            { num: 38, base: 'ride', past: 'rode', pp: 'ridden', zh: '騎馬，乘車' },
-            { num: 39, base: 'ring', past: 'rang', pp: 'rung', zh: '響' },
-            { num: 40, base: 'rise', past: 'rose', pp: 'risen', zh: '上升；升起' }
-          ],
-          pronouns: [
-            { subject: 'I', refer: 'my thing(s)', possessive: 'mine' },
-            { subject: 'we', refer: 'our thing(s)', possessive: 'ours' },
-            { subject: 'you', refer: 'your thing(s)', possessive: 'yours' },
-            { subject: 'they', refer: 'their thing(s)', possessive: 'theirs' },
-            { subject: 'he', refer: 'his thing(s)', possessive: 'his' },
-            { subject: 'she', refer: 'her thing(s)', possessive: 'hers' }
-          ],
-          bonusLabel: 'Extra Curricular Activities',
-          bonusShort: 'Bonus: Activities',
-          bonus: [
-            { en: 'Taekwondo' },
-            { en: 'Choir' },
-            { en: 'Creativity Design' },
-            { en: 'Carpentry' },
-            { en: 'Lion Dance' },
-            { en: 'Fencing' },
-            { en: 'Badminton' },
-            { en: 'Basketball' },
-            { en: 'Diabolo' },
-            { en: 'Ukulele' }
-          ]
-        },
-        ch5: {
-          label: 'Ch 5',
-          title: 'Going on a tour',
-          vocab: [
-            { en: 'do some sightseeing' },
-            { en: 'make videos' },
-            { en: 'speak to local people' },
-            { en: 'send postcards' },
-            { en: 'eat local food' },
-            { en: 'buy souvenirs' },
-            { en: 'meet relatives' },
-            { en: 'search for information about the country' },
-            { en: 'exchange some money' },
-            { en: 'book a local tour' },
-            { en: 'print out the e-ticket' },
-            { en: 'pack your suitcase' },
-            { en: 'bring a passport' },
-            { en: 'bring medicine and plaster' },
-            { en: 'bring sunscreen' },
-            { en: 'bring soap, shampoo and body wash' }
-          ],
-          sentences: [
-            'I have eaten local food.',
-            'He has packed his suitcase.',
-            'Have you met your uncle yet? Yes, I have already met him.',
-            "Has Sara made any videos yet? No, she hasn't made any videos yet.",
-            'Have you spoken to any other local people? Yes, I have.',
-            'My English skills have already improved.'
-          ],
-          verbs: [
-            { num: 41, base: 'throw', past: 'threw', pp: 'thrown', zh: '拋' },
-            { num: 42, base: 'make', past: 'made', pp: 'made', zh: '製造' },
-            { num: 43, base: 'draw', past: 'drew', pp: 'drawn', zh: '畫，繪製／提取' },
-            { num: 44, base: 'give', past: 'gave', pp: 'given', zh: '給' },
-            { num: 45, base: 'do', past: 'did', pp: 'done', zh: '做，幹，製作' },
-            { num: 46, base: 'go', past: 'went', pp: 'gone', zh: '去' },
-            { num: 47, base: 'write', past: 'wrote', pp: 'written', zh: '寫下，書寫' },
-            { num: 48, base: 'take', past: 'took', pp: 'taken', zh: '拿，取；握' },
-            { num: 49, base: 'feed', past: 'fed', pp: 'fed', zh: '餵(養)；飼(養)' },
-            { num: 50, base: 'blow', past: 'blew', pp: 'blown', zh: '吹，刮' }
-          ],
-          pronouns: [],
-          bonusLabel: 'Numbers',
-          bonusShort: 'Bonus: Numbers',
-          bonus: [
-            { en: 'one', hint: '1' },
-            { en: 'two', hint: '2' },
-            { en: 'three', hint: '3' },
-            { en: 'four', hint: '4' },
-            { en: 'five', hint: '5' },
-            { en: 'six', hint: '6' },
-            { en: 'seven', hint: '7' },
-            { en: 'eight', hint: '8' },
-            { en: 'nine', hint: '9' },
-            { en: 'ten', hint: '10' },
-            { en: 'eleven', hint: '11' },
-            { en: 'twelve', hint: '12' },
-            { en: 'thirteen', hint: '13' },
-            { en: 'fourteen', hint: '14' },
-            { en: 'fifteen', hint: '15' },
-            { en: 'sixteen', hint: '16' },
-            { en: 'seventeen', hint: '17' },
-            { en: 'eighteen', hint: '18' },
-            { en: 'nineteen', hint: '19' },
-            { en: 'twenty', hint: '20' },
-            { en: 'thirty', hint: '30' },
-            { en: 'forty', hint: '40' },
-            { en: 'fifty', hint: '50' },
-            { en: 'sixty', hint: '60' },
-            { en: 'seventy', hint: '70' },
-            { en: 'eighty', hint: '80' },
-            { en: 'ninety', hint: '90' },
-            { en: 'one hundred', hint: '100' }
-          ]
-        },
-        ch6: {
-          label: 'Ch 6',
-          title: 'Travel fun',
-          vocab: [
-            { en: 'take photos with cartoon characters' },
-            { en: 'go on a boat trip' },
-            { en: 'go skiing' },
-            { en: 'explore a cave' },
-            { en: 'visit a chocolate factory' },
-            { en: 'go on a tour at a castle' },
-            { en: 'watch a play at a theatre' },
-            { en: 'visit a temple' },
-            { en: 'visit a fishing village' },
-            { en: 'eat sushi at a fish market' },
-            { en: 'take a ride in a hot-air balloon' },
-            { en: 'roast goose' },
-            { en: 'roast turkey' },
-            { en: 'rice with deep-fried pork chop', hint: 'Japanese' },
-            { en: 'pineapple fried rice', hint: 'Thai' }
-          ],
-          sentences: [
-            "Have you ever been to Thailand? No, I've never been there.",
-            'Have you ever been to Tokyo Disneyland? Yes, I have been there once.',
-            'What did you do in Thailand? I visited a fishing village.',
-            "How many times have you travelled abroad? I've travelled abroad twice.",
-            'This summer, my parents and I stayed at a beautiful beach resort.',
-            'I fell in love with the local food during our stay in Japan.'
-          ],
-          verbs: [
-            { num: 51, base: 'hear', past: 'heard', pp: 'heard', zh: '聽見；聽' },
-            { num: 52, base: 'hit', past: 'hit', pp: 'hit', zh: '打擊' },
-            { num: 53, base: 'hold', past: 'held', pp: 'held', zh: '握著；抓住' },
-            { num: 54, base: 'hurt', past: 'hurt', pp: 'hurt', zh: '受傷' },
-            { num: 55, base: 'keep', past: 'kept', pp: 'kept', zh: '保持' },
-            { num: 56, base: 'know', past: 'knew', pp: 'known', zh: '知道' },
-            { num: 57, base: 'learn', past: 'learnt/learned', pp: 'learnt/learned', zh: '學習；學會' },
-            { num: 58, base: 'leave', past: 'left', pp: 'left', zh: '離開' },
-            { num: 59, base: 'lend', past: 'lent', pp: 'lent', zh: '借' },
-            { num: 60, base: 'lie', past: 'lay', pp: 'lain', zh: '躺' }
-          ],
-          pronouns: [],
-          bonusLabel: 'Food & Drinks',
-          bonusShort: 'Bonus: Food & Drinks',
-          bonus: [
-            { en: 'hamburger', hint: 'Food' },
-            { en: 'French fries', hint: 'Food' },
-            { en: 'fried chicken', hint: 'Food' },
-            { en: 'spaghetti', hint: 'Food' },
-            { en: 'curry beef', hint: 'Food' },
-            { en: 'lemonade', hint: 'Drinks' },
-            { en: 'fruit juice', hint: 'Drinks' },
-            { en: 'coffee', hint: 'Drinks' },
-            { en: 'soft drinks', hint: 'Drinks' },
-            { en: 'tea with milk', hint: 'Drinks' }
-          ]
+      const SUBJECT_ID = 'eng_dictation';
+      if (!window.StudyLoader || !window.StudyData || !window.StudyStorage || !window.StudyUI) {
+        if (window.StudyUI) {
+          StudyUI.renderLoadError({
+            subjectName: 'English Dictation',
+            missingFiles: ['shared/registry.js', 'data/registry.js', 'shared/loader.js'],
+            lang: 'en',
+            replaceContainer: true
+          });
         }
-      };
+        return;
+      }
 
-      const UNIT_ORDER = ['ch4', 'ch5', 'ch6'];
-      const ALL_MODES = ['vocab', 'sentences', 'verbs', 'pronouns', 'bonus'];
-      const MODE_LABELS = {
+      const activeScope = window.StudyScope
+        ? StudyScope.getActiveScope(SUBJECT_ID)
+        : { grade: 'p5', term: 'sem1' };
+      const scopeMeta = (window.StudyScope && StudyScope.describe)
+        ? StudyScope.describe(activeScope)
+        : { gradeEn: 'P5', labelEn: 'P5 · 1st Term' };
+      const loaded = await StudyLoader.loadSubject(SUBJECT_ID, {
+        grade: activeScope.grade,
+        term: activeScope.term,
+        subjectName: 'English Dictation',
+        lang: 'en'
+      });
+      if (!loaded.ok) return;
+
+      const bankSlot = loaded.bank || (window.STUDY_BANK && window.STUDY_BANK[activeScope.grade] && window.STUDY_BANK[activeScope.grade][activeScope.term] && window.STUDY_BANK[activeScope.grade][activeScope.term].eng_dictation);
+      const subjectData = loaded.data;
+      const LESSONS = (Object.keys(subjectData.lessons || {}).length ? subjectData.lessons : (bankSlot && bankSlot.lessons)) || {};
+      const UNIT_ORDER = (subjectData.unitOrder && subjectData.unitOrder.length)
+        ? subjectData.unitOrder
+        : ((bankSlot && bankSlot.unitOrder && bankSlot.unitOrder.length) ? bankSlot.unitOrder : Object.keys(LESSONS));
+      if (!UNIT_ORDER.length) {
+        StudyUI.renderLoadError({
+          subjectName: 'English Dictation',
+          missingFiles: StudyData.getLoadErrors(SUBJECT_ID),
+          lang: 'en',
+          replaceContainer: true
+        });
+        return;
+      }
+
+      const ALL_MODES = (subjectData.config && subjectData.config.ALL_MODES) || ['vocab', 'sentences', 'verbs', 'pronouns', 'bonus'];
+      const MODE_LABELS = (subjectData.config && subjectData.config.MODE_LABELS) || {
         vocab: 'A. Vocabulary',
         sentences: 'B. Sentences',
         verbs: 'C. Verb Table',
@@ -1149,17 +982,34 @@
         bonus: 'Bonus'
       };
 
-      const STORE_KEY = 'p5_eng_dictation_t1_ch4_6_v2';
-      let store = { wrongIds: [] };
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
-        if (saved && typeof saved === 'object') {
-          store.wrongIds = Array.isArray(saved.wrongIds) ? saved.wrongIds : [];
-        }
-      } catch (e) {}
+      // Dynamic scope & unit tabs (supports future stage / term / year packs)
+      const scopes = StudyData.getAvailableScopes(SUBJECT_ID);
+      const scopeEn = (bankSlot && bankSlot.meta && bankSlot.meta.bookLabel) || scopes.labelEn || scopeMeta.labelEn;
+      document.title = `${scopeMeta.gradeEn} English Dictation (${scopeEn})`;
+      const heroTitleEl = document.getElementById('heroTitle');
+      if (heroTitleEl) heroTitleEl.textContent = `${scopeMeta.gradeEn} English Dictation`;
+      const topScopeEl = document.getElementById('topbarScopeLabel');
+      if (topScopeEl) topScopeEl.textContent = `English Dictation (${scopeEn})`;
+      const heroSubEl = document.getElementById('heroSubText');
+      if (heroSubEl) heroSubEl.textContent = `${scopeEn} · Paper Mode · Upload dictation book photo to unlock answers · 2x streak clears Wrong Bank`;
 
-      function saveStore() {
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+      function renderDynamicUnitTabs() {
+        const wrap = document.getElementById('unitTabs');
+        if (!wrap) return;
+        const unitBtns = UNIT_ORDER.map((uKey) => {
+          const l = LESSONS[uKey];
+          return `<button type="button" class="unit-tab" data-unit="${uKey}"><span>${escapeHtml(l.label)}</span><small>${escapeHtml(l.title)}</small></button>`;
+        });
+        const allSub = UNIT_ORDER.length > 1
+          ? `${LESSONS[UNIT_ORDER[0]].label}–${LESSONS[UNIT_ORDER[UNIT_ORDER.length - 1]].label}`
+          : (LESSONS[UNIT_ORDER[0]] ? LESSONS[UNIT_ORDER[0]].label : 'All');
+        unitBtns.push(`<button type="button" class="unit-tab" data-unit="all"><span>All Units</span><small>${escapeHtml(allSub)}</small></button>`);
+        wrap.innerHTML = unitBtns.join('');
+      }
+
+      function getWrongIdSet() {
+        const items = StudyStorage.getWrongItems(SUBJECT_ID);
+        return new Set(items.map((w) => w.id));
       }
 
       function shuffleArr(arr) {
@@ -1172,13 +1022,14 @@
       }
 
       const state = {
-        unit: 'ch4',          // 'ch4' | 'ch5' | 'ch6' | 'all'
-        mode: 'vocab',        // 'vocab' | 'sentences' | 'verbs' | 'pronouns' | 'bonus'
-        specialView: null,    // null | 'wrong'
-        paperPhase: 'dictating', // 'dictating' | 'review'
+        unit: UNIT_ORDER[0],
+        mode: 'vocab',
+        specialView: null,
+        paperPhase: 'dictating',
         uploadedPhotos: [],
         reviewWrongIdx: new Set(),
         reviewSubmitted: false,
+        lastOutcomes: {},
         accent: 'en-GB',
         items: [],
         idx: 0,
@@ -1340,7 +1191,7 @@
           bonus: 'cntBonus'
         };
 
-        const wrongSet = new Set(store.wrongIds);
+        const wrongSet = getWrongIdSet();
         ALL_MODES.forEach(m => {
           const pool = getUnitPool(state.unit, m);
           const count = state.specialView === 'wrong'
@@ -1359,9 +1210,17 @@
         return MODE_LABELS[modeKey];
       }
 
+      function getAllUnitsTitle() {
+        if (!UNIT_ORDER.length) return 'All Units';
+        const first = LESSONS[UNIT_ORDER[0]] && LESSONS[UNIT_ORDER[0]].label;
+        const last = LESSONS[UNIT_ORDER[UNIT_ORDER.length - 1]] && LESSONS[UNIT_ORDER[UNIT_ORDER.length - 1]].label;
+        if (UNIT_ORDER.length > 1 && first && last) return `All Units (${first}–${last})`;
+        return first ? `All Units (${first})` : 'All Units';
+      }
+
       function updateHeaderLabels() {
         const unitTitle = state.unit === 'all'
-          ? 'All Units (Ch 4–6)'
+          ? getAllUnitsTitle()
           : `${LESSONS[state.unit].label} · ${LESSONS[state.unit].title}`;
         document.getElementById('subPanelLabel').textContent = `2. Choose Section in ${unitTitle}`;
 
@@ -1376,7 +1235,8 @@
       function buildQueue() {
         let list = getUnitPool(state.unit, state.mode);
         if (state.specialView === 'wrong') {
-          list = list.filter(it => store.wrongIds.includes(it.id));
+          const wrongSet = getWrongIdSet();
+          list = list.filter(it => wrongSet.has(it.id));
         }
         if (document.getElementById('shuffleChk').checked) {
           list = shuffleArr(list);
@@ -1386,8 +1246,9 @@
       }
 
       function updateWrongBadges() {
-        const n = store.wrongIds.length;
-        document.getElementById('wrongBadge').textContent = `Wrong Bank: ${n}`;
+        const summary = StudyStorage.getSummary(SUBJECT_ID);
+        const n = summary.wrongCount;
+        document.getElementById('wrongBadge').textContent = `Wrong Bank: ${n} · Conquered ${summary.conqueredCount}`;
         document.getElementById('wrongCntBtn').textContent = n;
         const clrBtn = document.getElementById('clearWrongBankBtn');
         if (clrBtn) clrBtn.disabled = n === 0;
@@ -1506,7 +1367,7 @@
 
       function renderPaperReviewList() {
         const listEl = document.getElementById('reviewList');
-        const unitName = state.unit === 'all' ? 'All Units (Ch 4–6)' : `${LESSONS[state.unit].label} · ${LESSONS[state.unit].title}`;
+        const unitName = state.unit === 'all' ? getAllUnitsTitle() : `${LESSONS[state.unit].label} · ${LESSONS[state.unit].title}`;
         document.getElementById('reviewMeta').textContent = `${unitName} · ${getModeDisplayTitle(state.mode)} (${state.items.length} items, in dictation order)`;
 
         const badgeEl = document.getElementById('paperPhotoBadge');
@@ -1515,7 +1376,7 @@
         const previewEl = document.getElementById('paperPhotoPreview');
         if (previewEl) {
           previewEl.innerHTML = state.uploadedPhotos
-            .map((src, i) => `<img class="photo-thumb" src="${src}" alt="Dictation book ${i + 1}" />`)
+            .map((src, i) => `<span class="sp-photo-wrap"><img class="photo-thumb" src="${src}" alt="Dictation book ${i + 1}" /><button type="button" class="sp-photo-del" data-photo-idx="${i}" title="Remove photo" aria-label="Remove photo">✕</button></span>`)
             .join('');
         }
 
@@ -1539,18 +1400,27 @@
             if (parts.length) metaHtml = escapeHtml(parts.join(' · '));
           }
 
+          const existingWrong = StudyStorage.getWrongItem(SUBJECT_ID, item.id);
+          const outcome = state.lastOutcomes[item.id];
+          let streakHtml = '';
+          if (state.reviewSubmitted && outcome) {
+            streakHtml = ' ' + StudyUI.formatMasteryBadge(outcome, 'en').html;
+          } else if (existingWrong) {
+            streakHtml = ` <span class="sp-streak-pill sp-streak-progress">${existingWrong.correctStreak || 0}/${existingWrong.masteryTarget || 2} Mastery</span>`;
+          }
+
           return `
             <div class="review-row${isWrong ? ' is-wrong' : ''}" data-ridx="${idx}">
               <div class="review-left">
                 <div class="review-idx">${idx + 1}</div>
                 <div class="review-content">
-                  <div class="review-answer">${ansHtml}</div>
+                  <div class="review-answer">${ansHtml}${streakHtml}</div>
                   ${metaHtml ? `<div class="review-meta">${metaHtml}</div>` : ''}
                 </div>
               </div>
               <div class="review-controls">
                 <button type="button" class="spk-btn" data-action="speak" data-ridx="${idx}" title="Read aloud" aria-label="Read aloud item ${idx + 1}">🔊</button>
-                <button type="button" class="judge-btn${isWrong ? ' is-wrong' : ''}" data-action="toggle" data-ridx="${idx}">
+                <button type="button" class="judge-btn${isWrong ? ' is-wrong' : ''}" data-action="toggle" data-ridx="${idx}"${state.reviewSubmitted ? ' disabled style="opacity:0.65;cursor:default;"' : ''}>
                   ${isWrong ? '❌ Wrong' : '✅ Correct'}
                 </button>
               </div>
@@ -1562,21 +1432,46 @@
       }
 
       function submitPaperReview() {
-        if (!state.items.length) return;
+        if (!state.items.length || state.reviewSubmitted) return;
         stopAllAudio();
 
         const total = state.items.length;
         const wrongCount = state.reviewWrongIdx.size;
         const correctCount = total - wrongCount;
         const rate = Math.round((correctCount / total) * 100);
+        let conqueredNow = 0;
+        const outcomes = {};
 
         state.items.forEach((item, idx) => {
           const isCorrect = !state.reviewWrongIdx.has(idx);
-          markWrong(item.id, isCorrect);
+          const lessonMeta = LESSONS[item.unit] || {};
+          const res = StudyStorage.recordAnswer(SUBJECT_ID, {
+            id: item.id,
+            legacyId: item.id,
+            isCorrect: isCorrect,
+            grade: lessonMeta.grade || activeScope.grade,
+            term: lessonMeta.term || activeScope.term,
+            stage: lessonMeta.stage || 's2',
+            book: lessonMeta.book || 'T1_Ch4-6',
+            unitKey: item.unit || state.unit,
+            lesson: item.mode,
+            label: item.mode === 'verbs' ? item.base : (item.mode === 'pronouns' ? item.possessive : item.en)
+          });
+          outcomes[item.id] = res;
+          if (res.conquered) conqueredNow += 1;
         });
-        updateCategoryCounts();
 
+        StudyStorage.recordSessionComplete(SUBJECT_ID, {
+          unitKey: `${state.unit}:${state.mode}`,
+          scorePct: rate
+        });
+
+        state.lastOutcomes = outcomes;
         state.reviewSubmitted = true;
+        updateWrongBadges();
+        updateCategoryCounts();
+        renderPaperReviewList();
+
         document.getElementById('sumCorrect').textContent = `${correctCount} / ${total}`;
         document.getElementById('sumWrong').textContent = String(wrongCount);
         document.getElementById('sumRate').textContent = `${rate}%`;
@@ -1584,16 +1479,19 @@
         const noteEl = document.getElementById('summaryNote');
         const wrongBtn = document.getElementById('summaryWrongBtn');
         if (wrongCount === 0) {
-          noteEl.textContent = '🎉 Perfect score! Great job — no wrong items added.';
+          noteEl.textContent = conqueredNow > 0
+            ? `🎉 Perfect score! You conquered ${conqueredNow} item(s) from your Wrong Bank!`
+            : '🎉 Perfect score! Great job — no wrong items added.';
           wrongBtn.style.display = 'none';
         } else {
-          noteEl.textContent = `${wrongCount} wrong ${wrongCount === 1 ? 'item has' : 'items have'} been saved to Wrong Bank for future review.`;
+          noteEl.textContent = `${wrongCount} wrong ${wrongCount === 1 ? 'item has' : 'items have'} been saved to Wrong Bank (get 2 consecutive corrects to clear).`;
           wrongBtn.style.display = 'inline-flex';
         }
 
         const sumCard = document.getElementById('reviewSummaryCard');
         sumCard.classList.add('show');
         sumCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        StudyUI.toast(`Review saved (${rate}%)`, { tone: 'success' });
       }
 
       function getSpeakTextForItem(item, hideAnswer = false) {
@@ -1688,13 +1586,48 @@
         speakEn(txt, scheduleAutoNext);
       }
 
-      function markWrong(id, isOk) {
-        const pos = store.wrongIds.indexOf(id);
-        if (isOk && pos !== -1) store.wrongIds.splice(pos, 1);
-        else if (!isOk && pos === -1) store.wrongIds.push(id);
-        saveStore();
-        updateWrongBadges();
+      function openDictationRefModal() {
+        if (state.paperPhase === 'review' && state.uploadedPhotos.length === 0) {
+          StudyUI.alert({
+            title: 'Reference Locked',
+            message: 'Please upload your dictation book photo first before opening the quick reference.',
+            lang: 'en'
+          });
+          return;
+        }
+        const verbRows = [];
+        const pronRows = [];
+        UNIT_ORDER.forEach((uKey) => {
+          const l = LESSONS[uKey];
+          if (!l) return;
+          (l.verbs || []).forEach((v) => {
+            verbRows.push(`<tr><td>#${v.num || ''}</td><td><strong>${escapeHtml(v.base)}</strong></td><td>${escapeHtml(v.past)}</td><td>${escapeHtml(v.pp)}</td><td>${escapeHtml(v.zh || '')}</td></tr>`);
+          });
+          (l.pronouns || []).forEach((p) => {
+            pronRows.push(`<tr><td><strong>${escapeHtml(p.subject)}</strong></td><td>${escapeHtml(p.refer)}</td><td><strong>${escapeHtml(p.possessive)}</strong></td></tr>`);
+          });
+        });
+
+        StudyUI.openRefModal({
+          title: '📖 Quick Reference (Dictation Study Sheet)',
+          lang: 'en',
+          tabs: [
+            {
+              key: 'verbs',
+              label: 'Verb Table',
+              html: `<table class="sp-ref-table"><thead><tr><th>#</th><th>Base</th><th>Simple Past</th><th>Past Participle</th><th>Meaning</th></tr></thead><tbody>${verbRows.join('')}</tbody></table>`
+            },
+            {
+              key: 'pronouns',
+              label: 'Possessive Pronouns',
+              html: `<table class="sp-ref-table"><thead><tr><th>Subject</th><th>Refer to</th><th>Possessive Pronoun</th></tr></thead><tbody>${pronRows.join('')}</tbody></table>`
+            }
+          ]
+        });
       }
+
+      const openRefBtn = document.getElementById('openDictRefBtn');
+      if (openRefBtn) openRefBtn.addEventListener('click', openDictationRefModal);
 
       const sharedPhotoInputEl = document.getElementById('sharedBookPhotoInput');
 
@@ -1764,16 +1697,25 @@
         renderCurrent(true);
       });
 
-      document.getElementById('clearWrongBankBtn').addEventListener('click', () => {
-        if (!store.wrongIds.length) return;
-        if (!confirm(`Clear all ${store.wrongIds.length} item(s) in Wrong Bank?`)) return;
+      document.getElementById('clearWrongBankBtn').addEventListener('click', async () => {
+        const wrongCount = StudyStorage.getWrongItems(SUBJECT_ID).length;
+        if (!wrongCount) return;
+        const ok = await StudyUI.confirm({
+          title: 'Clear Wrong Bank?',
+          message: `Clear all ${wrongCount} item(s) in Wrong Bank? This cannot be undone.`,
+          detail: 'Tip: Practising Wrong Bank items and getting 2 consecutive corrects removes them automatically.',
+          confirmText: 'Clear All',
+          danger: true,
+          lang: 'en'
+        });
+        if (!ok) return;
         stopAllAudio();
-        store.wrongIds = [];
-        saveStore();
+        StudyStorage.clearWrongItems(SUBJECT_ID);
         state.specialView = null;
         updateWrongBadges();
         syncUnitTabUI();
         renderCurrent(true);
+        StudyUI.toast('Wrong Bank cleared', { tone: 'warn' });
       });
 
       document.getElementById('shuffleBtn').addEventListener('click', () => {
@@ -1833,17 +1775,39 @@
         renderCurrent(false);
       });
 
-      document.getElementById('finishPaperBtn').addEventListener('click', () => {
+      document.getElementById('finishPaperBtn').addEventListener('click', async () => {
         if (!state.items.length) return;
+        const ok = await StudyUI.confirm({
+          title: 'Finish & Self-Check?',
+          message: `Have you finished writing all ${state.items.length} item(s) on paper?`,
+          detail: 'Next, upload a photo of your dictation book to unlock the answer key.',
+          confirmText: 'Finish & Upload Photo',
+          lang: 'en'
+        });
+        if (!ok) return;
         stopAllAudio();
         state.paperPhase = 'review';
         state.reviewWrongIdx = new Set();
         state.reviewSubmitted = false;
+        state.lastOutcomes = {};
         renderPaperStage();
       });
 
       document.getElementById('triggerBookPhotoBtn').addEventListener('click', openBookPhotoPicker);
       document.getElementById('addMorePaperPhotoBtn').addEventListener('click', openBookPhotoPicker);
+
+      const paperPhotoPreviewEl = document.getElementById('paperPhotoPreview');
+      if (paperPhotoPreviewEl) {
+        paperPhotoPreviewEl.addEventListener('click', (e) => {
+          const delBtn = e.target.closest('.sp-photo-del');
+          if (!delBtn) return;
+          const pidx = parseInt(delBtn.dataset.photoIdx, 10);
+          if (!Number.isNaN(pidx) && pidx >= 0 && pidx < state.uploadedPhotos.length) {
+            state.uploadedPhotos.splice(pidx, 1);
+            renderPaperStage();
+          }
+        });
+      }
 
       document.getElementById('backFromGateToPaperBtn').addEventListener('click', () => {
         stopAllAudio();
@@ -1866,6 +1830,7 @@
         if (btn.dataset.action === 'speak') {
           speakEn(getSpeakTextForItem(state.items[ridx], false));
         } else if (btn.dataset.action === 'toggle') {
+          if (state.reviewSubmitted) return;
           if (state.reviewWrongIdx.has(ridx)) {
             state.reviewWrongIdx.delete(ridx);
           } else {
@@ -1881,12 +1846,22 @@
 
       document.getElementById('confirmReviewBtn').addEventListener('click', submitPaperReview);
 
-      function restartPaperPractice() {
+      async function restartPaperPractice() {
+        if (state.paperPhase === 'review' && state.uploadedPhotos.length > 0 && !state.reviewSubmitted) {
+          const ok = await StudyUI.confirm({
+            title: 'Review Not Saved',
+            message: 'Restart dictation without saving your self-check results?',
+            confirmText: 'Restart',
+            lang: 'en'
+          });
+          if (!ok) return;
+        }
         stopAllAudio();
         state.paperPhase = 'dictating';
         state.uploadedPhotos = [];
         state.reviewWrongIdx = new Set();
         state.reviewSubmitted = false;
+        state.lastOutcomes = {};
         renderCurrent(true);
       }
 
@@ -1900,10 +1875,12 @@
         state.uploadedPhotos = [];
         state.reviewWrongIdx = new Set();
         state.reviewSubmitted = false;
+        state.lastOutcomes = {};
         syncUnitTabUI();
         renderCurrent(true);
       });
 
+      renderDynamicUnitTabs();
       syncUnitTabUI();
       updateWrongBadges();
       renderCurrent(true);
