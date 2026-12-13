@@ -2,18 +2,14 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="robots" content="noindex, nofollow">
   <title>中文練習本</title>
   <link rel="stylesheet" href="shared/ui.css" />
+  <link rel="stylesheet" href="shared/workbook-common.css" />
   <style>
-    /* Theme tokens inherited from shared/ui.css */
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
     html, body {
       margin: 0;
       padding: 0;
@@ -34,18 +30,6 @@
       flex-direction: column;
     }
 
-    .screen {
-      display: none;
-      flex-direction: column;
-      flex: 1;
-      gap: 16px;
-    }
-
-    .screen.active {
-      display: flex;
-    }
-
-    /* 頂部語音與速查列 */
     .voice-bar {
       display: flex;
       align-items: center;
@@ -69,22 +53,6 @@
       gap: 6px;
     }
 
-    .voice-bar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .voice-switch {
-      display: inline-flex;
-      background: var(--bg-soft);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
-      gap: 4px;
-    }
-
     .voice-lang-btn {
       border: none;
       background: transparent;
@@ -96,12 +64,6 @@
       cursor: pointer;
       transition: all 0.15s ease;
       white-space: nowrap;
-    }
-
-    .voice-lang-btn.active {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(43, 138, 132, 0.25);
     }
 
     .notes-open-btn {
@@ -116,11 +78,6 @@
       transition: transform 0.12s ease;
     }
 
-    .notes-open-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Hero 橫幅 */
     .hero {
       background: linear-gradient(135deg, #5D7E6A 0%, #73937F 100%);
       color: #F8FAF7;
@@ -161,15 +118,6 @@
       font-weight: 700;
     }
 
-    /* 通用卡片 */
-    .card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-
     .section-title {
       font-size: 1.08rem;
       font-weight: 900;
@@ -180,7 +128,6 @@
       gap: 8px;
     }
 
-    /* 儀表板統計 */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -213,7 +160,6 @@
       margin-top: 3px;
     }
 
-    /* 分課複選面板 */
     .quick-select-bar {
       display: flex;
       flex-wrap: wrap;
@@ -368,7 +314,6 @@
       line-height: 1.35;
     }
 
-    /* 選項膠囊列 */
     .control-row {
       display: flex;
       flex-wrap: wrap;
@@ -405,13 +350,6 @@
       transition: all 0.15s ease;
     }
 
-    .pill-btn.selected {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
-    /* 按鈕樣式 */
     .action-row {
       display: flex;
       flex-wrap: wrap;
@@ -434,7 +372,6 @@
       gap: 8px;
     }
 
-    .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .btn-primary {
@@ -450,18 +387,6 @@
       flex: 0 1 auto;
     }
 
-    .btn-outline {
-      background: #fff;
-      color: var(--primary-dark);
-      border: 2px solid var(--primary);
-    }
-
-    .btn-soft {
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 2px solid var(--border);
-    }
-
     .btn-danger-soft {
       background: var(--error-bg);
       color: var(--error);
@@ -470,7 +395,6 @@
       padding: 8px 14px;
     }
 
-    /* 作答頁頂部進度列 */
     .quiz-top {
       display: flex;
       align-items: center;
@@ -499,13 +423,6 @@
       border-radius: 999px;
       overflow: hidden;
       border: 1px solid var(--border);
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #5D7E6A, #73937F);
-      width: 0%;
-      transition: width 0.25s ease;
     }
 
     .q-meta {
@@ -571,7 +488,6 @@
       font-weight: 600;
     }
 
-    /* 閱讀理解篇章卡片 */
     .passage-box {
       background: #EDF2EC;
       border: 2px solid #D2DDD0;
@@ -618,7 +534,6 @@
       margin-right: 4px;
     }
 
-    /* 1. 供詞填充 Wordbank */
     .wb-sentence {
       font-size: 1.1rem;
       line-height: 2.15;
@@ -647,23 +562,6 @@
       transition: all 0.15s ease;
     }
 
-    .wb-blank.active-slot {
-      background: var(--primary-light);
-      box-shadow: 0 0 0 3px rgba(43, 138, 132, 0.2);
-    }
-
-    .wb-blank.correct {
-      background: var(--success-bg);
-      border-color: var(--success);
-      color: var(--success);
-    }
-
-    .wb-blank.wrong {
-      background: var(--error-bg);
-      border-color: var(--error);
-      color: var(--error);
-    }
-
     .wb-pool {
       display: flex;
       flex-wrap: wrap;
@@ -682,13 +580,6 @@
       transition: all 0.15s ease;
     }
 
-    .wb-chip.used {
-      opacity: 0.35;
-      border-style: dashed;
-      pointer-events: none;
-    }
-
-    /* 2. 不供詞填充 / 標點填空 */
     .fill-list {
       display: flex;
       flex-direction: column;
@@ -728,19 +619,6 @@
       box-shadow: 0 0 0 3px rgba(43, 138, 132, 0.15);
     }
 
-    .text-input.correct {
-      border-color: var(--success);
-      background: var(--success-bg);
-      color: var(--success);
-    }
-
-    .text-input.wrong {
-      border-color: var(--error);
-      background: var(--error-bg);
-      color: var(--error);
-    }
-
-    /* 3. 分類題 */
     .classify-buckets {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
@@ -758,11 +636,6 @@
       transition: all 0.15s ease;
     }
 
-    .bucket.ready-drop {
-      border-color: var(--accent);
-      background: var(--accent-light);
-    }
-
     .bucket-title {
       font-size: 0.96rem;
       font-weight: 900;
@@ -771,21 +644,6 @@
       text-align: center;
       padding-bottom: 6px;
       border-bottom: 1.5px solid var(--border);
-    }
-
-    .bucket-items {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .classify-pool {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 12px;
-      background: var(--bg-soft);
-      border-radius: 14px;
     }
 
     .c-chip {
@@ -817,7 +675,6 @@
       color: var(--error);
     }
 
-    /* 4. 配對題 */
     .match-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -884,7 +741,6 @@
       flex-shrink: 0;
     }
 
-    /* 5. 多項選擇題 */
     .mcq-list {
       display: flex;
       flex-direction: column;
@@ -944,7 +800,6 @@
       flex-shrink: 0;
     }
 
-    /* 6. 改寫／續寫／短答自評 */
     .textarea-input {
       width: 100%;
       min-height: 92px;
@@ -981,7 +836,6 @@
       flex-wrap: wrap;
     }
 
-    /* 即時批改回饋框 */
     .feedback-box {
       display: none;
       margin-top: 14px;
@@ -992,8 +846,8 @@
       line-height: 1.65;
     }
 
-    .feedback-box.show { display: block; }
     .feedback-box.ok { background: var(--success-bg); border-color: var(--success); color: #195434; }
+
     .feedback-box.no { background: var(--error-bg); border-color: var(--error); color: #8A1E1E; }
 
     .feedback-title {
@@ -1002,7 +856,6 @@
       margin-bottom: 4px;
     }
 
-    /* 結算頁 */
     .score-circle {
       width: 132px;
       height: 132px;
@@ -1046,9 +899,9 @@
     }
 
     .review-item.ok { border-left: 6px solid var(--success); }
+
     .review-item.no { border-left: 6px solid var(--error); background: #FFF8F8; }
 
-    /* 速查筆記彈窗 */
     .modal-bg {
       display: none;
       position: fixed;
@@ -1119,12 +972,6 @@
       white-space: nowrap;
     }
 
-    .note-tab.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #fff;
-    }
-
     .modal-body {
       padding: 16px 20px;
       overflow-y: auto;
@@ -1164,7 +1011,6 @@
       color: var(--primary-dark);
     }
 
-    /* 校內測驗模擬卷專區 */
     .mock-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -1238,7 +1084,6 @@
       border-radius: 10px;
     }
 
-    /* 計時器 */
     .timer-pill {
       display: none;
       align-items: center;
@@ -1254,7 +1099,6 @@
 
     .timer-pill.show { display: inline-flex; }
 
-    /* 新題型 1：錯別字改正 */
     .typo-box {
       background: #EDF2EC;
       border: 2px solid var(--border);
@@ -1310,7 +1154,6 @@
       font-size: 0.96rem;
     }
 
-    /* 新題型 2：排句成段 / 重組句子 */
     .order-slots {
       background: #EDF2EC;
       border: 2px dashed var(--primary);
@@ -1346,8 +1189,11 @@
     }
 
     .order-card:hover { border-color: var(--primary); }
+
     .order-card.placed { border-color: var(--secondary); background: var(--secondary-light); }
+
     .order-card.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+
     .order-card.wrong { border-color: var(--error); background: var(--error-bg); color: var(--error); }
 
     .order-num {
@@ -1364,7 +1210,6 @@
       flex-shrink: 0;
     }
 
-    /* 新題型 3：非連續性文本圖表與 ○× 判斷 */
     .chart-card {
       background: #EDF2EC;
       border: 2px solid #D2DDD0;
@@ -1433,10 +1278,11 @@
     }
 
     .tf-btn.selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+
     .tf-btn.correct { background: var(--success); border-color: var(--success); color: #fff; }
+
     .tf-btn.wrong { background: var(--error); border-color: var(--error); color: #fff; }
 
-    /* 新題型 4：聆聽播放器卡片 */
     .audio-card {
       background: linear-gradient(135deg, #E8F4F5 0%, #F4FAFB 100%);
       border: 2px solid #B6D8DD;
@@ -1469,7 +1315,6 @@
 
     .audio-transcript.show { display: block; }
 
-    /* 字數計數器（20字串句 / 25字問答） */
     .char-counter {
       font-size: 0.84rem;
       font-weight: 800;
@@ -1480,9 +1325,6 @@
     }
 
     .char-counter.ok { color: var(--success); }
-
-    /* A4 列印樣式 */
-    #printSheet { display: none; }
 
     @media print {
       body { background: #fff !important; color: #000 !important; }
@@ -1575,9 +1417,6 @@
       }
     }
 
-    /* ==========================================
-       v3 新增：首頁 5 格橫向分頁標籤（單元四～延伸一＋模擬卷專區）
-       ========================================== */
     .home-tabs {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
@@ -1659,11 +1498,6 @@
       display: block;
     }
 
-    @keyframes tabFadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
     @media (max-width: 680px) {
       .home-tabs {
         grid-template-columns: repeat(3, 1fr);
@@ -1677,9 +1511,6 @@
       }
     }
 
-    /* ==========================================
-       v4 新增：精簡課次卡片、Segmented Control 設定列與底部固定開始列
-       ========================================== */
     .lesson-chip {
       padding: 10px 12px;
       gap: 4px;
@@ -1692,7 +1523,6 @@
       overflow: hidden;
     }
 
-    /* 緊湊設定列（Segmented Control） */
     .control-row.settings-compact-grid {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
@@ -1716,14 +1546,6 @@
       border-radius: 14px;
       padding: 4px;
       gap: 4px;
-    }
-
-    #countPills {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    #modePills {
-      grid-template-columns: repeat(2, 1fr);
     }
 
     .settings-compact-grid .pill-btn {
@@ -1753,11 +1575,6 @@
       background: var(--exam);
       color: #FFFFFF;
       box-shadow: 0 2px 8px rgba(45, 106, 159, 0.25);
-    }
-
-    /* 首頁底部固定操作列（開始練習 + 重練錯題 + 列印 A4） */
-    #homeScreen {
-      padding-bottom: 8px;
     }
 
     .home-cta-row {
@@ -1809,18 +1626,6 @@
       }
     }
 
-    /* ==========================================
-       v5 新增：作答畫面沉浸化（收起頂部語音列＋平板橫向閱讀／圖表左文右題並排）
-       ========================================== */
-    body.in-quiz-mode .voice-bar {
-      display: none;
-    }
-
-    body.in-quiz-mode .app {
-      padding-top: 10px;
-      padding-bottom: 20px;
-    }
-
     .quiz-quick-actions {
       display: inline-flex;
       align-items: center;
@@ -1844,32 +1649,10 @@
       transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
     }
 
-    .quiz-quick-btn:active {
-      transform: scale(0.96);
-    }
-
-    .quiz-quick-btn:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-    }
-
-    .quiz-quick-btn.notes-quick {
-      border-color: var(--accent);
-      background: var(--accent-light);
-      color: #9A5F47;
-    }
-
-    .q-body-layout,
-    .q-main-col {
-      display: flex;
-      flex-direction: column;
-    }
-
     #passageArea:empty {
       display: none;
     }
 
-    /* 平板橫向 / 寬螢幕：閱讀理解篇章與非連續性圖表自動「左文／表、右作答」並排 */
     @media (min-width: 900px) {
       .app.reading-wide {
         max-width: 1200px;
@@ -1895,26 +1678,6 @@
       }
     }
 
-    .hub-back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      text-decoration: none;
-      background: var(--bg-soft);
-      color: var(--primary-dark);
-      border: 2px solid var(--border);
-      border-radius: 11px;
-      padding: 6px 11px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-    .hub-back-link:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
-    }
-
     .pause-btn {
       border: 2px solid var(--accent);
       background: var(--accent-light);
@@ -1925,11 +1688,6 @@
       border-radius: 10px;
       cursor: pointer;
       display: none;
-    }
-    .pause-btn.show {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
     }
   </style>
 </head>
@@ -2044,8 +1802,8 @@
               <div class="mock-title">單元四＋單元五綜合測驗模擬卷</div>
               <div class="mock-desc">第 11–16 課｜形近字與錯別字、粵語讀音、條件複句、對偶修辭、排句成段、20字兩詞串句、25字課文問答與閱讀理解</div>
               <div class="mock-actions">
-                <button class="btn btn-primary" onclick="startMockExam('mock1')">📝 開始模擬考</button>
-                <button class="btn btn-outline" onclick="printMockExam('mock1')">🖨️ 列印試卷</button>
+                <button class="btn btn-primary" data-mock-start="mock1">📝 開始模擬考</button>
+                <button class="btn btn-outline" data-mock-print="mock1">🖨️ 列印試卷</button>
               </div>
             </div>
 
@@ -2057,8 +1815,8 @@
               <div class="mock-title">單元六＋延伸一綜合測驗模擬卷</div>
               <div class="mock-desc">第 17–20 課＋延伸一｜錯別字改正、粵語多音字、引號標點、說明方法與順序、排句成段、非連續性圖表 ○×、25字問答與閱讀</div>
               <div class="mock-actions">
-                <button class="btn btn-primary" onclick="startMockExam('mock2')">📝 開始模擬考</button>
-                <button class="btn btn-outline" onclick="printMockExam('mock2')">🖨️ 列印試卷</button>
+                <button class="btn btn-primary" data-mock-start="mock2">📝 開始模擬考</button>
+                <button class="btn btn-outline" data-mock-print="mock2">🖨️ 列印試卷</button>
               </div>
             </div>
 
@@ -2070,8 +1828,8 @@
               <div class="mock-title" id="mockListenTitle">聆聽測驗模擬卷</div>
               <div class="mock-desc">內建粵語／普通話錄音播報《中華飲食與大自然智慧》分享會，5 道核心細節與道理推理題，交卷後可展開完整文稿核對</div>
               <div class="mock-actions">
-                <button class="btn btn-secondary" onclick="startMockExam('mock_listen')">🎧 開始聆聽考</button>
-                <button class="btn btn-outline" onclick="printMockExam('mock_listen')">🖨️ 列印試卷</button>
+                <button class="btn btn-secondary" data-mock-start="mock_listen">🎧 開始聆聽考</button>
+                <button class="btn btn-outline" data-mock-print="mock_listen">🖨️ 列印試卷</button>
               </div>
             </div>
           </div>
@@ -2184,6 +1942,7 @@
   <script src="shared/tts.js"></script>
   <script src="shared/storage.js"></script>
   <script src="shared/ui.js"></script>
+  <script src="shared/workbook-utils.js"></script>
   <script>
     (async function () {
     const SUBJECT_ID = 'chinese';
@@ -2255,14 +2014,7 @@
     let session = null;
     let curState = {};
 
-    function shuffle(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
+    function shuffle(arr) { return window.StudyWorkbook ? StudyWorkbook.shuffle(arr) : arr.slice(); }
 
     // =========================================================================
     // 5. 語音朗讀引擎（共用 StudyTTS）
@@ -2421,7 +2173,7 @@
         const allInGroup = group.lessons.every(l => selectedLessons.has(l.key));
         const head = document.createElement('div');
         head.className = 'lg-head';
-        head.innerHTML = `<div class="lg-title">${group.title}</div>`;
+        head.innerHTML = `<div class="lg-title">${esc(group.title)}</div>`;
 
         const toggleBtn = document.createElement('button');
         toggleBtn.className = 'lg-toggle-btn' + (allInGroup ? ' all-on' : '');
@@ -2525,7 +2277,7 @@
       if (el) el.classList.remove('show');
     }
 
-    window.startMockExam = function(mockKey) {
+    function startMockExam(mockKey) {
       const cfg = MOCK_EXAMS[mockKey];
       if (!cfg) return;
       const qMap = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
@@ -2543,7 +2295,7 @@
       renderQuestion();
     };
 
-    window.printMockExam = function(mockKey) {
+    function printMockExam(mockKey) {
       const cfg = MOCK_EXAMS[mockKey];
       if (!cfg) return;
       const qMap = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
@@ -2578,7 +2330,7 @@
           <div class="passage-box">
             <div class="passage-title">
               <span>📄 閱讀篇章：《${ps.title}》</span>
-              <button class="speak-btn" style="padding:3px 9px;font-size:0.78rem;" onclick="speakPassage('${q.passageKey}')">🔊 朗讀文章</button>
+              <button class="speak-btn" style="padding:3px 9px;font-size:0.78rem;" data-speak-passage="${esc(q.passageKey)}">🔊 朗讀文章</button>
             </div>
             ${ps.paragraphs.map((p, i) => `<p class="passage-p"><span class="p-num">${i + 1}</span>${p}</p>`).join('')}
           </div>`;
@@ -2612,7 +2364,7 @@
       syncImmersiveLayout();
     }
 
-    window.speakPassage = function(key) {
+    function speakPassage(key) {
       const ps = PASSAGES[key];
       if (ps) speakText(ps.title + '。' + ps.paragraphs.join('。'));
     };
@@ -2731,7 +2483,7 @@
         q.buckets.forEach((bTitle, bIdx) => {
           const bDiv = document.createElement('div');
           bDiv.className = 'bucket' + (curState.selectedItemId !== null && !curState.submitted ? ' ready-drop' : '');
-          bDiv.innerHTML = `<div class="bucket-title">${bTitle}</div><div class="bucket-items"></div>`;
+          bDiv.innerHTML = `<div class="bucket-title">${esc(bTitle)}</div><div class="bucket-items"></div>`;
           const inner = bDiv.querySelector('.bucket-items');
           curState.items.filter(it => it.assigned === bIdx).forEach(it => {
             const chip = document.createElement('button');
@@ -2818,7 +2570,7 @@
             const isOk = pairedR !== null && curState.rightShuffled[pairedR].origIdx === q.answerMap[lIdx];
             btn.classList.add(isOk ? 'correct' : 'wrong');
           }
-          btn.innerHTML = `<span>${lIdx + 1}. ${lText}</span>` + (pairedR !== null ? `<span class="pair-tag">配 ${String.fromCharCode(65 + pairedR)}</span>` : '');
+          btn.innerHTML = `<span>${lIdx + 1}. ${esc(lText)}</span>` + (pairedR !== null ? `<span class="pair-tag">配 ${String.fromCharCode(65 + pairedR)}</span>` : '');
           btn.onclick = () => {
             if (curState.submitted) return;
             curState.activeLeft = lIdx;
@@ -2837,7 +2589,7 @@
             const isOk = rObj.origIdx === q.answerMap[linkedL];
             btn.classList.add(isOk ? 'correct' : 'wrong');
           }
-          btn.innerHTML = `<span>${String.fromCharCode(65 + rIdx)}. ${rObj.text}</span>` + (linkedL !== -1 ? `<span class="pair-tag">第 ${linkedL + 1} 項</span>` : '');
+          btn.innerHTML = `<span>${String.fromCharCode(65 + rIdx)}. ${esc(rObj.text)}</span>` + (linkedL !== -1 ? `<span class="pair-tag">第 ${linkedL + 1} 項</span>` : '');
           btn.onclick = () => {
             if (curState.submitted || curState.activeLeft === null) return;
             const prevL = curState.pairs.findIndex(p => p === rIdx);
@@ -2875,7 +2627,7 @@
             if (cObj.origIdx === q.answer) btn.classList.add('correct');
             else if (curState.selectedIdx === i) btn.classList.add('wrong');
           }
-          btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${cObj.text}</span>`;
+          btn.innerHTML = `<span class="opt-letter">${letters[i]}</span><span>${esc(cObj.text)}</span>`;
           btn.onclick = () => {
             if (curState.submitted) return;
             curState.selectedIdx = i;
@@ -3003,7 +2755,7 @@
               btn.classList.remove('placed');
               btn.classList.add(item.origIdx === pos ? 'correct' : 'wrong');
             }
-            btn.innerHTML = `<span class="order-num">${pos + 1}</span><span>${item.text}</span>`;
+            btn.innerHTML = `<span class="order-num">${pos + 1}</span><span>${esc(item.text)}</span>`;
             btn.onclick = () => {
               if (curState.submitted) return;
               curState.placed.splice(pos, 1);
@@ -3018,7 +2770,7 @@
         curState.pool.filter(it => !placedSet.has(it.origIdx)).forEach(item => {
           const btn = document.createElement('button');
           btn.className = 'order-card';
-          btn.innerHTML = `<span class="order-num" style="background:var(--secondary);">＋</span><span>${item.text}</span>`;
+          btn.innerHTML = `<span class="order-num" style="background:var(--secondary);">＋</span><span>${esc(item.text)}</span>`;
           btn.onclick = () => {
             if (curState.submitted) return;
             curState.placed.push(item);
@@ -3057,7 +2809,7 @@
         q.statements.forEach((st, idx) => {
           const row = document.createElement('div');
           row.className = 'tf-row';
-          row.innerHTML = `<span>${st.text}</span>`;
+          row.innerHTML = `<span>${esc(st.text)}</span>`;
           const btns = document.createElement('div');
           btns.className = 'tf-btns';
 
@@ -3457,7 +3209,7 @@
           body += shufS.map((s, i) => `<div>（　）${letters[i]}. ${s}</div>`).join('');
         } else if (q.type === 'noncont') {
           body += `<table class="ps-table"><tr>${q.tableHeaders.map(h => `<th>${h}</th>`).join('')}</tr>${q.tableRows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
-          body += q.statements.map(st => `<div style="margin-top:4px;">${st.text}　（　○ ／ ×　）</div>`).join('');
+          body += q.statements.map(st => `<div style="margin-top:4px;">${esc(st.text)}　（　○ ／ ×　）</div>`).join('');
         }
 
         html += `
@@ -3547,6 +3299,15 @@
     activateHomeTab(activeHomeTab);
     syncQuizVoiceQuickBtn();
     syncImmersiveLayout();
+
+      document.addEventListener('click', (e) => {
+        const startBtn = e.target.closest('[data-mock-start]');
+        if (startBtn) { startMockExam(startBtn.dataset.mockStart); return; }
+        const printBtn = e.target.closest('[data-mock-print]');
+        if (printBtn) { printMockExam(printBtn.dataset.mockPrint); return; }
+        const speakBtn = e.target.closest('[data-speak-passage]');
+        if (speakBtn) { speakPassage(speakBtn.dataset.speakPassage); }
+      });
     })();
   </script>
 </body>

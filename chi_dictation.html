@@ -3,17 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="robots" content="noindex, nofollow" />
   <title>中文默書助手</title>
   <link rel="stylesheet" href="shared/ui.css" />
+  <link rel="stylesheet" href="shared/workbook-common.css" />
   <style>
-    /* Theme tokens inherited from shared/ui.css */
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
     html, body {
       margin: 0;
       padding: 0;
@@ -31,30 +27,6 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-    }
-
-    .topbar {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      box-shadow: 0 3px 10px rgba(42, 53, 53, 0.05);
-    }
-
-    .hub-link {
-      text-decoration: none;
-      background: var(--bg-soft);
-      color: var(--primary-dark);
-      border: 2px solid var(--border);
-      border-radius: 11px;
-      padding: 6px 12px;
-      font-size: 0.88rem;
-      font-weight: 800;
     }
 
     .lang-switch {
@@ -80,39 +52,6 @@
     .lang-btn.active {
       background: var(--primary);
       color: #fff;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #5D7E6A 0%, #73937F 100%);
-      color: #F8FAF7;
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      box-shadow: var(--shadow);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(1.35rem, 3.4vw, 1.85rem);
-      font-weight: 900;
-    }
-
-    .hero-sub {
-      font-size: 0.9rem;
-      opacity: 0.94;
-      font-weight: 700;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
     }
 
     .section-title {
@@ -217,29 +156,9 @@
       font-family: inherit;
     }
 
-    .btn:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-accent { background: var(--accent); color: #fff; }
-    .btn-soft { background: var(--bg-soft); color: var(--text-main); border: 2px solid var(--border); }
-    .btn-outline { background: #fff; color: var(--primary-dark); border: 2px solid var(--primary); }
     .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--error-bg); color: var(--error); border: 2px solid #E7A8A8; }
-    .btn-danger:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-active-pill { background: var(--accent); color: #fff; border: 2px solid var(--accent); }
 
-    .ctrl-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 14px;
-      padding: 10px 12px;
-      background: #EDF2EC;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      font-size: 0.88rem;
-      font-weight: 800;
-    }
+    .btn-active-pill { background: var(--accent); color: #fff; border: 2px solid var(--accent); }
 
     .ctrl-bar select {
       border: 1.5px solid var(--border);
@@ -332,7 +251,6 @@
       font-weight: 900;
     }
 
-    /* 上傳默書簿照片解鎖區 */
     .upload-gate-card {
       background: #EDF2EC;
       border: 2.5px dashed var(--accent);
@@ -605,7 +523,9 @@
   <script src="data/registry.js"></script>
   <script src="shared/loader.js"></script>
   <script src="shared/storage.js"></script>
+  <script src="shared/tts.js"></script>
   <script src="shared/ui.js"></script>
+  <script src="shared/workbook-utils.js"></script>
   <script src="shared/scope-switcher.js"></script>
   <script>
     (async function () {
@@ -825,14 +745,7 @@
           }));
       }
 
-      function shuffleArr(arr) {
-        const a = arr.slice();
-        for (let i = a.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [a[i], a[j]] = [a[j], a[i]];
-        }
-        return a;
-      }
+      function shuffleArr(arr) { return window.StudyWorkbook ? StudyWorkbook.shuffle(arr) : arr.slice(); }
 
       function getActiveDeck() {
         return DECKS.find(d => d.id === activeDeckId) || DECKS[0];
@@ -1377,12 +1290,16 @@
         const files = Array.from(e.target.files || []).filter(f => f.type.startsWith('image/'));
         if (!files.length) return;
 
-        Promise.all(files.map(file => new Promise((resolve) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-          reader.onerror = () => resolve('');
-          reader.readAsDataURL(file);
-        }))).then(results => {
+        Promise.all(files.map(file => (
+          window.StudyWorkbook && typeof StudyWorkbook.compressImageFile === 'function'
+            ? StudyWorkbook.compressImageFile(file, { maxEdge: 1280, quality: 0.78 })
+            : new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
+                reader.onerror = () => resolve('');
+                reader.readAsDataURL(file);
+              })
+        ))).then(results => {
           const valid = results.filter(Boolean);
           if (valid.length) {
             state.uploadedPhotos = state.uploadedPhotos.concat(valid);

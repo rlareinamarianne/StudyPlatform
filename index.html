@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="robots" content="noindex, nofollow">
   <title>學習平台</title>
   <link rel="stylesheet" href="shared/ui.css" />
@@ -321,8 +323,10 @@
   <script src="shared/scope-switcher.js"></script>
   <script src="shared/storage.js"></script>
   <script src="shared/ui.js"></script>
+  <script src="shared/workbook-utils.js"></script>
   <script>
     (function () {
+      if (window.StudyWorkbook) StudyWorkbook.registerSW();
       'use strict';
 
       if (!window.StudyStorage || !window.StudyUI) {

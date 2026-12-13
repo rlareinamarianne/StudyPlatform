@@ -2,111 +2,14 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#4f46e5" />
+  <link rel="manifest" href="manifest.json" />
   <meta name="robots" content="noindex, nofollow">
   <title>數學練習本</title>
   <link rel="stylesheet" href="shared/ui.css" />
+  <link rel="stylesheet" href="shared/workbook-common.css" />
   <style>
-    /* Theme tokens inherited from shared/ui.css */
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
-      min-height: 100dvh;
-      touch-action: manipulation;
-    }
-
-    .app {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 16px 16px 28px;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .screen {
-      display: none;
-      flex-direction: column;
-      flex: 1;
-      gap: 16px;
-    }
-
-    .screen.active {
-      display: flex;
-    }
-
-    /* 頂部語言切換列 */
-    .voice-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 3px 10px rgba(42, 53, 53, 0.05);
-    }
-
-    .voice-bar-label {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--primary-dark);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .voice-switch {
-      display: inline-flex;
-      background: var(--bg-soft);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 3px;
-      gap: 4px;
-    }
-
-    .voice-lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      font-weight: 800;
-      padding: 8px 13px;
-      border-radius: 9px;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .voice-lang-btn.active {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 2px 6px rgba(43, 138, 132, 0.25);
-    }
-
-    /* 首頁 Hero 與卡片 */
-    .hero {
-      background: linear-gradient(135deg, #5D7E6A 0%, #73937F 100%);
-      color: #F8FAF7;
-      border-radius: var(--radius);
-      padding: 24px 26px;
-      box-shadow: var(--shadow);
-      text-align: center;
-    }
-
     .hero h1 {
       margin: 0 0 8px;
       font-size: clamp(1.5rem, 4vw, 2.15rem);
@@ -119,14 +22,6 @@
       opacity: 0.95;
     }
 
-    .card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
     .section-title {
       font-size: 1.18rem;
       font-weight: 800;
@@ -135,30 +30,6 @@
       display: flex;
       align-items: center;
       gap: 8px;
-    }
-
-    /* 階段分組樣式 */
-    .stage-group {
-      margin-bottom: 18px;
-      padding: 14px;
-      border-radius: 16px;
-      background: #EDF2EC;
-      border: 2px solid #D2DDD0;
-    }
-
-    .stage-group:last-child {
-      margin-bottom: 0;
-    }
-
-    .stage-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 2px dashed #D2DDD0;
     }
 
     .stage-title {
@@ -195,26 +66,6 @@
       color: var(--text-main);
     }
 
-    .unit-btn:active, .count-btn:active {
-      transform: scale(0.98);
-    }
-
-    .unit-btn.selected, .count-btn.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-
-    .unit-btn.review-btn {
-      border-style: dashed;
-      background: #FFFDF5;
-    }
-
-    .unit-btn.review-btn.selected {
-      border-style: solid;
-      border-color: var(--accent);
-      background: var(--accent-light);
-    }
-
     .unit-badge {
       display: inline-block;
       font-size: 0.82rem;
@@ -224,21 +75,6 @@
       padding: 3px 10px;
       border-radius: 999px;
       margin-bottom: 6px;
-    }
-
-    .unit-btn.selected .unit-badge {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .unit-btn.review-btn .unit-badge {
-      background: #F7E1C4;
-      color: #8C4B0C;
-    }
-
-    .unit-btn.review-btn.selected .unit-badge {
-      background: var(--accent);
-      color: #fff;
     }
 
     .unit-name {
@@ -286,10 +122,6 @@
       background: var(--primary-dark);
     }
 
-    .primary-cta:active {
-      transform: scale(0.985);
-    }
-
     .secondary-cta {
       background: var(--bg-soft);
       color: var(--text-main);
@@ -299,62 +131,6 @@
       font-size: 1.12rem;
       font-weight: 700;
       cursor: pointer;
-    }
-
-    /* 測驗頂部列 */
-    .quiz-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 12px 14px;
-    }
-
-    .back-btn {
-      background: var(--bg-soft);
-      border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .progress-wrap {
-      flex: 1;
-      min-width: 160px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      gap: 8px;
-    }
-
-    .progress-bar {
-      height: 12px;
-      background: var(--bg-soft);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #5D7E6A, #73937F);
-      border-radius: 999px;
-      transition: width 0.25s ease;
     }
 
     .combo-pill {
@@ -395,17 +171,6 @@
       50% { transform: scale(1.22) rotate(12deg); }
     }
 
-    .score-pill {
-      background: var(--accent-light);
-      color: #9A5513;
-      border: 2px solid #F0C999;
-      border-radius: 14px;
-      padding: 8px 13px;
-      font-size: 1rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
     .retry-banner {
       display: none;
       align-items: center;
@@ -419,30 +184,6 @@
       font-size: 0.96rem;
       font-weight: 800;
       text-align: center;
-    }
-
-    .retry-banner.active {
-      display: flex;
-    }
-
-    /* 題目卡片 */
-    .question-card {
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .q-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
     }
 
     .q-header-left {
@@ -504,7 +245,6 @@
       color: var(--text-main);
     }
 
-    /* 分數排版 */
     .math-term {
       display: inline-flex;
       align-items: center;
@@ -636,7 +376,6 @@
       padding: 0 2px;
     }
 
-    /* SVG 幾何圖形容器 */
     .geo-wrap {
       width: 100%;
       display: flex;
@@ -672,7 +411,6 @@
       display: block;
     }
 
-    /* 自訂答案顯示框 */
     .answer-area {
       display: flex;
       align-items: center;
@@ -683,11 +421,6 @@
       border-radius: 16px;
       padding: 12px 16px;
       min-height: 68px;
-    }
-
-    .answer-area.locked {
-      border-color: var(--border);
-      background: #E3EAE2;
     }
 
     .answer-label {
@@ -731,14 +464,6 @@
       animation: blink 1s steps(1) infinite;
     }
 
-    .answer-area.locked .caret {
-      display: none;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
     .answer-preview {
       display: inline-flex;
       align-items: center;
@@ -755,7 +480,6 @@
       display: none;
     }
 
-    /* 平板手寫草稿紙面板 */
     .scratchpad-card {
       display: none;
       flex-direction: column;
@@ -858,7 +582,6 @@
       cursor: crosshair;
     }
 
-    /* 回饋與解題步驟 */
     .feedback-box {
       display: none;
       border-radius: 16px;
@@ -866,28 +589,6 @@
       border: 2px solid transparent;
       line-height: 1.65;
       font-size: 1.02rem;
-    }
-
-    .feedback-box.show {
-      display: block;
-    }
-
-    .feedback-box.correct {
-      background: var(--success-bg);
-      border-color: #9AD5B2;
-      color: #1D5E3A;
-    }
-
-    .feedback-box.wrong {
-      background: var(--error-bg);
-      border-color: #E7A8A8;
-      color: #8B2929;
-    }
-
-    .feedback-box.warn {
-      background: var(--warn-bg);
-      border-color: #EBC47D;
-      color: #845109;
     }
 
     .feedback-title {
@@ -930,10 +631,6 @@
       gap: 8px;
     }
 
-    .speech-controls.show {
-      display: inline-flex;
-    }
-
     .speech-btn {
       border: 2px solid var(--primary);
       background: var(--primary-light);
@@ -946,11 +643,6 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .speech-btn.speaking {
-      background: var(--primary);
-      color: #fff;
     }
 
     .speech-stop-btn {
@@ -970,21 +662,6 @@
       color: var(--primary-dark);
     }
 
-    .steps-list {
-      margin: 0;
-      padding-left: 20px;
-    }
-
-    .steps-list li {
-      margin-bottom: 4px;
-    }
-
-    .next-btn-wrap {
-      margin-top: 12px;
-      display: flex;
-      justify-content: flex-end;
-    }
-
     .next-btn {
       background: var(--primary);
       color: #fff;
@@ -997,7 +674,6 @@
       box-shadow: 0 4px 10px rgba(43, 138, 132, 0.25);
     }
 
-    /* 內建大型平板觸控鍵盤 */
     .keypad-card {
       margin-top: auto;
       background: var(--bg-card);
@@ -1078,12 +754,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* 結算畫面 */
-    .summary-hero {
-      text-align: center;
-      padding: 24px 18px;
-    }
-
     .score-circle {
       width: 146px;
       height: 146px;
@@ -1109,21 +779,6 @@
       font-weight: 700;
       color: var(--text-muted);
       margin-top: 4px;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 16px;
-    }
-
-    .stat-item {
-      background: #EDF2EC;
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 13px 10px;
-      text-align: center;
     }
 
     .stat-val {
@@ -1187,25 +842,6 @@
       }
     }
 
-    /* 學習儀表板與長期錯題本 */
-    .dashboard-card {
-      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-subtle) 100%);
-      border: 2px solid #D2DDD0;
-    }
-
-    .dash-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .dash-header .section-title {
-      margin: 0;
-    }
-
     .clear-records-btn {
       border: 2px solid #E5B9B7;
       background: #FDF1F0;
@@ -1227,64 +863,6 @@
 
     .clear-records-btn:hover {
       background: #FADEDB;
-    }
-
-    .dash-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .dash-stat {
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 10px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-    }
-
-    .dash-stat.warn-stat {
-      border-color: #DFC4B5;
-      background: #F3E5DC;
-    }
-
-    .dash-stat.clear-stat {
-      border-color: #BED4C3;
-      background: #DFECE2;
-    }
-
-    .dash-val {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: var(--primary-dark);
-      line-height: 1.15;
-    }
-
-    .dash-stat.warn-stat .dash-val {
-      color: #9A5F47;
-    }
-
-    .dash-stat.clear-stat .dash-val {
-      color: #456F52;
-    }
-
-    .dash-lbl {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .dash-sub {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--success);
-      margin-top: 2px;
     }
 
     .wrongbank-cta {
@@ -1309,28 +887,6 @@
       transform: scale(0.985);
     }
 
-    .wrongbank-cta:disabled {
-      background: #E3EAE2;
-      border-color: var(--border);
-      color: var(--text-muted);
-      box-shadow: none;
-      cursor: default;
-    }
-
-    /* 各單元歷史最高分與正確率徽章 */
-    .unit-stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1.5px dashed #D2DDD0;
-    }
-
-    .unit-stats-row:empty {
-      display: none;
-    }
-
     .unit-stat-badge {
       display: inline-flex;
       align-items: center;
@@ -1340,36 +896,6 @@
       padding: 3px 8px;
       border-radius: 999px;
       line-height: 1.25;
-    }
-
-    .unit-stat-badge.best-gold {
-      background: #FFF3C4;
-      color: #8A5300;
-      border: 1px solid #E8C55A;
-    }
-
-    .unit-stat-badge.best-good {
-      background: #E2F2F0;
-      color: #1F6B66;
-      border: 1px solid #A8D5D0;
-    }
-
-    .unit-stat-badge.best-keep {
-      background: #FDF1E3;
-      color: #9A5513;
-      border: 1px solid #ECC497;
-    }
-
-    .unit-stat-badge.acc-badge {
-      background: #F2EFE7;
-      color: #4D5E5D;
-      border: 1px solid #D8CFC0;
-    }
-
-    .retry-banner.wrongbank-mode {
-      background: #FFF2E5;
-      border-color: #E08E45;
-      color: #9A4A0B;
     }
 
     .conquered-badge {
@@ -1387,11 +913,6 @@
       animation: comboPop 0.38s cubic-bezier(0.22, 1.4, 0.36, 1);
     }
 
-    .conquered-badge.show {
-      display: inline-flex;
-    }
-
-    /* 自訂確認視窗 Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1402,10 +923,6 @@
       padding: 18px;
       z-index: 1000;
       backdrop-filter: blur(2px);
-    }
-
-    .modal-overlay.open {
-      display: flex;
     }
 
     .modal-dialog {
@@ -1436,12 +953,6 @@
       color: var(--text-main);
     }
 
-    .modal-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
     .modal-btn {
       border-radius: 14px;
       padding: 13px 14px;
@@ -1451,19 +962,6 @@
       border: 2px solid transparent;
     }
 
-    .modal-cancel {
-      background: var(--bg-soft);
-      border-color: var(--border);
-      color: var(--text-main);
-    }
-
-    .modal-confirm {
-      background: var(--error);
-      border-color: #A53838;
-      color: #fff;
-    }
-
-    /* 底部提示 Toast */
     .toast-banner {
       position: fixed;
       left: 50%;
@@ -1483,45 +981,18 @@
       white-space: nowrap;
     }
 
-    .toast-banner.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
     @media (max-width: 640px) {
       .dash-grid {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-    /* 難度分級、題數（3欄）與作答模式 */
-    .setting-sub {
-      margin-bottom: 16px;
-    }
-    .setting-sub:last-child {
-      margin-bottom: 0;
-    }
-    .setting-sub-label {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--text-muted);
-      margin: 0 0 9px;
-    }
     .count-row-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
-    .diff-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .mode-row {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+
     .diff-btn, .mode-btn {
       background: var(--bg-card);
       border: 3px solid var(--border);
@@ -1532,50 +1003,22 @@
       color: var(--text-main);
       transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
+
     .diff-btn:active, .mode-btn:active {
       transform: scale(0.98);
     }
-    .diff-btn.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-    .diff-btn[data-diff="advanced"].selected {
-      border-color: var(--accent);
-      background: var(--accent-light);
-    }
-    .mode-btn {
-      text-align: left;
-      padding: 14px 15px;
-    }
-    .mode-btn.selected {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-    .mode-btn[data-mode="exam"].selected {
-      border-color: #3B6FA0;
-      background: #E8F1FA;
-    }
+
     .opt-main {
       font-size: 1.08rem;
       font-weight: 800;
       margin-bottom: 3px;
     }
-    .opt-sub {
-      font-size: 0.83rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
+
     .count-btn {
       font-size: 1.12rem;
       padding: 14px 10px;
     }
-    .primary-cta.exam-cta {
-      background: linear-gradient(135deg, var(--exam), #577FA3);
-      box-shadow: 0 6px 14px rgba(45, 106, 159, 0.28);
-    }
 
-    /* 模擬測驗計時器與題號導覽列 */
     .timer-pill {
       display: none;
       align-items: center;
@@ -1590,14 +1033,13 @@
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
-    .timer-pill.active {
-      display: inline-flex;
-    }
+
     .retry-banner.exam-mode {
       background: #E8F1FA;
       border-color: #9EC0DF;
       color: var(--exam-dark);
     }
+
     .exam-nav-card {
       display: none;
       flex-direction: column;
@@ -1608,40 +1050,7 @@
       padding: 12px 14px;
       box-shadow: 0 3px 10px rgba(45, 106, 159, 0.08);
     }
-    .exam-nav-card.active {
-      display: flex;
-    }
-    .exam-nav-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .exam-nav-status {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: var(--exam-dark);
-    }
-    .exam-nav-actions {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .exam-step-btn {
-      border: 2px solid var(--border);
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 0.88rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-    .exam-step-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
+
     .exam-submit-btn {
       border: none;
       background: var(--exam);
@@ -1653,11 +1062,7 @@
       cursor: pointer;
       box-shadow: 0 3px 8px rgba(45, 106, 159, 0.25);
     }
-    .exam-q-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-    }
+
     .exam-q-pill {
       min-width: 38px;
       height: 36px;
@@ -1674,15 +1079,11 @@
       justify-content: center;
       transition: transform 0.08s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
+
     .exam-q-pill:active {
       transform: scale(0.95);
     }
-    .exam-q-pill.answered {
-      border-style: solid;
-      border-color: #79C296;
-      background: #E7F6EC;
-      color: #1E613B;
-    }
+
     .exam-q-pill.current {
       border-style: solid;
       border-color: var(--exam);
@@ -1690,6 +1091,7 @@
       color: #fff;
       box-shadow: 0 2px 8px rgba(45, 106, 159, 0.35);
     }
+
     .diff-badge-pill {
       background: #E3EAE2;
       color: #5C5242;
@@ -1699,47 +1101,13 @@
       padding: 4px 10px;
       border-radius: 999px;
     }
-    .diff-badge-pill.diff-basic { background: #E7F6EC; color: #1E613B; border-color: #9AD5B2; }
-    .diff-badge-pill.diff-advanced { background: #FDF1E3; color: #9A5513; border-color: #E8B87D; }
 
-    /* 結算頁逐題展開解題步驟與語音講解 */
-    .review-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .review-header-row .section-title {
-      margin: 0;
-    }
-    .review-expand-all-btn {
-      border: 2px solid var(--border);
-      background: #EDF2EC;
-      color: var(--primary-dark);
-      border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
     .review-list {
       max-height: none;
       overflow-y: visible;
       padding-right: 0;
     }
-    .review-item {
-      border-radius: 14px;
-      background: #EDF2EC;
-      border: 2px solid #D2DDD0;
-      border-left: 6px solid var(--success);
-      overflow: hidden;
-    }
-    .review-item.wrong {
-      border-left-color: var(--error);
-      background: #FDF4F3;
-    }
+
     .review-item-head {
       display: flex;
       align-items: center;
@@ -1749,13 +1117,7 @@
       padding: 12px 14px;
       font-size: 0.98rem;
     }
-    .review-item-right {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-left: auto;
-    }
+
     .review-toggle-btn {
       border: 1.5px solid var(--primary);
       background: var(--primary-light);
@@ -1767,15 +1129,14 @@
       cursor: pointer;
       white-space: nowrap;
     }
+
     .review-steps-panel {
       display: none;
       padding: 12px 14px 14px;
       border-top: 1.5px dashed #DFD6C5;
       background: rgba(255, 255, 255, 0.78);
     }
-    .review-item.expanded .review-steps-panel {
-      display: block;
-    }
+
     .review-note {
       font-size: 0.88rem;
       font-weight: 700;
@@ -1785,21 +1146,6 @@
       border-radius: 10px;
       padding: 6px 10px;
       margin-bottom: 8px;
-    }
-    .review-speech-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .modal-confirm.exam-confirm {
-      background: var(--exam);
-      border-color: var(--exam-dark);
-    }
-    .modal-title.exam-modal-title {
-      color: var(--exam-dark);
     }
 
     @media (max-width: 560px) {
@@ -1821,14 +1167,6 @@
       }
     }
 
-    /* 首頁與結算頁列印按鈕 */
-    .home-cta-row {
-      display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      gap: 12px;
-      align-items: stretch;
-    }
-
     .print-cta {
       background: var(--bg-card);
       color: var(--primary-dark);
@@ -1846,14 +1184,6 @@
       transition: transform 0.08s ease, background-color 0.15s ease;
     }
 
-    .print-cta:hover {
-      background: var(--primary-light);
-    }
-
-    .print-cta:active {
-      transform: scale(0.985);
-    }
-
     .summary-actions .print-cta {
       border-radius: 16px;
       padding: 15px 16px;
@@ -1866,8 +1196,6 @@
       }
     }
 
-
-    /* 教學輔助：步驟提示按鈕與提示卡 */
     .q-header-actions {
       display: inline-flex;
       align-items: center;
@@ -1916,10 +1244,6 @@
       animation: comboPop 0.22s ease;
     }
 
-    .step-hint-box.show {
-      display: block;
-    }
-
     .step-hint-title {
       font-weight: 900;
       font-size: 0.96rem;
@@ -1930,27 +1254,6 @@
       gap: 6px;
     }
 
-    .step-hint-body {
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-
-    /* 模擬考倒數計時選項與警示樣式 */
-    .exam-time-sub {
-      display: none;
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 2px dashed #D2DDD0;
-    }
-    .exam-time-sub.show {
-      display: block;
-    }
-    .time-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
-    }
     .time-btn {
       background: var(--bg-card);
       border: 3px solid var(--border);
@@ -1963,37 +1266,29 @@
       cursor: pointer;
       transition: transform 0.08s ease, border-color 0.15s ease, background-color 0.15s ease;
     }
+
     .time-btn:active {
       transform: scale(0.97);
     }
+
     .time-btn.selected {
       border-color: #3B6FA0;
       background: #E8F1FA;
       color: var(--exam-dark);
     }
-    .timer-pill.urgent {
-      background: #FCECEB;
-      color: #A63A3A;
-      border-color: #E08A8A;
-      animation: timerPulse 1s ease-in-out infinite;
-    }
-    @keyframes timerPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
+
     .sp-tool-btn.pen-active {
       border-color: #3B6FA0;
       background: #E8F1FA;
       color: var(--exam-dark);
     }
+
     @media (max-width: 560px) {
       .time-row {
         grid-template-columns: repeat(2, 1fr);
       }
     }
 
-
-    /* 多樣化題目排版：情境標籤與數據表格 */
     .wp-context-tag {
       display: inline-flex;
       align-items: center;
@@ -2061,18 +1356,6 @@
     .data-table td.zero-cell {
       background: #FFF5E0;
       color: #9A5513;
-    }
-
-    /* ==========================================
-       A4 紙本練習卷列印專屬樣式（螢幕隱藏、列印顯示）
-       ========================================== */
-    .print-worksheet {
-      display: none;
-    }
-
-    @page {
-      size: A4 portrait;
-      margin: 13mm 14mm;
     }
 
     @media print {
@@ -2435,9 +1718,6 @@
       }
     }
 
-    /* ==========================================
-       v2 新增：校本專攻區塊與互動選擇／比大小面板
-       ========================================== */
     .stage-group.school-stage {
       background: linear-gradient(135deg, #F4F7FC, #EEF5F4);
       border: 2px solid #9DC5C2;
@@ -2706,9 +1986,6 @@
       }
     }
 
-    /* ==========================================
-       v3 新增：首頁階段橫向分頁標籤（Tabs）瘦身樣式
-       ========================================== */
     .stage-tabs {
       display: flex;
       gap: 8px;
@@ -2741,62 +2018,10 @@
       transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
     }
 
-    .stage-tab-btn:active {
-      transform: scale(0.97);
-    }
-
-    .stage-tab-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(43, 138, 132, 0.25);
-    }
-
     .stage-tab-btn[data-stage="school"].active {
       background: #2B6CB0;
       border-color: #2B6CB0;
       box-shadow: 0 3px 10px rgba(43, 108, 176, 0.25);
-    }
-
-    .stage-tab-dot {
-      display: none;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent);
-      flex-shrink: 0;
-    }
-
-    .stage-tab-btn.has-selected .stage-tab-dot {
-      display: inline-block;
-    }
-
-    .stage-tab-btn.active .stage-tab-dot {
-      background: #FFE58F;
-    }
-
-    #unitOptions .stage-group {
-      display: none;
-      margin-bottom: 0;
-      animation: tabFadeIn 0.18s ease;
-    }
-
-    #unitOptions .stage-group.active {
-      display: block;
-    }
-
-    @keyframes tabFadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ==========================================
-       v4 新增：精簡卡片文字、Segmented Control 設定列與底部固定開始列
-       ========================================== */
-    .unit-btn {
-      border-width: 2px;
-      padding: 12px 13px;
-      border-radius: 15px;
     }
 
     .unit-badge {
@@ -2820,43 +2045,11 @@
       overflow: hidden;
     }
 
-    .unit-stats-row {
-      margin-top: 8px;
-      padding-top: 6px;
-    }
-
-    /* 緊湊設定區（Segmented Control） */
-    .settings-card {
-      padding: 16px 18px;
-    }
-
-    .settings-card .section-title {
-      margin-bottom: 12px;
-      font-size: 1.1rem;
-    }
-
     .settings-compact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px 14px;
       margin-bottom: 12px;
-    }
-
-    .settings-compact-grid .setting-sub {
-      margin-bottom: 0;
-    }
-
-    .settings-card .setting-sub {
-      margin-bottom: 12px;
-    }
-
-    .settings-card .setting-sub:last-child {
-      margin-bottom: 0;
-    }
-
-    .settings-card .setting-sub-label {
-      font-size: 0.86rem;
-      margin: 0 0 6px;
     }
 
     .diff-row,
@@ -2892,55 +2085,11 @@
       margin-bottom: 0;
     }
 
-    .diff-btn .opt-sub,
-    .mode-btn .opt-sub {
-      display: none;
-    }
-
-    .diff-btn.selected,
-    .count-btn.selected,
-    .mode-btn.selected {
-      background: var(--primary);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(43, 138, 132, 0.25);
-    }
-
-    .diff-btn[data-diff="advanced"].selected {
-      background: var(--accent);
-      color: #FFFFFF;
-      box-shadow: 0 2px 8px rgba(224, 142, 69, 0.28);
-    }
-
     .mode-btn[data-mode="exam"].selected,
     .time-btn.selected {
       background: var(--exam);
       color: #FFFFFF;
       box-shadow: 0 2px 8px rgba(45, 106, 159, 0.25);
-    }
-
-    .exam-time-sub {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1.5px dashed #D2DDD0;
-    }
-
-    /* 首頁底部固定操作列（開始作答 + 列印） */
-    #homeScreen {
-      padding-bottom: 8px;
-    }
-
-    .home-cta-row {
-      position: sticky;
-      bottom: 12px;
-      z-index: 40;
-      background: rgba(248, 250, 247, 0.94);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 2px solid var(--border);
-      border-radius: 20px;
-      padding: 10px;
-      box-shadow: 0 8px 24px rgba(42, 53, 53, 0.14);
-      gap: 10px;
     }
 
     .home-cta-row .primary-cta {
@@ -2975,23 +2124,6 @@
       }
     }
 
-    /* ==========================================
-       v5 新增：作答畫面沉浸化（收起頂部語言列 + 平板橫向草稿紙右側並排）
-       ========================================== */
-    body.in-quiz-mode .voice-bar {
-      display: none;
-    }
-
-    body.in-quiz-mode .app {
-      padding-top: 10px;
-      padding-bottom: 18px;
-    }
-
-    body.in-quiz-mode .quiz-topbar {
-      padding: 9px 12px;
-      gap: 8px;
-    }
-
     .quiz-lang-quick-btn {
       border: 2px solid var(--border);
       background: var(--bg-soft);
@@ -3024,7 +2156,6 @@
       flex: 1;
     }
 
-    /* 平板橫向 / 寬螢幕：開啟草稿紙時自動左右並排 */
     @media (min-width: 900px) {
       .app.sp-wide {
         max-width: 1240px;
@@ -3069,26 +2200,6 @@
       .quiz-workspace.sp-side-open > .scratchpad-card.open #spSizeBtn {
         display: none;
       }
-    }
-
-    .hub-back-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      text-decoration: none;
-      background: var(--bg-soft);
-      color: var(--primary-dark);
-      border: 2px solid var(--border);
-      border-radius: 11px;
-      padding: 6px 11px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-    .hub-back-link:hover {
-      background: var(--primary-light);
-      border-color: var(--primary);
     }
   </style>
 </head>
@@ -3600,7 +2711,9 @@
   <script src="shared/loader.js"></script>
   <script src="shared/scope-switcher.js"></script>
   <script src="shared/storage.js"></script>
+  <script src="shared/tts.js"></script>
   <script src="shared/ui.js"></script>
+  <script src="shared/workbook-utils.js"></script>
   <script>
     (async function () {
       'use strict';
@@ -4591,14 +3704,7 @@
       }
 
       let toastTimer = null;
-      function showToast(msg) {
-        const el = $('toastBanner');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => { el.classList.remove('show'); }, 2600);
-      }
+      function showToast(msg) { if (window.StudyWorkbook) StudyWorkbook.showToast('toastBanner', msg); }
 
       const state = {
         lang: 'zh',
@@ -4627,43 +3733,25 @@
         lastFeedback: null // 用於切換語言時即時重繪回饋區
       };
 
-      function formatMMSS(totalSec) {
-        const s = Math.max(0, Math.floor(totalSec));
-        const mm = String(Math.floor(s / 60)).padStart(2, '0');
-        const ss = String(s % 60).padStart(2, '0');
-        return `${mm}:${ss}`;
-      }
+      function formatMMSS(sec) { return window.StudyWorkbook ? StudyWorkbook.formatMMSS(sec) : String(sec); }
 
-      function stopExamTimer() {
-        if (state.examTimerId) {
-          clearInterval(state.examTimerId);
-          state.examTimerId = null;
-        }
-      }
+      let sharedExamTimer = null;
+      function stopExamTimer() { if (sharedExamTimer) sharedExamTimer.stop(); if (state.examTimerId) { clearInterval(state.examTimerId); state.examTimerId = null; } }
 
       function startExamTimer() {
         stopExamTimer();
-        const pill = $('examTimerPill');
-        pill.classList.remove('urgent');
-        const limitSec = state.examTimeLimitMin > 0 ? state.examTimeLimitMin * 60 : 0;
-
-        const update = () => {
-          const elapsed = Math.max(0, Math.floor((Date.now() - state.startTime) / 1000));
-          if (limitSec > 0) {
-            const rem = Math.max(0, limitSec - elapsed);
-            pill.textContent = `⏳ ${formatMMSS(rem)}`;
-            pill.classList.toggle('urgent', rem <= 60);
-            if (rem <= 0) {
-              stopExamTimer();
+        if (window.StudyWorkbook && typeof StudyWorkbook.createExamTimer === 'function') {
+          sharedExamTimer = StudyWorkbook.createExamTimer({
+            getPill: () => $('examTimerPill'),
+            getStartTime: () => state.startTime,
+            getLimitMin: () => state.examTimeLimitMin,
+            onExpire: () => {
               showToast(UI_TEXT[state.lang].toastTimeUp);
               gradeExamAndFinish();
             }
-          } else {
-            pill.textContent = `⏱️ ${formatMMSS(elapsed)}`;
-          }
-        };
-        update();
-        state.examTimerId = setInterval(update, 500);
+          });
+          sharedExamTimer.start();
+        }
       }
 
       const $ = (id) => document.getElementById(id);
@@ -4928,6 +4016,8 @@
         loadVoices();
         stopSpeech();
         applyLanguage();
+        if (typeof syncStageTabLang === 'function') syncStageTabLang();
+        if (typeof syncQuizLangQuickBtn === 'function') syncQuizLangQuickBtn();
         if (wasSpeaking && screens.quiz.classList.contains('active') && state.locked) {
           speakExplanation(state.questions[state.currentIndex]);
         }
@@ -4945,7 +4035,8 @@
         $('scratchpadCard').classList.toggle('open', scratchpad.isOpen);
         $('scratchpadToggleBtn').classList.toggle('open', scratchpad.isOpen);
         $('scratchpadToggleBtn').textContent = scratchpad.isOpen ? UI_TEXT[state.lang].spToggleClose : UI_TEXT[state.lang].spToggleOpen;
-        if (scratchpad.isOpen) requestAnimationFrame(resizeScratchpad);
+        if (typeof syncImmersiveLayout === 'function') syncImmersiveLayout();
+        if (scratchpad.isOpen) requestAnimationFrame(() => requestAnimationFrame(resizeScratchpad));
       });
 
       document.querySelectorAll('.sp-color-btn').forEach((btn) => {
@@ -5237,11 +4328,11 @@
       function renderAnswerInput() {
         const display = $('answerDisplay'), preview = $('answerPreview');
         if (!state.input) {
-          display.innerHTML = `<span class="answer-placeholder">${UI_TEXT[state.lang].ansPlaceholder}</span><span class="caret"></span>`;
+          display.innerHTML = `<span class="answer-placeholder">${esc(UI_TEXT[state.lang].ansPlaceholder)}</span><span class="caret"></span>`;
           preview.innerHTML = '';
           return;
         }
-        display.innerHTML = `<span>${state.input.replace(/ /g, '␣')}</span><span class="caret"></span>`;
+        display.innerHTML = `<span>${esc(state.input.replace(/ /g, '␣'))}</span><span class="caret"></span>`;
         const q = state.questions[state.currentIndex];
         if (q && q.type === 'fraction') {
           const mixed = state.input.trim().match(/^(\d+)\s+(\d+)\/(\d+)$/);
@@ -5284,7 +4375,7 @@
             } else if (isSel) {
               cls += ' selected';
             }
-            return `<button type="button" class="${cls}" data-choice-val="${sym}"${state.locked ? ' disabled' : ''}>${sym}</button>`;
+            return `<button type="button" class="${cls}" data-choice-val="${esc(sym)}"${state.locked ? ' disabled' : ''}>${esc(sym)}</button>`;
           }).join('')}</div>`;
           return;
         }
@@ -5425,7 +4516,7 @@
 
         if (fbData.steps) {
           $('stepsBox').style.display = 'block';
-          $('stepsList').innerHTML = fbData.steps[L].map((s) => `<li>${s}</li>`).join('');
+          $('stepsList').innerHTML = fbData.steps[L].map((s) => `<li>${esc(s)}</li>`).join('');
           $('speechControls').classList.toggle('show', Boolean(fbData.showSpeech));
         } else {
           $('stepsBox').style.display = 'none';
@@ -5617,7 +4708,7 @@
         $('reviewList').innerHTML = state.records.map((rec, idx) => {
           const isExp = autoExpandWrong && !rec.correct;
           const userDisp = rec.userAnswer ? formatUserAnswerDisplay(rec.question, rec.userAnswer, L) : t.unansweredLabel;
-          const stepsHTML = (rec.question.steps[L] || []).map((s) => `<li>${s}</li>`).join('');
+          const stepsHTML = (rec.question.steps[L] || []).map((s) => `<li>${esc(s)}</li>`).join('');
           const noteHTML = rec.needsSimplify
             ? `<div class="review-note">${t.examNeedSimpNote}</div>`
             : (rec.needsPrecision ? `<div class="review-note">${t.examNeedPrecNote}</div>` : '');
@@ -5935,13 +5026,7 @@
       $('unitOptions').addEventListener('click', (e) => {
         if (e.target.closest('.unit-btn')) syncSelectedStageDot();
       });
-
-      $('voiceLangSwitch').addEventListener('click', (e) => {
-        if (e.target.closest('.voice-lang-btn')) syncStageTabLang();
-      });
-
-
-      // ==========================================
+// ==========================================
       // v5 新增：沉浸作答模式（快速語言切換鈕 + 橫向草稿紙並排同步）
       // ==========================================
       function openMathFormulaModal() {
@@ -5990,19 +5075,7 @@
           if (targetBtn) targetBtn.click();
         });
       }
-
-      $('voiceLangSwitch').addEventListener('click', (e) => {
-        if (e.target.closest('.voice-lang-btn')) syncQuizLangQuickBtn();
-      });
-
-      $('scratchpadToggleBtn').addEventListener('click', () => {
-        syncImmersiveLayout();
-        if (scratchpad.isOpen) {
-          requestAnimationFrame(() => requestAnimationFrame(resizeScratchpad));
-        }
-      });
-
-      applyLanguage();
+applyLanguage();
       syncStageTabLang();
       syncSelectedStageDot();
       syncQuizLangQuickBtn();

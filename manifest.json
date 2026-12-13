@@ -1,0 +1,11 @@
+{
+  "name": "澳門小學學習平台",
+  "short_name": "學習平台",
+  "description": "澳門小學語文、英文、數學、常識與中英文默書互動學習平台",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f8fc",
+  "theme_color": "#4f46e5",
+  "lang": "zh-Hant"
+}
