@@ -6,6 +6,7 @@
   <meta name="robots" content="noindex, nofollow" />
   <title>StudyPlatform 題庫自動驗收工具 (QA Check)</title>
   <link rel="stylesheet" href="shared/ui.css" />
+  <link rel="stylesheet" href="shared/workbook-common.css" />
   <style>
     body {
       margin: 0;
@@ -53,6 +54,17 @@
     .badge-fail { background: var(--error-bg); color: var(--error); }
     .metrics { font-size: 0.88rem; color: var(--text-muted); font-weight: 700; margin-bottom: 8px; }
     .err-list { margin: 0; padding-left: 20px; color: var(--error); font-size: 0.86rem; line-height: 1.55; }
+    .err-more-btn {
+      margin-top: 8px;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
     .ok-msg { color: var(--success); font-weight: 800; font-size: 0.9rem; }
     @media (max-width: 640px) {
       body { padding: 12px 10px 32px; }
@@ -71,6 +83,7 @@
       </div>
       <div class="actions">
         <button type="button" class="sp-btn" id="rerunBtn">🔄 重新執行驗收</button>
+        <button type="button" class="sp-btn" id="copyReportBtn" disabled>📋 複製異常報告</button>
         <a class="sp-btn" href="index.html" style="text-decoration:none;display:inline-flex;align-items:center;">🏠 返回主頁</a>
       </div>
     </header>
@@ -89,13 +102,18 @@
       'use strict';
 
       const BAD_STR_RE = /\b(undefined|NaN)\b|\[object Object\]/;
+      const SCRIPT_TAG_RE = /<\s*script\b/i;
       const REQUIRED_FIELDS = ['id', 'grade', 'term', 'stage', 'bookLabel', 'subject', 'unit', 'type', 'diff'];
+      let lastReportLines = [];
 
       function inspectText(val, label, errs) {
         if (val == null) return;
         const s = typeof val === 'string' ? val : JSON.stringify(val);
         if (BAD_STR_RE.test(s)) {
           errs.push(`${label} 含有異常字串 (${s.match(BAD_STR_RE)[0]})`);
+        }
+        if (SCRIPT_TAG_RE.test(s)) {
+          errs.push(`${label} 含有不安全的 <script> 標籤`);
         }
       }
 
@@ -115,7 +133,6 @@
         inspectText(q.steps, `${tag} steps`, errs);
         inspectText(q.displayAnswer, `${tag} displayAnswer`, errs);
 
-        // MCQ checks
         if (q.type === 'mcq' || q.type === 'mc') {
           const opts = q.choices || q.options || [];
           const ansIdx = q.type === 'mc' ? q.ansIdx : q.answer;
@@ -132,7 +149,6 @@
           }
         }
 
-        // Wordbank checks
         if (q.type === 'wordbank') {
           const ph = (String(q.sentence || '').match(/\[\d+\]/g) || []).length;
           if (!Array.isArray(q.answers) || ph !== q.answers.length) {
@@ -145,14 +161,12 @@
           }
         }
 
-        // Typo checks
         if (q.type === 'typo') {
           const count = String(q.sentence || '').split(q.wrongChar).length - 1;
           if (count !== 1) errs.push(`${tag}: wrongChar「${q.wrongChar}」在句中出現 ${count} 次（應為 1 次）`);
           if (q.wrongChar === q.correctChar) errs.push(`${tag}: wrongChar 與 correctChar 相同`);
         }
 
-        // Proofread checks (English)
         if (q.type === 'proofread') {
           const idxs = Array.isArray(q.wrongIdxs) ? q.wrongIdxs : [q.wrongIdx];
           idxs.forEach((idx) => {
@@ -165,7 +179,6 @@
           }
         }
 
-        // TF-correct checks (GS)
         if (q.type === 'tf_correct' && q.isTrue === false) {
           if (!Array.isArray(q.corrections) || !q.corrections.length) {
             errs.push(`${tag}: tf_correct 錯題缺少 corrections 陣列`);
@@ -177,7 +190,6 @@
           }
         }
 
-        // Classify checks
         if (q.type === 'classify') {
           const bLen = Array.isArray(q.buckets) ? q.buckets.length : 0;
           (q.items || []).forEach((it) => {
@@ -185,7 +197,6 @@
           });
         }
 
-        // Reference key checks
         if (q.svgKey && data.svgs && !data.svgs[q.svgKey]) {
           errs.push(`${tag}: 找不到 svgKey「${q.svgKey}」`);
         }
@@ -196,7 +207,6 @@
           errs.push(`${tag}: 找不到 audioKey「${q.audioKey}」`);
         }
 
-        // Math-specific numeric sanity
         if (subject === 'math') {
           if (q.type === 'fraction' && q.answer) {
             if (!q.answer.den || q.answer.den <= 0 || Number.isNaN(q.answer.num)) {
@@ -212,18 +222,51 @@
         }
       }
 
+      function renderErrorList(card, errs) {
+        const ul = document.createElement('ul');
+        ul.className = 'err-list';
+        const INITIAL_LIMIT = 20;
+        const showSubset = (limit) => {
+          ul.innerHTML = errs.slice(0, limit).map((m) => `<li>${StudyUI.escapeHtml(m)}</li>`).join('');
+        };
+        showSubset(INITIAL_LIMIT);
+        card.appendChild(ul);
+
+        if (errs.length > INITIAL_LIMIT) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'err-more-btn';
+          let expanded = false;
+          btn.textContent = `展開全部 ${errs.length} 項錯誤（尚有 ${errs.length - INITIAL_LIMIT} 項）`;
+          btn.addEventListener('click', () => {
+            expanded = !expanded;
+            showSubset(expanded ? errs.length : INITIAL_LIMIT);
+            btn.textContent = expanded
+              ? '收合錯誤明細'
+              : `展開全部 ${errs.length} 項錯誤（尚有 ${errs.length - INITIAL_LIMIT} 項）`;
+          });
+          card.appendChild(btn);
+        }
+      }
+
       async function runAllChecks() {
         const summaryCard = document.getElementById('summaryCard');
         const resultsWrap = document.getElementById('resultsWrap');
+        const copyBtn = document.getElementById('copyReportBtn');
         resultsWrap.innerHTML = '';
-        summaryCard.textContent = '正在執行 6 科靜態題庫掃描與動態模板 50 次壓力抽樣…';
+        lastReportLines = [];
+        copyBtn.disabled = true;
 
         const subjects = ['chinese', 'chi_dictation', 'english', 'eng_dictation', 'math', 'gs'];
         let totalStatic = 0;
         let totalFuzzed = 0;
         let totalErrors = 0;
 
-        for (const subj of subjects) {
+        for (let sIdx = 0; sIdx < subjects.length; sIdx++) {
+          const subj = subjects[sIdx];
+          summaryCard.textContent = `正在驗收 ${subj.toUpperCase()}（${sIdx + 1}/${subjects.length}）…`;
+          await new Promise((r) => setTimeout(r, 0));
+
           const errs = [];
           const regEntry = window.STUDY_REGISTRY && window.STUDY_REGISTRY.subjects && window.STUDY_REGISTRY.subjects[subj];
           const enabledPacks = (regEntry && Array.isArray(regEntry.packs))
@@ -232,6 +275,9 @@
           const scopeLabels = enabledPacks.map((p) => `${p.grade}/${p.term}`).filter((v, i, a) => a.indexOf(v) === i);
 
           const loaded = await StudyLoader.loadSubject(subj, { renderError: false });
+          let staticCount = 0;
+          let tplCount = 0;
+
           if (!loaded.ok) {
             errs.push('載入失敗：' + (loaded.missingFiles || []).join(', '));
           } else {
@@ -239,9 +285,10 @@
             const allQ = data.questions || [];
             const statics = allQ.filter((q) => q.type !== 'template' && q.type !== 'generator');
             const templates = allQ.filter((q) => q.type === 'template' && typeof q.generate === 'function');
+            staticCount = statics.length;
+            tplCount = templates.length;
             const seenIds = new Map();
 
-            // Dictation-specific decks / lessons integrity checks
             if (subj === 'chi_dictation') {
               const decks = data.decks || [];
               if (!decks.length) errs.push('chi_dictation 缺少 decks 陣列');
@@ -289,7 +336,6 @@
               validateQuestionInstance(q, subj, data, errs, '靜態題');
             });
 
-            // 50x fuzz test per dynamic template
             templates.forEach((tpl) => {
               const ansDist = {};
               for (let i = 0; i < 50; i++) {
@@ -319,7 +365,6 @@
               }
             });
 
-            // 20x fuzz test per math unit generator
             if (subj === 'math' && data.generators) {
               Object.keys(data.generators).forEach((uKey) => {
                 const fn = data.generators[uKey];
@@ -335,31 +380,51 @@
                 }
               });
             }
-
-            const card = document.createElement('div');
-            card.className = 'card';
-            const pass = errs.length === 0;
-            totalErrors += errs.length;
-            card.innerHTML = `
-              <div class="subj-row">
-                <strong>${subj.toUpperCase()}</strong>
-                <span class="badge ${pass ? 'badge-pass' : 'badge-fail'}">${pass ? '✅ 全部通過' : `❌ 發現 ${errs.length} 項異常`}</span>
-              </div>
-              <div class="metrics">冊次：${scopeLabels.join(', ') || '—'} ｜ 靜態項目：${statics.length} ｜ 動態模板：${templates.length}（每模板抽測 50 次）</div>
-              ${pass
-                ? '<div class="ok-msg">所有欄位完整性、選項去重與邊界抽樣檢查皆通過。</div>'
-                : `<ul class="err-list">${errs.slice(0, 20).map((m) => `<li>${StudyUI.escapeHtml(m)}</li>`).join('')}</ul>`}
-            `;
-            resultsWrap.appendChild(card);
           }
+
+          const card = document.createElement('div');
+          card.className = 'card';
+          const pass = errs.length === 0;
+          totalErrors += errs.length;
+          if (!pass) {
+            lastReportLines.push(`[${subj.toUpperCase()}] (${errs.length} 項)`);
+            errs.forEach((m) => lastReportLines.push(`  - ${m}`));
+          }
+
+          card.innerHTML = `
+            <div class="subj-row">
+              <strong>${subj.toUpperCase()}</strong>
+              <span class="badge ${pass ? 'badge-pass' : 'badge-fail'}">${pass ? '✅ 全部通過' : `❌ 發現 ${errs.length} 項異常`}</span>
+            </div>
+            <div class="metrics">冊次：${scopeLabels.join(', ') || '—'} ｜ 靜態項目：${staticCount} ｜ 動態模板：${tplCount}（每模板抽測 50 次）</div>
+          `;
+          if (pass) {
+            const okDiv = document.createElement('div');
+            okDiv.className = 'ok-msg';
+            okDiv.textContent = '所有欄位完整性、選項去重與邊界抽樣檢查皆通過。';
+            card.appendChild(okDiv);
+          } else {
+            renderErrorList(card, errs);
+          }
+          resultsWrap.appendChild(card);
         }
 
+        copyBtn.disabled = totalErrors === 0;
         summaryCard.innerHTML = totalErrors === 0
           ? `<strong style="color:#237A4B;font-size:1.05rem;">🎉 全站驗收通過！</strong> 共掃描 <strong>${totalStatic}</strong> 筆靜態項目、執行 <strong>${totalFuzzed}</strong> 次動態抽樣測試，<strong>0 項錯誤</strong>。`
           : `<strong style="color:#B83A2A;font-size:1.05rem;">⚠️ 驗收發現 ${totalErrors} 項問題</strong>（共掃描 ${totalStatic} 筆靜態項目、${totalFuzzed} 次動態抽樣），請查看下方明細。`;
       }
 
       document.getElementById('rerunBtn').addEventListener('click', runAllChecks);
+      document.getElementById('copyReportBtn').addEventListener('click', async () => {
+        if (!lastReportLines.length) return;
+        const text = lastReportLines.join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          document.getElementById('copyReportBtn').textContent = '✅ 已複製報告';
+          setTimeout(() => { document.getElementById('copyReportBtn').textContent = '📋 複製異常報告'; }, 1800);
+        } catch (_) {}
+      });
       runAllChecks();
     })();
   </script>

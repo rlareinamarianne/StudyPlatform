@@ -41,6 +41,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname.endsWith('/qa_check.html') || url.pathname === '/qa_check.html') return;
 
   event.respondWith(
     fetch(event.request)

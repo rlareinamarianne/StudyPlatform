@@ -12,6 +12,8 @@ Alfred_P5_Study/
 ├── chinese.html / chi_dictation.html # 中文練習本 / 中文默書助手
 ├── english.html / eng_dictation.html # 英文練習本 / 英文默書助手
 ├── math.html / gs.html               # 數學練習本 / 常識練習本
+├── qa_check.html                     # 題庫自動驗收工具（不納入 SW 快取）
+├── manifest.json / sw.js             # PWA 主畫面與離線快取（HTTP/HTTPS 環境啟用）
 ├── DATA_SPEC.md                      # 本規範文件
 │
 ├── shared/                           # 共用核心層
@@ -134,4 +136,5 @@ window.StudyData.registerPack({
 
 ### 階段 5：版本留存與交接記錄
 - [ ] **記錄本次新增範圍**：註記新增的年級／學期、各科題數／模板數與已知限制。
+- [ ] **遞增離線快取版本**：若已部署至伺服器啟用 `sw.js`，更新題庫後請同步遞增 `CACHE_NAME`（如 `study-platform-v2`），確保學生端立即取得最新題庫。
 - [ ] **匯出 JSON 備份**：更新或測試前後於主頁匯出一次 `p5_study_backup_YYYY-MM-DD.json` 留存備份。
